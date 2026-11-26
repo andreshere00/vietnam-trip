@@ -85,6 +85,17 @@ h1 { font-family: var(--display); font-weight: 900; font-size: clamp(2.2rem, 7vw
 .fl b { font-family: var(--display); font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
 .fl span { color: var(--muted); font-size: .88rem; }
 .scene { display: block; width: 100%; height: auto; max-width: 100%; margin-top: .5rem; }
+/* En móvil la cabecera se compacta para que se vea la barra de días sin bajar */
+@media (max-width: 640px) {
+  .hero .wrap { padding-block: 1.25rem 0; }
+  .eyebrow { font-size: .7rem; letter-spacing: .14em; margin-bottom: .35rem; }
+  h1 { font-size: 2rem; margin-bottom: .5rem; }
+  .lede { font-size: .95rem; margin-bottom: .9rem; }
+  .flights { gap: .5rem; margin-bottom: .5rem; }
+  .fl { padding: .45rem .7rem; }
+  .fl b { font-size: .95rem; }
+  .fl span { font-size: .8rem; }
+}
 
 /* Inmersión: al bajar de la cabecera se reproduce una vez (con Motion) una zambullida: la escena se acerca, el junco se hunde, el agua sube con oleaje y burbujas hasta cubrir la pantalla y después se aclara dejando ver los días. Vuelve a estar lista al regresar arriba. */
 .hero { overflow: clip; }
@@ -331,9 +342,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .pin { cursor: pointer; outline: none; }
 .pin:hover circle, .pin:hover rect, .pin:hover polygon, .pin:focus-visible circle, .pin:focus-visible rect, .pin:focus-visible polygon { stroke: var(--fg); stroke-width: 3.5; }
 @media (max-width: 900px) { .evph { width: 8rem; } .evph .evimg { height: 5.6rem; } }
+/* En móvil la hora va encima del título para dejar más ancho al texto */
 @media (max-width: 640px) {
-  .ev { grid-template-columns: 3.6rem minmax(0, 1fr) 6rem; gap: .6rem; }
-  .evph { width: 6rem; } .evph .evimg { height: 4.6rem; }
+  .ev { grid-template-columns: minmax(0, 1fr) auto; gap: 0 .75rem; }
+  .ev > .time { grid-column: 1; grid-row: 1; padding-top: 0; font-size: .9rem; }
+  .ev > .time + div { grid-column: 1; grid-row: 2; }
+  .ev > .evph { grid-column: 2; grid-row: 1 / 3; width: 5.5rem; } .evph .evimg { height: 4.2rem; }
 }
 
 /* Notas */
@@ -497,7 +511,13 @@ html { scroll-padding-top: 4.5rem; }
 .dmain > .events.altev { padding-top: .75rem; }
 .day.swapped .dgrid { grid-template-columns: minmax(0, 1fr); }
 .day.swapped .dside { display: none; }
-@media (max-width: 960px) { .dgrid { grid-template-columns: minmax(0, 1fr); } .dside.one { position: static; } }
+@media (max-width: 960px) {
+  .dgrid { grid-template-columns: minmax(0, 1fr); } .dside.one { position: static; }
+  /* En una columna, primero el plan del día; el mapa, después de las actividades */
+  .dmain { display: contents; }
+  .dside { order: 1; }
+  .dmain > .dinfo { order: 2; }
+}
 @media (max-width: 640px) { .dgrid { padding: 1rem 1rem 0; } .dside .lmap { height: 260px; } }
 /* Opciones del día */
 .dopts { border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--a) 6%, var(--surface)); padding: .75rem .9rem .5rem; }
