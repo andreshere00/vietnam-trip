@@ -246,3 +246,26 @@ header.chap .sum { grid-column: 1 / -1; }
 .opt .ob .d { margin: 4px 0 0; }
 .opt .ob .rail { margin-top: 6px; }
 @media (min-width: 720px) { .opt .ob > .lks .btn { min-width: 9rem; justify-content: space-between; } }
+
+/* Paleta única: neutros + un acento (rojo) para marca y acción principal.
+   Dorado solo marca «lo elegido / plan base»; verde solo estado positivo (reservado, ahorro, recomendado). */
+.card, .zone, .chap, .grp, .tabs a, .tierleg button { --z: var(--red) !important; --tz: var(--red) !important; }
+.tabs a .mi { color: var(--muted) !important; }
+.tabs a[aria-current="page"] .mi { color: inherit !important; }
+.card, .zone > .zh { --zl: var(--line); }
+.warn { border-style: solid; border-color: var(--line); background: color-mix(in srgb, var(--fg) 4%, var(--surface)); }
+.warn .mi { color: var(--muted); }
+.up { color: var(--fg); font-weight: 700; }
+.down { color: var(--jade); }
+.tier .pp .up { color: var(--muted); }
+.opt.sel { background: var(--bg); }
+div.best { border-color: var(--line); background: var(--surface); }
+div.best > .mi { color: var(--muted); }
+.dayg h2 { border-left-color: var(--red); background: var(--surface); }
+.zchips a { --z: var(--red) !important; border-bottom-width: 1px; }
+.zchips a .mi { color: var(--muted); }
+.zchips a:hover { border-color: var(--red); }
+.zh { background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-left: 6px solid var(--red); }
+.zh .zi { background: color-mix(in srgb, var(--red) 16%, var(--bg)); color: var(--red); }
+.zh .pill { background: var(--bg); }
+.lane { --tz: var(--muted) !important; border-top-width: 1px; background: var(--surface); }
