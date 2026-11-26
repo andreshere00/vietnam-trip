@@ -2042,7 +2042,7 @@ div.sdiv:not(.wrap) { margin-top: 2rem; }
     return L.divIcon({ className: 'lpinw', iconSize: [30, 30], iconAnchor: [15, 36], tooltipAnchor: [16, -20],
       html: '<div class="lpin pin" data-place="' + id + '" tabindex="0" role="button" aria-label="Por qué ir: ' + esc(q.full) + '" style="--c:' + (PCOL[q.t] || '#4b4b4b') + '"><span>' + n + '</span></div>' });
   }
-  /* Rótulos de los pines sin solaparse: cada uno prueba derecha, izquierda, arriba y abajo; si no cabe
+  /* Rótulos de los pines sin solaparse ni salirse del mapa: cada uno prueba derecha, izquierda, arriba y abajo; si no cabe
      en ninguna, se oculta (el número sigue en el pin y el nombre, en «Distancias» y en la ficha). */
   function declutter(map, marks) {
     var DIRS = ['right', 'left', 'top', 'bottom'];
@@ -2050,7 +2050,8 @@ div.sdiv:not(.wrap) { margin-top: 2rem; }
     var OFF = { right: [0, 0], left: [-32, 0], top: [-16, -18], bottom: [-16, 10] };
     var over = function (a, b) { return a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1; };
     var run = function () {
-      var taken = [];
+      var taken = [], box = map.getContainer().getBoundingClientRect();
+      var out = function (r) { return r.left < box.left + 2 || r.right > box.right - 2 || r.top < box.top + 2 || r.bottom > box.bottom - 2; };
       marks.forEach(function (m) { var e = m.getElement(); if (e) taken.push(e.getBoundingClientRect()); });
       marks.forEach(function (m) {
         var tt = m.getTooltip(), el = tt && tt.getElement(); if (!el) return;
@@ -2058,7 +2059,7 @@ div.sdiv:not(.wrap) { margin-top: 2rem; }
         for (var i = 0; i < DIRS.length; i++) {
           tt.options.direction = DIRS[i]; tt.options.offset = OFF[DIRS[i]]; tt.update();
           var r = el.getBoundingClientRect();
-          if (!r.width || !taken.some(function (t) { return over(r, t); })) { taken.push(r); return; }
+          if (!r.width || (!out(r) && !taken.some(function (t) { return over(r, t); }))) { taken.push(r); return; }
         }
         el.style.visibility = 'hidden';
       });
