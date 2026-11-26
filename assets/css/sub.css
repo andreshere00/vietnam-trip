@@ -234,3 +234,15 @@ header.chap .sum { grid-column: 1 / -1; }
 .ch > .done { flex: none; align-self: flex-start; padding: 0 14px 0 10px; border: 1px solid var(--line); border-radius: 22px; background: var(--bg); }
 .ch > .done:has(input:checked) { border-color: var(--jade); background: color-mix(in srgb, var(--jade) 14%, var(--bg)); color: var(--jade); }
 @media (max-width: 560px) { .ch > .done { align-self: stretch; justify-content: flex-start; } }
+
+/* Seguros: botones apilados a ancho completo, siempre pegados abajo y a la misma altura entre columnas */
+.tier .lks { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 8px; margin-top: auto; padding-top: 12px; border-top: 0; }
+.tier .pts { margin-bottom: 14px; }
+.tier .lks .btn { justify-content: space-between; width: 100%; }
+.tier .lks .btn .mi { margin-left: auto; opacity: .75; }
+/* Opciones de traslado: acciones pegadas al texto, sin hueco ni separador dentro del recuadro */
+.opt .ob > .lks { margin-top: 10px; padding-top: 0; border-top: 0; }
+.opt { padding: 12px 14px; align-items: flex-start; }
+.opt .ob .d { margin: 4px 0 0; }
+.opt .ob .rail { margin-top: 6px; }
+@media (min-width: 720px) { .opt .ob > .lks .btn { min-width: 9rem; justify-content: space-between; } }
