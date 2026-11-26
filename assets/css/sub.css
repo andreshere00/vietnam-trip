@@ -47,10 +47,10 @@ button { font: inherit; color: inherit; }
 .sum b { color: var(--fg); }
 .sum a { font-weight: 700; }
 
-.best { display: flex; gap: 12px; margin: 14px 0; padding: 12px 14px; border: 1px solid var(--jade); border-radius: 14px; background: color-mix(in srgb, var(--jade) 8%, var(--surface)); }
-.best > .mi { color: var(--jade); font-size: 1.7rem; }
-.best b { font-weight: 700; }
-.best p { margin: 2px 0 0; font-size: .92rem; }
+div.best { display: flex; gap: 12px; margin: 14px 0; padding: 12px 14px; border: 1px solid var(--jade); border-radius: 14px; background: color-mix(in srgb, var(--jade) 8%, var(--surface)); }
+div.best > .mi { color: var(--jade); font-size: 1.7rem; }
+div.best b { font-weight: 700; }
+div.best p { margin: 2px 0 0; font-size: .92rem; }
 .note { margin: 6px 0; font-size: .88rem; color: var(--muted); }
 .warn { margin: 8px 0; padding: 8px 12px; border-radius: 10px; border: 1px dashed var(--gold); font-size: .9rem; display: flex; gap: 8px; align-items: flex-start; }
 .d { margin: 4px 0; font-size: .92rem; color: var(--muted); }
@@ -94,7 +94,7 @@ button { font: inherit; color: inherit; }
 .op .mi { font-size: 1.05em; color: var(--muted); margin-right: 2px; }
 .rail { margin: 6px 0 0; font-size: .85rem; display: flex; gap: 6px; align-items: flex-start; color: var(--fg); }
 
-.lks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.lks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
 .btn, a.lk { min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-weight: 700; font-size: .85rem; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
 .btn:hover, a.lk:hover { border-color: var(--gold); }
 .btn.primary, a.best { background: var(--red); border-color: var(--red); color: var(--on-red); }
@@ -225,3 +225,12 @@ header.chap .sum { grid-column: 1 / -1; }
     #app:not(.one) .lane > .note { margin: 0; }
   }
 }
+
+/* Jerarquía de las fichas: acciones separadas del texto, enlace principal relleno y secundarios con borde, casilla como etiqueta */
+.card > .lks, .cbody > .lks { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.btn.mini:not(.primary) { background: transparent; border-color: color-mix(in srgb, var(--fg) 28%, var(--line)); }
+.btn.mini.primary { box-shadow: 0 1px 0 color-mix(in srgb, var(--fg) 25%, transparent); }
+.card .note { padding-left: 10px; border-left: 3px solid color-mix(in srgb, var(--z) 55%, var(--line)); }
+.ch > .done { flex: none; align-self: flex-start; padding: 0 14px 0 10px; border: 1px solid var(--line); border-radius: 22px; background: var(--bg); }
+.ch > .done:has(input:checked) { border-color: var(--jade); background: color-mix(in srgb, var(--jade) 14%, var(--bg)); color: var(--jade); }
+@media (max-width: 560px) { .ch > .done { align-self: stretch; justify-content: flex-start; } }
