@@ -254,7 +254,7 @@ var VNB = (function () {
     var s = stays(), l = legs(), e = events().filter(function (x) { return x.how !== 'taquilla'; }), n = 0, d = 0;
     s.forEach(function (x) { n++; if (done[x.id]) d++; });
     l.forEach(function (x) { n++; if (done[x.stuff]) d++; });
-    e.forEach(function (x) { n++; if (done['ev-' + x.id]) d++; });
+    e.forEach(function (x) { if (x.id === 'seguro') return; n++; if (done[evKey(x)]) d++; });
     n++; if (done.seguro) d++;
     return { stays: s.length, legs: l.length, events: e.length, total: n, done: d };
   };
@@ -267,6 +267,8 @@ var VNB = (function () {
   };
   var bestLink = function (links) { for (var i = 0; i < links.length; i++) if (links[i].best) return links[i]; return links[0] || null; };
   var linkA = function (l, cls) { return '<a class="' + (cls || 'lk') + (l.best ? ' best' : '') + '" href="' + esc(l.u) + '" target="' + (/^https?:/.test(l.u) ? '_blank" rel="noopener noreferrer' : '_self') + '">' + esc(l.n) + (/^https?:/.test(l.u) ? '<span class="mi" aria-hidden="true">open_in_new</span>' : '') + '</a>'; };
+  /* El seguro sale en Eventos y en Transporte: las dos tarjetas comparten la casilla «Contratado» */
+  var evKey = function (e) { return e.id === 'seguro' ? 'seguro' : 'ev-' + e.id; };
   var checkH = function (id, label) { return '<label class="done"><input type="checkbox" data-done="' + esc(id) + '"' + (done[id] ? ' checked' : '') + '><span>' + (label || 'Reservado') + '</span></label>'; };
 
   /* Reservas de un día, en formato compacto (página de la línea de tiempo) */
@@ -277,7 +279,7 @@ var VNB = (function () {
       rows.push({ i: 'hotel', t: 'Alojamiento en ' + s.c.name, s: s.nights + (s.nights > 1 ? ' noches' : ' noche') + ' · ' + short(s.from) + ' → ' + (NAMES[ORDER[ORDER.indexOf(s.last) + 1]] || ''), l: l || L('Elegir crucero', 'estancia.html#' + s.id, 1), id: s.id, page: 'estancia.html#' + s.id });
     });
     x.legs.forEach(function (l) { var o = l.opts.filter(function (q) { return q.best; })[0] || l.opts.filter(function (q) { return q.sel; })[0] || l.opts[0], b = bestLink(o.buy) || bestLink(l.opts[l.opts.length - 1].buy); rows.push({ i: o.m === 'flight' || o.m === 'search' ? 'flight' : o.m === 'train' ? 'train' : 'local_taxi', t: l.t, s: o.n + ' · ' + o.p, l: b, id: l.stuff, page: 'transporte.html#' + l.stuff }); });
-    x.events.forEach(function (e) { var b = bestLink(e.links); rows.push({ i: e.how === 'tour' ? 'tour' : 'confirmation_number', t: e.t, s: e.p, l: b, id: 'ev-' + e.id, page: 'eventos.html#ev-' + e.id }); });
+    x.events.forEach(function (e) { var b = bestLink(e.links); rows.push({ i: e.how === 'tour' ? 'tour' : 'confirmation_number', t: e.t, s: e.p, l: b, id: evKey(e), page: 'eventos.html#ev-' + e.id }); });
     if (!rows.length) return '';
     return '<ul class="bklist">' + rows.map(function (r) {
       return '<li><span class="mi bi" aria-hidden="true">' + r.i + '</span><div><b>' + esc(r.t) + '</b><small>' + esc(r.s) + '</small></div>' + (r.l ? linkA(r.l, 'btn mini') : '') + '<a class="btn mini ghost" href="' + r.page + '">Detalles</a>' + checkH(r.id, '') + '</li>';
@@ -504,7 +506,7 @@ var VNB = (function () {
       $('list').innerHTML = days.length ? days.map(function (d) {
         return '<section class="dayg"><h2>' + longD(d) + '<small>' + esc((plan0[d] || '')) + '</small></h2>' + byDay[d].map(function (e) {
           var h = HOW[e.how];
-          return '<article class="card ev' + (done['ev-' + e.id] ? ' isdone' : '') + '" id="ev-' + e.id + '"' + phA(e.ph || (ALT_BY[e.alt] && VN.altImgs(ALT_BY[e.alt])), e.t) + ' style="--z: var(--gold)"><header class="ch"><div><h3>' + esc(e.t) + (e.alt && e.alt !== '*' ? ' <span class="pill pref">Alternativa elegida</span>' : '') + '</h3><p class="meta"><span class="pill"><span class="mi" aria-hidden="true">' + h[1] + '</span>' + h[0] + '</span> <b>' + esc(e.p) + '</b></p></div>' + (e.links.length ? checkH('ev-' + e.id) : '') + '</header><p class="d">' + esc(e.w) + '</p><p class="note">' + esc(e.tip) + '</p>' + (e.links.length ? '<div class="lks">' + e.links.map(function (b, i) { return linkA(i === 0 ? L(b.n, b.u, 1) : b, 'btn mini' + (i === 0 ? ' primary' : '')); }).join('') + '</div>' : '') + '</article>';
+          return '<article class="card ev' + (done[evKey(e)] ? ' isdone' : '') + '" id="ev-' + e.id + '"' + phA(e.ph || (ALT_BY[e.alt] && VN.altImgs(ALT_BY[e.alt])), e.t) + ' style="--z: var(--gold)"><header class="ch"><div><h3>' + esc(e.t) + (e.alt && e.alt !== '*' ? ' <span class="pill pref">Alternativa elegida</span>' : '') + '</h3><p class="meta"><span class="pill"><span class="mi" aria-hidden="true">' + h[1] + '</span>' + h[0] + '</span> <b>' + esc(e.p) + '</b></p></div>' + (e.links.length ? checkH(evKey(e), e.id === 'seguro' ? 'Contratado' : '') : '') + '</header><p class="d">' + esc(e.w) + '</p><p class="note">' + esc(e.tip) + '</p>' + (e.links.length ? '<div class="lks">' + e.links.map(function (b, i) { return linkA(i === 0 ? L(b.n, b.u, 1) : b, 'btn mini' + (i === 0 ? ' primary' : '')); }).join('') + '</div>' : '') + '</article>';
         }).join('') + '</section>';
       }).join('') : '<p class="msg">No hay nada en esta vista.</p>';
       addPhotos($('list')); hashScroll();
