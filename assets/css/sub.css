@@ -269,3 +269,10 @@ div.best > .mi { color: var(--muted); }
 .zh .zi { background: color-mix(in srgb, var(--red) 16%, var(--bg)); color: var(--red); }
 .zh .pill { background: var(--bg); }
 .lane { --tz: var(--muted) !important; border-top-width: 1px; background: var(--surface); }
+
+/* Eventos en móvil: la casilla «Reservado» va al final, después de los enlaces de compra (comprar → marcar) */
+@media (max-width: 560px) {
+  .card.ev > .cbody, .card.ev:not(:has(> .cbody)) { display: flex; flex-direction: column; }
+  .card.ev .ch { display: contents; }
+  .card.ev .ch > .done { order: 1; align-self: stretch; margin-top: 12px; }
+}
