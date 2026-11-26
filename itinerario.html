@@ -225,10 +225,17 @@ details.dl > summary::-webkit-details-marker { display: none; }
   .mapcap .bt { display: none; }
   .mapcap button { padding: 0 9px; }
   .back { padding: 0 8px; }
-  .tev { grid-template-columns: 44px 28px minmax(0, 1fr); column-gap: 6px; }
-  .tev::before { left: calc(44px + 6px + 13px); }
-  .tev .evph { width: 84px; height: 62px; }
+  .tev { grid-template-columns: 38px 28px minmax(0, 1fr); column-gap: 6px; }
+  .tev::before { left: calc(38px + 6px + 13px); }
+  .tev .tm { font-size: .78rem; }
+  .tev .evph { width: 68px; height: 52px; }
   .tev.open .evph { width: 132px; height: 94px; }
+  /* Precio y flecha bajo el título, para que el nombre de la parada tenga el ancho */
+  .tev .hd { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; column-gap: 6px; align-items: start; }
+  .tev .hd h3 { grid-column: 1 / 4; grid-row: 1; line-height: 1.3; padding-top: 4px; }
+  .tev .hd .price { grid-column: 1; grid-row: 2; }
+  .tev .hd .chv { grid-column: 2; grid-row: 2; margin-top: 0; }
+  .tev .hd .evph { grid-column: 4; grid-row: 1 / 3; }
 }
 @media (max-width: 400px) {
   .bar { gap: 3px; }
@@ -275,9 +282,9 @@ details.dl > summary::-webkit-details-marker { display: none; }
 
 <noscript><p class="wrap msg">Esta página necesita JavaScript.</p></noscript>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="assets/js/data.js"></script>
-<script src="assets/js/gallery.js"></script>
-<script src="assets/js/book.js"></script>
+<script src="assets/js/data.js?v=20261127"></script>
+<script src="assets/js/gallery.js?v=20261127"></script>
+<script src="assets/js/book.js?v=20261127"></script>
 <script>
 (function () {
   var P = VN.P, MAPS = VN.MAPS, EVP = VN.EVP, COST = VN.COST, NAMES = VN.NAMES, ALTS = VN.ALTS;
