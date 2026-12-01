@@ -276,3 +276,11 @@ div.best > .mi { color: var(--muted); }
   .card.ev .ch { display: contents; }
   .card.ev .ch > .done { order: 1; align-self: stretch; margin-top: 12px; }
 }
+
+/* Enlace de confirmación: aparece cuando la reserva está marcada como hecha */
+.card:not(.isdone) > .conf { display: none; }
+.conf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.conf label { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; font-weight: 700; color: var(--jade); }
+.conf input { flex: 1 1 240px; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); font: inherit; font-size: .9rem; }
+.conf input.bad { border-color: var(--red); }
+.conf .cl:empty { display: none; }

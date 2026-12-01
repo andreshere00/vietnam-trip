@@ -4,7 +4,7 @@ var VNB = (function () {
   'use strict';
   var NAMES = VN.NAMES, ALTS = VN.ALTS;
   var ORDER = Object.keys(NAMES);
-  var SK = 'vn-alts2', BK = 'vn-buy';
+  var SK = 'vn-alts2', BK = 'vn-buy', CK = 'vn-conf';
   var MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   var ALT_BY = {}; ALTS.forEach(function (a) { ALT_BY[a.id] = a; });
   var esc = function (t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); };
@@ -40,6 +40,20 @@ var VNB = (function () {
   var done = {};
   try { (JSON.parse(localStorage.getItem(BK) || '[]') || []).forEach(function (k) { done[k] = 1; }); } catch (e) {}
   var saveDone = function () { try { localStorage.setItem(BK, JSON.stringify(Object.keys(done))); } catch (e) {} };
+  /* Enlace de confirmación de cada reserva (correo, PDF o página del proveedor), guardado solo en este navegador */
+  var conf = {};
+  try { conf = JSON.parse(localStorage.getItem(CK) || '{}') || {}; } catch (e) {}
+  var okUrl = function (u) { return /^https?:\/\/\S+$/i.test(u); };
+  var saveConf = function () { try { localStorage.setItem(CK, JSON.stringify(conf)); } catch (e) {} };
+  var confLink = function (id) { return okUrl(conf[id] || '') ? '<a class="btn mini" href="' + esc(conf[id]) + '" target="_blank" rel="noopener noreferrer">Abrir confirmación<span class="mi" aria-hidden="true">open_in_new</span></a>' : ''; };
+  var addConf = function (root) {
+    root.querySelectorAll('.card').forEach(function (card) {
+      var cb = card.querySelector('input[data-done]'); if (!cb || card.querySelector('.conf')) return;
+      var id = cb.dataset.done, d = document.createElement('div'); d.className = 'conf';
+      d.innerHTML = '<label for="cf-' + esc(id) + '"><span class="mi" aria-hidden="true">link</span>Enlace de la confirmación</label><input id="cf-' + esc(id) + '" type="url" inputmode="url" data-conf="' + esc(id) + '" placeholder="Pegad aquí el enlace de la reserva o del correo" value="' + esc(conf[id] || '') + '" autocomplete="off"><span class="cl">' + confLink(id) + '</span>';
+      card.appendChild(d);
+    });
+  };
   var toggle = function (id, on) { if (on) done[id] = 1; else delete done[id]; saveDone(); };
 
   /* ---------- Enlaces ---------- */
@@ -419,19 +433,20 @@ var VNB = (function () {
     if (NOMAP.test(t)) return null;
     return { u: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(t.replace(/\s*\(.*?\)/g, '') + ', ' + place.replace(/\s*\(.*?\)/g, '') + ', Vietnam') };
   };
+  var cfPdf = function (id) { return done[id] && okUrl(conf[id] || '') ? ' <small>· <a href="' + esc(conf[id]) + '">✓ reserva confirmada</a></small>' : ''; };
   var bookingRows = function (d) {
     var x = forDay(d), rows = [];
     x.stays.forEach(function (s) {
       var l = s.c.cruise ? L('Elegir crucero', 'estancia.html#' + s.id) : L('Buscar ' + s.c.name, bkLink(s, TIERS[1]));
-      rows.push('<li><b>' + aTag(l, 'Alojamiento en ' + s.c.name) + '</b> <small>· ' + s.nights + (s.nights > 1 ? ' noches' : ' noche') + ' (' + s.in + ' → ' + s.out + ')</small></li>');
+      rows.push('<li><b>' + aTag(l, 'Alojamiento en ' + s.c.name) + '</b> <small>· ' + s.nights + (s.nights > 1 ? ' noches' : ' noche') + ' (' + s.in + ' → ' + s.out + ')</small>' + cfPdf(s.id) + '</li>');
     });
     x.legs.forEach(function (l) {
       var o = l.opts.filter(function (q) { return q.best; })[0] || l.opts.filter(function (q) { return q.sel; })[0] || l.opts[0], b = bestLink(o.buy) || bestLink(l.opts[l.opts.length - 1].buy);
-      rows.push('<li><b>' + (b ? aTag(b, l.t) : esc(l.t)) + '</b> <small>· ' + esc(o.n) + ' · ' + esc(o.p) + '</small></li>');
+      rows.push('<li><b>' + (b ? aTag(b, l.t) : esc(l.t)) + '</b> <small>· ' + esc(o.n) + ' · ' + esc(o.p) + '</small>' + cfPdf(l.stuff) + '</li>');
     });
     x.events.forEach(function (e) {
       var b = bestLink(e.links), more = e.links.filter(function (q) { return q !== b; });
-      rows.push('<li><b>' + (b ? aTag(b, e.t) : esc(e.t)) + '</b> <small>· ' + esc(e.p) + (more.length ? ' · también: ' : '') + '</small>' + more.map(function (q) { return aTag(q); }).join(', ') + '</li>');
+      rows.push('<li><b>' + (b ? aTag(b, e.t) : esc(e.t)) + '</b> <small>· ' + esc(e.p) + (more.length ? ' · también: ' : '') + '</small>' + more.map(function (q) { return aTag(q); }).join(', ') + cfPdf(evKey(e)) + '</li>');
     });
     return rows;
   };
@@ -587,10 +602,16 @@ var VNB = (function () {
   };
   var bind = function (root) {
     root.addEventListener('change', function (e) {
+      var f = e.target.closest('[data-conf]');
+      if (f) {
+        var v = f.value.trim(); f.classList.toggle('bad', !!v && !okUrl(v));
+        if (!v) delete conf[f.dataset.conf]; else if (okUrl(v)) conf[f.dataset.conf] = v; else return;
+        saveConf(); f.parentNode.querySelector('.cl').innerHTML = confLink(f.dataset.conf); return;
+      }
       var i = e.target.closest('[data-done]'); if (!i) return;
       toggle(i.dataset.done, i.checked); var c = i.closest('.card, li'); if (c) c.classList.toggle('isdone', i.checked); summary();
     });
-    window.addEventListener('storage', function (e) { if (e.key === SK || e.key === BK) location.reload(); });
+    window.addEventListener('storage', function (e) { if (e.key === SK || e.key === BK || e.key === CK) location.reload(); });
   };
   var hashScroll = function () { if (location.hash) { var el = document.getElementById(location.hash.slice(1)); if (el) setTimeout(function () { el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); }, 150); } };
 
@@ -630,7 +651,7 @@ var VNB = (function () {
           (s.first ? '<p class="warn"><span class="mi" aria-hidden="true">schedule</span>Reservad desde la noche del 5: aterrizáis a la 1:10 del sábado y así entráis directamente a la habitación.</p>' : '') +
           '<p class="note">' + esc(c.tip) + (c.cruise ? ' El presupuesto base cuenta ~€87 p. p. por la noche en cabina; los precios habituales de mercado son más altos.' : '') + '</p>' + (c.picks ? '<p class="note"><b>Sugerencias:</b> ' + c.picks.map(function (h) { return linkA(L(h[0], U.bk(h[0] + ', Sa Pa, Vietnam', s.in, s.out, 0, 9999))) + ' (' + esc(h[1]) + ')'; }).join(' · ') + '. Precios orientativos de verano de 2026 en tiket.com; confirmad calefacción y tarifa de Tết antes de reservar.</p>' : '') + '<div class="tiers t' + T.length + '">' + tiers + '</div></section>';
       }).join('');
-    addPhotos($('app')); summary(); bind($('app')); hashScroll();
+    addPhotos($('app')); summary(); bind($('app')); addConf($('app')); hashScroll();
   };
 
 
@@ -671,7 +692,7 @@ var VNB = (function () {
             return '<div class="opt' + (o.best ? ' rec' : '') + (o.sel ? ' sel' : '') + '"><span class="mi mic" aria-hidden="true">' + (mIcon[o.m] || 'commute') + '</span><div class="ob"><div class="oh"><b>' + esc(o.n) + '</b>' + (o.best ? '<span class="pill ok">Recomendada</span>' : '') + (o.sel ? '<span class="pill pref"><span class="mi" aria-hidden="true">star</span>En tu itinerario</span>' : '') + '</div><p class="op"><span>' + esc(o.p) + '</span>' + (o.t ? '<span><span class="mi" aria-hidden="true">schedule</span>' + esc(o.t) + '</span>' : '') + '</p><p class="d">' + esc(o.note) + '</p>' + rail + (o.buy.length ? '<div class="lks">' + o.buy.map(function (b, i) { return linkA(i === 0 ? L(b.n, b.u, 1) : b, 'btn mini' + (i === 0 ? ' primary' : '')); }).join('') + '</div>' : '') + '</div></div>';
           }).join('') + '</div></section>';
       }).join('');
-    addPhotos($('app')); summary(); bind($('app')); hashScroll();
+    addPhotos($('app')); summary(); bind($('app')); addConf($('app')); hashScroll();
   };
 
   var pageEvents = function () {
@@ -688,7 +709,7 @@ var VNB = (function () {
           return '<article class="card ev' + (done[evKey(e)] ? ' isdone' : '') + '" id="ev-' + e.id + '"' + phA(e.ph || (ALT_BY[e.alt] && VN.altImgs(ALT_BY[e.alt])), e.t) + ' style="--z: var(--gold)"><header class="ch"><div><h3>' + esc(e.t) + (e.alt && e.alt !== '*' ? ' <span class="pill pref">Alternativa elegida</span>' : '') + '</h3><p class="meta"><span class="pill"><span class="mi" aria-hidden="true">' + h[1] + '</span>' + h[0] + '</span> <b>' + esc(e.p) + '</b></p></div>' + (e.links.length ? checkH(evKey(e), e.id === 'seguro' ? 'Contratado' : '') : '') + '</header><p class="d">' + esc(e.w) + '</p><p class="note">' + esc(e.tip) + '</p>' + (e.links.length ? '<div class="lks">' + e.links.map(function (b, i) { return linkA(i === 0 ? L(b.n, b.u, 1) : b, 'btn mini' + (i === 0 ? ' primary' : '')); }).join('') + '</div>' : '') + '</article>';
         }).join('') + '</section>';
       }).join('') : '<p class="msg">No hay nada en esta vista.</p>';
-      addPhotos($('list')); hashScroll();
+      addPhotos($('list')); addConf($('list')); hashScroll();
     };
     var plan0 = {};
     $('app').innerHTML = '<div class="best"><span class="mi" aria-hidden="true">verified</span><div><b>Mejor sitio para comprar</b><p>Cuando existe, la <b>web oficial</b> (sin comisión). Para excursiones con recogida, GetYourGuide, Viator o Klook: cancelación gratuita y reseñas. Las entradas de monumentos baratos se compran en la taquilla.</p></div></div><div class="seg" role="group" aria-label="Filtrar"><button type="button" data-f="all" aria-pressed="true">Todo</button><button type="button" data-f="buy" aria-pressed="false">Por reservar</button><button type="button" data-f="door" aria-pressed="false">En la entrada</button></div><div id="list"></div>';
