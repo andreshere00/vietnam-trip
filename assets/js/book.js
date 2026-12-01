@@ -587,13 +587,21 @@ var VNB = (function () {
   var $ = function (id) { return document.getElementById(id); };
   var chrome = function (key, title, lead) {
     document.body.innerHTML = '<header class="top"><div class="wrap"><div class="bar"><a class="back" href="index.html" title="Volver a la web principal"><span class="mi" aria-hidden="true">arrow_back</span><span class="t">Web principal</span></a><h1 class="ttl">' + esc(title) + '<small>Vietnam · 5–21 de febrero de 2027</small></h1><span id="dlMount"></span><button type="button" class="ibtn" id="themeBtn" aria-label="Cambiar entre modo claro y nocturno" title="Modo claro o nocturno"><span class="mi" aria-hidden="true">contrast</span></button></div>' +
-      '<nav class="tabs" aria-label="Secciones">' + Object.keys(PG).map(function (k) { return '<a href="' + PG[k][0] + '" style="--tz: var(' + ACC[k] + ')"' + (k === key ? ' aria-current="page"' : '') + '><span class="mi" aria-hidden="true">' + PG[k][2] + '</span>' + PG[k][1] + '</a>'; }).join('') + '</nav></div></header>' +
+      '<div class="tabrow"><nav class="tabs" aria-label="Secciones">' + Object.keys(PG).map(function (k) { return '<a href="' + PG[k][0] + '" style="--tz: var(' + ACC[k] + ')"' + (k === key ? ' aria-current="page"' : '') + '><span class="mi" aria-hidden="true">' + PG[k][2] + '</span>' + PG[k][1] + '</a>'; }).join('') + '</nav><details class="toc" id="toc"><summary class="btn"><span class="mi" aria-hidden="true">format_list_bulleted</span>Índice</summary><nav class="tocm" id="tocm" aria-label="Índice de contenidos"></nav></details></div></div></header>' +
       '<main class="wrap"><header class="chap" style="--z: var(' + ACC[key] + ')"><span class="chap-ic" aria-hidden="true"><span class="mi">' + HEAD[key][1] + '</span></span><div><span class="chap-k">' + esc(PG[key][1]) + '</span><h2>' + esc(HEAD[key][0]) + '</h2></div><p class="chap-s">' + lead + '</p><div class="sum" id="sum"></div></header><div id="app"><p class="msg">Cargando…</p></div></main><footer class="wrap f">Los precios son estimaciones y los enlaces son de búsqueda o de la web de cada proveedor, sin comisiones. Comprobad el precio y la cancelación antes de pagar. <a href="index.html">Volver a la web principal</a></footer>';
     $('themeBtn').addEventListener('click', function () {
       var t = document.documentElement.getAttribute('data-theme'), dark = t ? t === 'dark' : !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
       document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark'); try { localStorage.setItem('theme', dark ? 'light' : 'dark'); } catch (e) {}
     });
     mountDownload($('dlMount'), 'ic');
+    var toc = $('toc');
+    toc.addEventListener('toggle', function () {
+      if (!toc.open) return;
+      var items = [].slice.call(document.querySelectorAll('main .card[id], main .zone[id]')).map(function (el) { var h = el.querySelector('h2, h3'); return h && h.firstChild ? '<a href="#' + esc(el.id) + '">' + esc(h.firstChild.textContent || h.textContent) + '</a>' : ''; }).join('');
+      $('tocm').innerHTML = items || '<p class="msg">Sin secciones todavía.</p>';
+    });
+    toc.addEventListener('click', function (e) { if (e.target.closest('a')) toc.open = false; });
+    document.addEventListener('click', function (e) { if (toc.open && !toc.contains(e.target)) toc.open = false; });
     var cur = document.querySelector('.tabs a[aria-current]'); if (cur && cur.scrollIntoView) { var tb = cur.parentNode; tb.scrollLeft = cur.offsetLeft - (tb.clientWidth - cur.offsetWidth) / 2; }
   };
   var summary = function () {
