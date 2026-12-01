@@ -377,10 +377,48 @@ var VNB = (function () {
     '.eye{margin:0 0 4px;font-size:8.5pt;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}h1{margin:0 0 6px;font-size:25pt;font-weight:900;line-height:1.05}.hero p{margin:2px 0;color:var(--muted)}' +
     '.day{border:1px solid var(--line);border-left:5px solid var(--indigo);border-radius:10px;margin:0 0 12px;padding:10px 14px 8px;break-inside:auto}' +
     '.day>header{display:flex;align-items:baseline;gap:10px;margin-bottom:6px;break-after:avoid}.dn{background:var(--indigo);color:#fff;font-weight:800;border-radius:7px;padding:1px 9px;font-size:12pt}.day h2{margin:0;font-size:12.5pt;font-weight:800}.day h2::first-letter{text-transform:uppercase}.day h2 small{display:block;font-size:9.5pt;font-weight:500;color:var(--muted);text-transform:none}' +
-    '.ev{list-style:none;margin:0;padding:0}.ev li{display:grid;grid-template-columns:48px 1fr;gap:8px;padding:3px 0;border-top:1px dashed var(--line);break-inside:avoid}.ev li:first-child{border-top:0}.t{font-weight:700;font-variant-numeric:tabular-nums;color:var(--red)}.ev h3{margin:0;font-size:10.5pt;font-weight:700}.ev p{margin:0;color:var(--muted);font-size:9.5pt}.x{font-size:7.5pt;font-weight:700;border:1px solid var(--gold);color:var(--gold);border-radius:9px;padding:0 6px;margin-left:6px;vertical-align:1px}' +
+    '.ev{list-style:none;margin:0;padding:0}.ev li{display:grid;grid-template-columns:48px 1fr;gap:8px;padding:3px 0;border-top:1px dashed var(--line);break-inside:avoid}.ev li:first-child{border-top:0}.t{font-weight:700;font-variant-numeric:tabular-nums;color:var(--red)}.ev h3{margin:0;font-size:10.5pt;font-weight:700}.ev p{margin:0;color:var(--muted);font-size:9.5pt}.ev h3 a.bl{color:var(--indigo)}.ev h3 a.ml{color:var(--ink);text-decoration-style:dotted;text-decoration-color:var(--muted)}.x{font-size:7.5pt;font-weight:700;border:1px solid var(--gold);color:var(--gold);border-radius:9px;padding:0 6px;margin-left:6px;vertical-align:1px}' +
     '.bk{margin-top:7px;padding:7px 10px;background:var(--cream);border-radius:8px;break-inside:avoid}.bk h4{margin:0 0 3px;font-size:8.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}.bk ul{margin:0;padding-left:16px}.bk li{margin:1px 0;font-size:9.5pt}.bk b a{font-weight:700}.bk small{color:var(--muted)}' +
     '.st{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;break-inside:avoid}.st h2{margin:0 0 4px;font-size:12.5pt}.st li{margin:2px 0}.fn{font-size:8.5pt;color:var(--muted);margin:14px 0 0}' +
     '@media print{.bar{display:none}.hero{margin-top:0}}@media screen{body{max-width:900px;margin:0 auto}.day,.st{margin-left:12px;margin-right:12px}}';
+  /* Enlace de cada actividad: reserva (si la hay) o búsqueda en el mapa */
+  var norm = function (t) { return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd'); };
+  var ITEM_RULES = [
+    [/^Vuelo /, 'leg', ''], [/Aterrizaje/, 'leg', 'aeropuerto sgn'], [/Llegada a (Đà Nẵng|Hà Nội)|Traslado a Hội An/, 'leg', 'aeropuerto de'], [/Llegada a Huế/, 'stay', ''],
+    [/Salida de Hội An|Paso de Hải Vân/, 'leg', 'hue'], [/Salida hacia Ninh Bình/, 'leg', 'ninh binh'], [/Salida hacia Hạ Long/, 'leg', 'ha long'],
+    [/Regreso a Hà Nội/, 'leg', 'hanoi', 1], [/Salida de Hà Nội hacia Sa Pa|Almuerzo y check-in en Sa Pa/, 'leg', 'sa pa', 1],
+    [/Cena y traslado al aeropuerto/, 'leg', 'hotel'], [/^Check-in/, 'stay', ''], [/Embarque en el crucero|a bordo/, 'stay', ''],
+    [/Củ Chi|río Tiền/, 'ev', 'cu chi'], [/Atardecer en el río Hoài/, 'ev', 'farolillos'], [/Clase de cocina/, 'ev', 'cocina'], [/Ciudadela|Tumba de Khải Định/, 'ev', 'ciudadela'],
+    [/Marionetas/, 'ev', 'marionetas'], [/Fansipan/, 'ev', 'fansipan']
+  ];
+  var NOMAP = /^(Almuerzo|Cena|Desayuno|Brunch|Salida|Regreso|Vuelo|Traslado|Llegada|Check-in|Recoger|Copas|Primer paseo|Embarque|Pesca|Tai chi|Atardecer y cena)/;
+  var itemLink = function (d, i, place) {
+    var t = i.title, hit = null;
+    ITEM_RULES.some(function (r) {
+      if (!r[0].test(t)) return false;
+      var q = r[2];
+      if (r[1] === 'leg') {
+        var lg = legs().filter(function (l) { return l.d === d || (r[3] && l.d && ORDER.indexOf(l.d) === ORDER.indexOf(d)); });
+        var m = lg.filter(function (l) { return r[2] === '' ? norm(l.t).indexOf(norm(t.replace(/^Vuelo /, ''))) >= 0 || norm(t).indexOf(norm(l.t.replace(/^Vuelo /, ''))) >= 0 : norm(l.t).indexOf(q) >= 0; })[0];
+        if (m) { var o = m.opts.filter(function (z) { return z.best; })[0] || m.opts.filter(function (z) { return z.sel; })[0] || m.opts[0]; hit = bestLink(o.buy) || bestLink(m.opts[m.opts.length - 1].buy); }
+      } else if (r[1] === 'stay') {
+        var s = stays().filter(function (z) { return ORDER.indexOf(z.from) <= ORDER.indexOf(d) && ORDER.indexOf(d) <= ORDER.indexOf(z.last) + 1; }).pop();
+        if (s) hit = s.c.cruise ? L('', 'estancia.html#' + s.id) : L('', bkLink(s, TIERS[1]));
+      } else {
+        var e = events().filter(function (z) { return z.d === d && norm(z.t + ' ' + z.id).indexOf(q) >= 0; })[0] || events().filter(function (z) { return z.d === d && z.links.length; })[0];
+        if (r[2] === 'cu chi' || r[2] === 'ciudadela') e = events().filter(function (z) { return z.d === d && z.links.length && (r[2] === 'cu chi' ? /Củ Chi|Mekong/.test(z.t) : /Huế/.test(z.t)); })[0];
+        if (r[2] === 'farolillos') e = events().filter(function (z) { return z.d === d && z.id === 'farolillos'; })[0];
+        if (r[2] === 'marionetas') e = events().filter(function (z) { return z.d === d && z.id === 'puppets'; })[0];
+        if (r[2] === 'cocina') e = events().filter(function (z) { return z.d === d && z.id === 'cocina'; })[0];
+        if (r[2] === 'fansipan') e = events().filter(function (z) { return z.d === d && z.id === 'fansipan'; })[0];
+        if (e && e.links.length) hit = bestLink(e.links);
+      }
+      return !!hit;
+    });
+    if (hit) return { u: absU(hit.u), book: 1 };
+    if (NOMAP.test(t)) return null;
+    return { u: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(t.replace(/\s*\(.*?\)/g, '') + ', ' + place.replace(/\s*\(.*?\)/g, '') + ', Vietnam') };
+  };
   var bookingRows = function (d) {
     var x = forDay(d), rows = [];
     x.stays.forEach(function (s) {
@@ -401,12 +439,12 @@ var VNB = (function () {
     var ch = chosen(), days = ORDER.map(function (d) {
       var p = planDay(d), bk = bookingRows(d);
       return '<section class="day"><header><span class="dn">' + dnum(d) + '</span><h2>' + esc(longD(d)) + '<small>' + esc(p.place) + (p.sw ? ' · ' + esc(p.sw.title) : '') + '</small></h2></header><ul class="ev">' +
-        p.items.map(function (i) { return '<li><span class="t">' + esc(i.time) + '</span><div><h3>' + esc(i.title) + (i.alt && !p.sw ? '<span class="x">extra</span>' : '') + '</h3>' + (i.text ? '<p>' + esc(i.text) + '</p>' : '') + '</div></li>'; }).join('') + '</ul>' +
+        p.items.map(function (i) { var k = itemLink(d, i, p.place), tt = k ? '<a class="' + (k.book ? 'bl' : 'ml') + '" href="' + esc(k.u) + '">' + esc(i.title) + '</a>' : esc(i.title); return '<li><span class="t">' + esc(i.time) + '</span><div><h3>' + tt + (i.alt && !p.sw ? '<span class="x">extra</span>' : '') + '</h3>' + (i.text ? '<p>' + esc(i.text) + '</p>' : '') + '</div></li>'; }).join('') + '</ul>' +
         (bk.length ? '<div class="bk"><h4>Reservas y enlaces</h4><ul>' + bk.join('') + '</ul></div>' : '') + '</section>';
     }).join('');
     var st = stays().map(function (s) { var l = s.c.cruise ? L('', 'estancia.html#' + s.id) : L('', bkLink(s, TIERS[1])); return '<li><a href="' + esc(absU(l.u)) + '">' + esc(s.c.name) + '</a>: ' + s.in + ' → ' + s.out + ' (' + s.nights + (s.nights > 1 ? ' noches' : ' noche') + ')</li>'; }).join('');
     return '<!doctype html><html lang="es"><head><meta charset="utf-8"><base href="' + esc(location.href) + '"><title>Vietnam 5–21 febrero 2027</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"><style>' + PDF_CSS + '</style></head><body>' +
-      '<div class="bar"><button type="button" onclick="window.print()">Guardar como PDF / imprimir</button><span>En el diálogo de impresión elegid «Guardar como PDF».</span></div>' +
+      '<div class="bar"><button type="button" onclick="window.print()">Guardar como PDF / imprimir</button><span>En el diálogo de impresión elegid «Guardar como PDF». Azul: enlace de reserva · punteado: lugar en el mapa.</span></div>' +
       '<div class="hero"><p class="eye">Vietnam · Tết 2027</p><h1>5–21 de febrero de 2027</h1><p>Itinerario seleccionado para tres viajeros, con horas, actividades y enlaces de reserva.</p><p>' + (ch.length ? 'Alternativas elegidas: ' + esc(ch.map(function (a) { return a.title; }).join('; ')) + '.' : 'Plan base, sin alternativas.') + '</p></div>' +
       days + '<section class="st"><h2>Alojamiento</h2><ul>' + st + '</ul></section><p class="fn">Horas locales de cada lugar. Precios y horarios son estimaciones; confirmadlos al reservar. Los enlaces son de búsqueda o de la web de cada proveedor, sin comisiones.</p></body></html>';
   };
@@ -417,9 +455,97 @@ var VNB = (function () {
     f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
     setTimeout(function () { go(f.contentWindow); setTimeout(function () { f.remove(); }, 60000); }, 600);
   };
+  /* DOCX: documento de Word generado en el navegador (ZIP sin compresión + WordprocessingML), sin librerías */
+  var crcT = null;
+  var crc32 = function (b) {
+    if (!crcT) { crcT = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; crcT[n] = c >>> 0; } }
+    var r = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) r = crcT[(r ^ b[i]) & 255] ^ (r >>> 8);
+    return (r ^ 0xFFFFFFFF) >>> 0;
+  };
+  var zipStore = function (files) {
+    var enc = new TextEncoder(), parts = [], cd = [], off = 0;
+    var u16 = function (v) { return [v & 255, (v >>> 8) & 255]; }, u32 = function (v) { return [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255]; };
+    files.forEach(function (f) {
+      var nm = enc.encode(f[0]), data = enc.encode(f[1]), crc = crc32(data);
+      var common = [].concat(u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(crc), u32(data.length), u32(data.length), u16(nm.length), u16(0));
+      parts.push(new Uint8Array([0x50, 0x4B, 3, 4].concat(common)), nm, data);
+      cd.push(new Uint8Array([0x50, 0x4B, 1, 2, 20, 0].concat(common, u16(0), u16(0), u16(0), u32(0), u32(off))), nm);
+      off += 30 + nm.length + data.length;
+    });
+    var cdLen = cd.reduce(function (a, x) { return a + x.length; }, 0);
+    var end = new Uint8Array([0x50, 0x4B, 5, 6, 0, 0, 0, 0].concat(u16(files.length), u16(files.length), u32(cdLen), u32(off), u16(0)));
+    return new Blob(parts.concat(cd, [end]), { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+  };
+  var docx = function () {
+    var rels = [], X = function (t) { return String(t == null ? '' : t).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+    var run = function (t, o) {
+      o = o || {};
+      return '<w:r><w:rPr>' + (o.link ? '<w:rStyle w:val="Hyperlink"/>' : '') + (o.b ? '<w:b/>' : '') + (o.i ? '<w:i/>' : '') + (o.color ? '<w:color w:val="' + o.color + '"/>' : '') + (o.sz ? '<w:sz w:val="' + o.sz + '"/>' : '') + '</w:rPr><w:t xml:space="preserve">' + X(t) + '</w:t></w:r>';
+    };
+    var link = function (t, u) { rels.push(absU(u)); return '<w:hyperlink r:id="rId' + (rels.length + 10) + '">' + run(t, { link: 1 }) + '</w:hyperlink>'; };
+    var para = function (inner, o) {
+      o = o || {};
+      return '<w:p><w:pPr>' + (o.style ? '<w:pStyle w:val="' + o.style + '"/>' : '') + (o.keep ? '<w:keepNext/>' : '') + (o.after != null ? '<w:spacing w:after="' + o.after + '"/>' : '') + (o.ind ? '<w:ind w:left="' + o.ind + '"/>' : '') + '</w:pPr>' + inner + '</w:p>';
+    };
+    var body = [];
+    body.push(para(run('Vietnam · 5–21 de febrero de 2027'), { style: 'Title' }));
+    body.push(para(run('Itinerario seleccionado para tres viajeros, con horas, actividades y enlaces de reserva.', { i: 1 })));
+    var ch = chosen();
+    body.push(para(run(ch.length ? 'Alternativas elegidas: ' + ch.map(function (a) { return a.title; }).join('; ') + '.' : 'Plan base, sin alternativas.')));
+    ORDER.forEach(function (d) {
+      var p = planDay(d), bk = [], x = forDay(d);
+      body.push(para(run(longD(d).replace(/^./, function (c) { return c.toUpperCase(); }) + ' · ' + p.place + (p.sw ? ' (' + p.sw.title + ')' : '')), { style: 'Heading1', keep: 1 }));
+      p.items.forEach(function (i) {
+        body.push(para(run(i.time + '  ', { b: 1, color: '27439A' }) + run(i.title, { b: 1 }) + (i.alt && !p.sw ? run('  (extra)', { i: 1, color: '8A5A00' }) : ''), { keep: !!i.text, after: i.text ? 20 : 80 }));
+        if (i.text) body.push(para(run(i.text), { ind: 720, after: 80 }));
+      });
+      x.stays.forEach(function (st) {
+        var l = st.c.cruise ? L('', 'estancia.html#' + st.id) : L('', bkLink(st, TIERS[1]));
+        bk.push(link('Alojamiento en ' + st.c.name, l.u) + run(' · ' + st.nights + (st.nights > 1 ? ' noches' : ' noche') + ' (' + st.in + ' → ' + st.out + ')'));
+      });
+      x.legs.forEach(function (l) {
+        var o = l.opts.filter(function (q) { return q.best; })[0] || l.opts.filter(function (q) { return q.sel; })[0] || l.opts[0], b = bestLink(o.buy) || bestLink(l.opts[l.opts.length - 1].buy);
+        bk.push((b ? link(l.t, b.u) : run(l.t, { b: 1 })) + run(' · ' + o.n + ' · ' + o.p));
+      });
+      x.events.forEach(function (e) {
+        var b = bestLink(e.links);
+        bk.push((b ? link(e.t, b.u) : run(e.t, { b: 1 })) + run(' · ' + e.p));
+      });
+      if (bk.length) {
+        body.push(para(run('Reservas y enlaces', { b: 1, color: '4A5361' }), { keep: 1, after: 40 }));
+        bk.forEach(function (r) { body.push(para(run('•  ') + r, { ind: 360, after: 40 })); });
+      }
+    });
+    body.push(para(run('Alojamiento'), { style: 'Heading1', keep: 1 }));
+    stays().forEach(function (st) {
+      var l = st.c.cruise ? L('', 'estancia.html#' + st.id) : L('', bkLink(st, TIERS[1]));
+      body.push(para(run('•  ') + link(st.c.name, l.u) + run(': ' + st.in + ' → ' + st.out + ' (' + st.nights + (st.nights > 1 ? ' noches' : ' noche') + ')'), { ind: 360, after: 40 }));
+    });
+    body.push(para(run('Horas locales de cada lugar. Precios y horarios son estimaciones; confirmadlos al reservar. Los enlaces son de búsqueda o de la web de cada proveedor, sin comisiones.', { i: 1, sz: 18, color: '4A5361' })));
+    var NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+    var HD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+    var doc = HD + '<w:document ' + NS + '><w:body>' + body.join('') + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>';
+    var styles = HD + '<w:styles ' + NS + '><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="21"/><w:lang w:val="es-ES"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>' +
+      '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>' +
+      '<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:rPr><w:b/><w:color w:val="C01C17"/><w:sz w:val="44"/></w:rPr></w:style>' +
+      '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:pBdr><w:bottom w:val="single" w:sz="8" w:space="2" w:color="FFCD00"/></w:pBdr><w:spacing w:before="360" w:after="120"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:color w:val="12161C"/><w:sz w:val="30"/></w:rPr></w:style>' +
+      '<w:style w:type="character" w:styleId="Hyperlink"><w:name w:val="Hyperlink"/><w:rPr><w:color w:val="27439A"/><w:u w:val="single"/></w:rPr></w:style></w:styles>';
+    var docRels = HD + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+      rels.map(function (u, k) { return '<Relationship Id="rId' + (k + 11) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="' + X(u).replace(/"/g, '&quot;') + '" TargetMode="External"/>'; }).join('') + '</Relationships>';
+    return zipStore([
+      ['[Content_Types].xml', HD + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+      ['_rels/.rels', HD + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+      ['word/document.xml', doc], ['word/styles.xml', styles], ['word/_rels/document.xml.rels', docRels]
+    ]);
+  };
+  var saveBlob = function (name, blob) {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  };
   var download = function (fmt, win) {
     return load().then(function () {
       if (fmt === 'pdf') printPdf(win);
+      else if (fmt === 'docx') saveBlob('vietnam-itinerario.docx', docx());
       else if (fmt === 'ics') saveFile('vietnam-itinerario.ics', 'text/calendar', ical());
       else saveFile('vietnam-itinerario.txt', 'text/plain', txt());
     });
@@ -427,7 +553,7 @@ var VNB = (function () {
   /* Botón con menú de formatos; se monta en el elemento dado */
   var mountDownload = function (el, cls) {
     var ic = cls === 'ic';
-    el.innerHTML = '<details class="dl ' + (ic ? 'dlic' : '') + '"><summary class="' + (ic ? 'ibtn theme-btn' : 'btn') + '" title="Descargar el itinerario seleccionado" aria-label="Descargar el itinerario seleccionado"><span class="mi" aria-hidden="true">download</span>' + (ic ? '' : '<span class="dlt">Descargar itinerario</span>') + '</summary><div class="dlm" role="menu"><button type="button" role="menuitem" data-fmt="ics"><span class="mi" aria-hidden="true">calendar_month</span><b>Calendario (.ics)</b><small>Para Google, Apple u Outlook</small></button><button type="button" role="menuitem" data-fmt="pdf"><span class="mi" aria-hidden="true">picture_as_pdf</span><b>PDF</b><small>Con el estilo de la web y enlaces de reserva</small></button><button type="button" role="menuitem" data-fmt="txt"><span class="mi" aria-hidden="true">description</span><b>Texto (.txt)</b><small>Día a día, para leer o imprimir</small></button></div></details>';
+    el.innerHTML = '<details class="dl ' + (ic ? 'dlic' : '') + '"><summary class="' + (ic ? 'ibtn theme-btn' : 'btn') + '" title="Descargar el itinerario seleccionado" aria-label="Descargar el itinerario seleccionado"><span class="mi" aria-hidden="true">download</span>' + (ic ? '' : '<span class="dlt">Descargar itinerario</span>') + '</summary><div class="dlm" role="menu"><button type="button" role="menuitem" data-fmt="ics"><span class="mi" aria-hidden="true">calendar_month</span><b>Calendario (.ics)</b><small>Para Google, Apple u Outlook</small></button><button type="button" role="menuitem" data-fmt="pdf"><span class="mi" aria-hidden="true">picture_as_pdf</span><b>PDF</b><small>Con el estilo de la web y enlaces de reserva</small></button><button type="button" role="menuitem" data-fmt="docx"><span class="mi" aria-hidden="true">article</span><b>Word (.docx)</b><small>Editable, con horas y enlaces de reserva</small></button><button type="button" role="menuitem" data-fmt="txt"><span class="mi" aria-hidden="true">description</span><b>Texto (.txt)</b><small>Día a día, para leer o imprimir</small></button></div></details>';
     var dt = el.querySelector('details');
     dt.addEventListener('click', function (e) {
       var b = e.target.closest('[data-fmt]'); if (!b) return;
