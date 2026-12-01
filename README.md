@@ -51,7 +51,7 @@ Horas locales de cada ciudad (Vietnam va 6 h por delante de Madrid). La ida dura
 
 ## Estilo
 
-La paleta sale de la bandera de Vietnam —rojo y amarillo de la estrella— sobre un fondo crema de papel, con verde jade, turquesa de la bahía, índigo, loto y púrpura de Huế como colores de apoyo; cada zona del viaje tiene el suyo. Los titulares usan **Playfair Display** y el texto **Be Vietnam Pro**, una tipografía pensada para los signos diacríticos del vietnamita. Los farolillos, los karst y el junco de la cabecera son SVG propios.
+La paleta sale de la bandera de Vietnam —rojo y amarillo de la estrella— sobre un fondo gris claro neutro de alto contraste, con verde jade, turquesa de la bahía, índigo, loto y púrpura de Huế como colores de apoyo; cada zona del viaje tiene el suyo. Titulares y texto usan **Inter**, una tipografía sans-serif muy legible que cubre los signos diacríticos del vietnamita. Los farolillos, los karst y el junco de la cabecera son SVG propios.
 
 ## Estructura
 
@@ -73,7 +73,7 @@ La paleta sale de la bandera de Vietnam —rojo y amarillo de la estrella— sob
 └── README.md
 ```
 
-No hay paso de compilación. Las peticiones externas son las fuentes de Google Fonts (Playfair Display, Be Vietnam Pro y los iconos Material Symbols), Leaflet 1.9.4 desde unpkg (con integridad SRI) y las teselas de OpenStreetMap; sin conexión, el navegador usa fuentes de respaldo y los mapas SVG.
+No hay paso de compilación. Las peticiones externas son las fuentes de Google Fonts (Inter y los iconos Material Symbols), Leaflet 1.9.4 desde unpkg (con integridad SRI) y las teselas de OpenStreetMap; sin conexión, el navegador usa fuentes de respaldo y los mapas SVG.
 
 ## Cómo está construida
 
