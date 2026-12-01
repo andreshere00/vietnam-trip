@@ -415,7 +415,7 @@ var VN = (function () {
     { id: 'fiesta-hoian', pref: true, kind: 'add', grp: 'Salir de fiesta', title: 'Copas en Hội An o salida a Đà Nẵng', s: 'Cócteles junto al río o la noche de la playa de Đà Nẵng.',
       days: { jue11: { ev: [['21:30', 'Copas junto al río en Hội An o salida a Đà Nẵng', 'Hội An es tranquila de noche: cócteles y cerveza artesanal junto al río, música en directo y bares hasta medianoche. Para fiesta de verdad, Đà Nẵng está a 30 min en Grab, con bares, rooftops y discotecas junto a la playa de Mỹ Khê.', 'food:12,trans:5']] } } },
     { id: 'fiesta-hn', kind: 'add', grp: 'Salir de fiesta', title: 'Noche de fiesta en el Old Quarter', s: 'Tạ Hiện, calles peatonales y rooftops de Hà Nội.',
-      days: { vie19: { ev: [['21:30', 'Fiesta en Tạ Hiện y en un rooftop del lago', 'El viernes por la noche las calles peatonales del lago Hoàn Kiếm y el Old Quarter se llenan: bia hơi en Tạ Hiện, bares y discotecas, y rooftops con vistas al lago (cócteles €5–9). Los locales cierran hacia la 1:00–2:00. Cuidado: el sábado hay que salir a las 6:45 hacia el aeropuerto (si volvéis de Sa Pa, llegáis hacia las 19:30 y la noche será corta).', 'food:15']] } } },
+      days: { vie19: { ev: [['21:30', 'Fiesta en Tạ Hiện y en un rooftop del lago', 'El viernes por la noche las calles peatonales del lago Hoàn Kiếm y el Old Quarter se llenan: bia hơi en Tạ Hiện, bares y discotecas, y rooftops con vistas al lago (cócteles €5–9). Los locales cierran hacia la 1:00–2:00. Cuidado: el sábado hay que salir a las 6:45 hacia el aeropuerto (si el jueves 18 volvéis de Sa Pa, llegáis hacia las 20:30 y el viernes ya descansáis).', 'food:15']] } } },
     { id: 'fiesta-sgn', kind: 'add', grp: 'Salir de fiesta', title: 'Última noche en Bùi Viện (Ho Chi Minh)', s: 'La calle de la fiesta de Ho Chi Minh antes del vuelo de madrugada.',
       days: { sab20: { ev: [['20:00', 'Copas y música en Bùi Viện y Phạm Ngũ Lão', 'Calle peatonal con bares, música en directo y comida callejera: la zona de fiesta más animada de la ciudad, con rooftops a 10 min. El vuelo a Madrid sale a las 2:30: salid de la calle hacia las 21:45 para el traslado de las 22:00.', 'food:12']] } } },
 
@@ -473,19 +473,20 @@ var VN = (function () {
         ['16:30', 'Regreso a Hà Nội', 'Llegada hacia las 19:30.', ''],
         ['19:30', 'Cena en el Old Quarter', '', 'food:10']
       ], ex: { food: 4 }, room: 52, n: 'Old Quarter, Hà Nội' } } },
-    { id: 'sapa', pref: true, kind: 'swap', grp: 'Escapadas al norte', title: 'Sa Pa: terrazas y Fansipan (2 días)', s: 'Sustituye el 18 y el 19: autobús a Sa Pa, aldeas de montaña, noche allí y teleférico al Fansipan. Se puede combinar con la fiesta del viernes 19 en Hà Nội.', noadd: true, okadd: ['fiesta-hn'],
+    { id: 'sapa', pref: true, kind: 'swap', grp: 'Escapadas al norte', title: 'Sa Pa: terrazas y Fansipan (2 días)', s: 'Sustituye el 17 y el 18: tras el crucero, limousine a Sa Pa, noche allí, teleférico al Fansipan y aldeas de montaña. El 19 queda libre para Bát Tràng y la fiesta en Hà Nội.', noadd: true, okadd: ['fiesta-hn'],
       days: {
-        jue18: { ev: [
-          ['7:00', 'Salida de Hà Nội hacia Sa Pa', 'Autobús limousine, 5–6 h por la autopista a Lào Cai. Reservad con antelación: en Tết se llenan.', 'trans:12'],
-          ['13:00', 'Almuerzo y check-in en Sa Pa', 'Pueblo de montaña a 1.600 m; en febrero hace frío (0–10 °C) y hay niebla.', 'food:8'],
-          ['15:00', 'Aldea de Cát Cát', 'Paseo por terrazas y casas de la etnia H’mông, con cascada y telares.', 'act:3'],
-          ['18:30', 'Cena y mercado nocturno', 'Hotpot, brochetas y vino caliente.', 'food:10']
+        mie17: { ev: [
+          ['9:00', 'Desembarco en Hạ Long', 'Último desayuno a bordo y regreso al puerto de Tuần Châu.', 'note:Incluido en el crucero'],
+          ['11:30', 'Shuttle del crucero a Hà Nội', '~3 h; comida rápida en la parada de la autopista o al llegar. Pedid al operador que os deje en la estación de limousines.', 'trans:8'],
+          ['14:30', 'Limousine de Hà Nội a Sa Pa', 'Minibús de 5 h 30 min por la autopista a Lào Cai. Reservad con antelación: en Tết se llenan.', 'trans:12'],
+          ['20:00', 'Check-in y cena en Sa Pa', 'Pueblo de montaña a 1.600 m; en febrero hace frío (0–10 °C) y hay niebla. Hotpot, brochetas y vino caliente en el mercado nocturno.', 'food:10']
         ], ex: { food: 4 }, room: 40, n: 'hotel en Sa Pa' },
-        vie19: { ev: [
+        jue18: { ev: [
           ['7:30', 'Fansipan en teleférico', 'La cumbre más alta de Indochina (3.143 m); con niebla puede no verse nada. Ropa de abrigo.', 'act:30'],
-          ['11:00', 'Paseo por Lao Chải y Tả Van', 'Sendero ligero entre arrozales y aldeas.', 'act:3'],
-          ['13:30', 'Regreso a Hà Nội', 'Autobús limousine; llegada hacia las 19:30.', 'trans:12'],
-          ['20:00', 'Cena en el Old Quarter', '', 'food:10']
+          ['11:00', 'Aldea de Cát Cát', 'Paseo por terrazas y casas de la etnia H’mông, con cascada y telares.', 'act:3'],
+          ['13:00', 'Almuerzo y paseo por Lao Chải y Tả Van', 'Sendero ligero entre arrozales y aldeas.', 'food:8'],
+          ['15:00', 'Regreso a Hà Nội', 'Limousine; llegada hacia las 20:30.', 'trans:12'],
+          ['21:00', 'Cena en el Old Quarter', '', 'food:10']
         ], ex: { food: 4 }, room: 52, n: 'Old Quarter, Hà Nội' } } },
     { id: 'hagiang', kind: 'swap', grp: 'Escapadas al norte', title: 'Hà Giang Loop (3 días en moto)', s: 'Sustituye el crucero de Hạ Long y los días en Hà Nội (16–19): montañas del extremo norte con easy rider. Es lo más duro del viaje.', noadd: true,
       days: {
@@ -662,7 +663,7 @@ var VN = (function () {
     dalat: { dom7: ['sgn', 'dlk', 'linhphuoc', 'dalat', 'datanla', 'dlk', 'hsg'] },
     catba: { mar16: ['hnb', 'catba', 'viethai', 'lanha'], mie17: ['lanha', 'catba', null, 'hh2', 'hh2'] },
     maichau: { jue18: ['hh2', 'poom', 'mc', 'mc', null, 'hh2'] },
-    sapa: { jue18: ['hh2', 'sapa', 'catcat', 'sapa'], vie19: ['fansipan', 'laochai', null, 'hh2'] },
+    sapa: { mie17: ['hl', 'hh2', 'sapa', 'sapa'], jue18: ['fansipan', 'catcat', 'laochai', 'hh2', 'hh2'] },
     hagiang: { mar16: ['hnb', 'hh2', 'hg', 'hg'], mie17: ['quanba', 'yenminh', 'dongvan', 'dongvan'], jue18: ['lungcu', 'meovac', null, 'duga', 'duga'], vie19: ['duga', 'hg', 'hg', 'hh2'] },
     'mie10-banahills': { mie10: ['hh', 'bana', null, null, 'hh', null] }, 'mie10-thung': { mie10: ['thung'] },
     'jue11-champan': { jue11: ['cuadai', 'clc', 'clc', 'hh', 'hoian'] }, 'vie12-tren': { vie12: ['dnst', 'hst', 'hhue', 'thienmu', 'bunbo'] },
