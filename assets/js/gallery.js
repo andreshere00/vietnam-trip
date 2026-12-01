@@ -1,5 +1,5 @@
 /* Fotos de cada lugar: ficha grande al pasar el ratón y galería de 2–4 fotos al pulsar.
-   La usan index.html e itinerario.html; necesita data.js (VN.PH y VN.GAL). */
+   La usan todas las páginas; necesita data.js (VN.PH y VN.GAL). */
 var VNG = (function () {
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 

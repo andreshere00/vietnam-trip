@@ -1,4 +1,4 @@
-/* Datos compartidos del viaje: los usan index.html y itinerario.html. */
+/* Datos compartidos del viaje: los usan todas las páginas (app.js, book.js y linea.html). */
 var VN = (function () {
   var NAMES = { vie5: 'Vie 5', sab6: 'Sáb 6', dom7: 'Dom 7', lun8: 'Lun 8', mar9: 'Mar 9', mie10: 'Mié 10', jue11: 'Jue 11', vie12: 'Vie 12', sab13: 'Sáb 13', dom14: 'Dom 14', lun15: 'Lun 15', mar16: 'Mar 16', mie17: 'Mié 17', jue18: 'Jue 18', vie19: 'Vie 19', sab20: 'Sáb 20', dom21: 'Dom 21' };
 

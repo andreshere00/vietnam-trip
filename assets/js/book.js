@@ -1,5 +1,6 @@
 /* Reservas del viaje: estancia, transporte, eventos y comida según el itinerario elegido, y descarga del itinerario.
-   Lo usan estancia.html, transporte.html, eventos.html, comida.html, itinerario.html e index.html. Necesita assets/js/data.js (VN); comida.html, además, assets/js/food.js. */
+   Lo usan todas las páginas (descarga y portada) y monta reservas.html (pestañas Estancia, Transporte, Entradas y Comida).
+   Necesita assets/js/data.js (VN) y assets/js/days.js (VN.DAYS_HTML); reservas.html, además, assets/js/food.js. */
 var VNB = (function () {
   'use strict';
   var NAMES = VN.NAMES, ALTS = VN.ALTS;
@@ -77,16 +78,16 @@ var VNB = (function () {
 
   /* ================= ESTANCIA ================= */
   var CITY = {
-    hcm: { ph: ['saigonriver', 'nguyenhue', 'ducba'], name: 'Ho Chi Minh', ss: 'District 1, Ho Chi Minh City, Vietnam', base: 55, c: '--red', tip: 'Distrito 1 (zona Bến Thành): templos, río y restaurantes a pie.' },
-    hoian: { ph: ['hoian', 'chuacau', 'hoaiboat'], name: 'Hội An', ss: 'Hoi An, Vietnam', base: 55, c: '--gold', tip: 'Cerca del casco antiguo para volver a pie de noche; evitad la zona de playa si queréis farolillos.' },
-    hue: { ph: ['hueriver', 'daino', 'khaidinh'], name: 'Huế', ss: 'Hue, Vietnam', base: 45, c: '--hue', tip: 'Orilla sur del río Perfume, cerca del puente Trường Tiền.' },
-    hanoi: { ph: ['hanoi', 'hoankiem'], name: 'Hà Nội (Old Quarter)', ss: 'Old Quarter, Hanoi, Vietnam', base: 52, c: '--indigo', tip: 'Old Quarter o lago Hoàn Kiếm: todo a pie, aunque con ruido de noche (pedid habitación interior).' },
-    ninh: { ph: ['tamcoc', 'trangan', 'hangmua'], name: 'Ninh Bình (Tam Cốc)', ss: 'Tam Coc, Ninh Binh, Vietnam', base: 50, c: '--lotus', tip: 'Un homestay entre arrozales es lo mejor de la zona.' },
-    sapa: { ph: ['sapa', 'catcat', 'fansipan'], name: 'Sa Pa', ss: 'Sa Pa, Lao Cai, Vietnam', base: 40, c: '--indigo', tip: 'Pedid calefacción y vistas a los valles; de febrero hace 3–12 °C.', picks: [['Pao’s Sapa Leisure Hotel', 'Medio, con piscina cubierta climatizada y spa; desde ~US$35 la habitación'], ['Pistachio Hotel Sapa', 'Medio, muy bien valorado; desde ~US$57'], ['Heart of Sapa Hotel', '3★ cerca del lago y del teleférico, con habitaciones con vistas a la montaña'], ['Hôtel de la Coupole (MGallery)', 'Superior, fuera del presupuesto; desde ~US$82']] },
-    hagiang: { ph: ['hagiang', 'hgroad'], name: 'Hà Giang', ss: 'Ha Giang, Vietnam', base: 25, c: '--indigo', home: 1, tip: 'El easy rider suele incluir o recomendar el alojamiento.' },
-    dongvan: { ph: ['hgroad', 'lungcu', 'mapileng'], name: 'Đồng Văn', ss: 'Dong Van, Ha Giang, Vietnam', base: 18, c: '--indigo', home: 1, tip: 'Homestays sencillos; frío por la noche.' },
-    duga: { ph: ['duga'], name: 'Du Già', ss: 'Du Gia, Ha Giang, Vietnam', base: 18, c: '--indigo', home: 1, tip: 'Homestays entre arrozales; oferta limitada, reservad pronto.' },
-    cruise: { ph: ['crucero', 'halong', 'sungsot'], name: 'Crucero por la bahía', ss: '', base: 200, c: '--teal', cruise: 1, tip: 'Elegid un operador ecológico (sin plásticos de un solo uso, aguas tratadas) y, a ser posible, la bahía de Lan Hạ.' }
+    hcm: { ph: ['saigonriver', 'nguyenhue', 'ducba'], name: 'Ho Chi Minh', ss: 'District 1, Ho Chi Minh City, Vietnam', base: 55, c: '--sur', tip: 'Distrito 1 (zona Bến Thành): templos, río y restaurantes a pie.' },
+    hoian: { ph: ['hoian', 'chuacau', 'hoaiboat'], name: 'Hội An', ss: 'Hoi An, Vietnam', base: 55, c: '--centro', tip: 'Cerca del casco antiguo para volver a pie de noche; evitad la zona de playa si queréis farolillos.' },
+    hue: { ph: ['hueriver', 'daino', 'khaidinh'], name: 'Huế', ss: 'Hue, Vietnam', base: 45, c: '--centro', tip: 'Orilla sur del río Perfume, cerca del puente Trường Tiền.' },
+    hanoi: { ph: ['hanoi', 'hoankiem'], name: 'Hà Nội (Old Quarter)', ss: 'Old Quarter, Hanoi, Vietnam', base: 52, c: '--norte', tip: 'Old Quarter o lago Hoàn Kiếm: todo a pie, aunque con ruido de noche (pedid habitación interior).' },
+    ninh: { ph: ['tamcoc', 'trangan', 'hangmua'], name: 'Ninh Bình (Tam Cốc)', ss: 'Tam Coc, Ninh Binh, Vietnam', base: 50, c: '--norte', tip: 'Un homestay entre arrozales es lo mejor de la zona.' },
+    sapa: { ph: ['sapa', 'catcat', 'fansipan'], name: 'Sa Pa', ss: 'Sa Pa, Lao Cai, Vietnam', base: 40, c: '--norte', tip: 'Pedid calefacción y vistas a los valles; de febrero hace 3–12 °C.', picks: [['Pao’s Sapa Leisure Hotel', 'Medio, con piscina cubierta climatizada y spa; desde ~US$35 la habitación'], ['Pistachio Hotel Sapa', 'Medio, muy bien valorado; desde ~US$57'], ['Heart of Sapa Hotel', '3★ cerca del lago y del teleférico, con habitaciones con vistas a la montaña'], ['Hôtel de la Coupole (MGallery)', 'Superior, fuera del presupuesto; desde ~US$82']] },
+    hagiang: { ph: ['hagiang', 'hgroad'], name: 'Hà Giang', ss: 'Ha Giang, Vietnam', base: 25, c: '--norte', home: 1, tip: 'El easy rider suele incluir o recomendar el alojamiento.' },
+    dongvan: { ph: ['hgroad', 'lungcu', 'mapileng'], name: 'Đồng Văn', ss: 'Dong Van, Ha Giang, Vietnam', base: 18, c: '--norte', home: 1, tip: 'Homestays sencillos; frío por la noche.' },
+    duga: { ph: ['duga'], name: 'Du Già', ss: 'Du Gia, Ha Giang, Vietnam', base: 18, c: '--norte', home: 1, tip: 'Homestays entre arrozales; oferta limitada, reservad pronto.' },
+    cruise: { ph: ['crucero', 'halong', 'sungsot'], name: 'Crucero por la bahía', ss: '', base: 200, c: '--norte', cruise: 1, tip: 'Elegid un operador ecológico (sin plásticos de un solo uso, aguas tratadas) y, a ser posible, la bahía de Lan Hạ.' }
   };
   var TIERS = [
     { k: 'eco', n: 'Económico', d: 'Hostal o guesthouse con habitación privada, aire acondicionado y baño propio.', min: 0, max: 45, typ: 32 },
@@ -246,7 +247,7 @@ var VNB = (function () {
     { id: 'cyclo', ph: ['hanoi', 'hoankiem'], d: 'dom14', alt: 'dom14-tranvia', t: 'Paseo en ciclo por el Old Quarter', w: '45–60 min en triciclo.', p: '€10–15 por vehículo', how: 'taquilla', links: [], tip: 'Fijad el precio, el tiempo y la ruta antes de subir.' },
     { id: 'trangan', ph: ['trangan', 'hangmua'], d: 'lun15', alt: null, t: 'Tràng An en barca y Hang Múa', w: 'Paseo remado de 2–3 h y 500 escalones hasta el mirador.', p: '~€9 + ~€4 p. p.', how: 'taquilla', links: [], tip: 'Se pagan en la taquilla de cada sitio. Id temprano y con calzado cerrado.' },
     { id: 'tamcoc', ph: ['tamcoc'], d: 'lun15', alt: 'lun15-tamcoc', t: 'Barca de Tam Cốc', w: 'Barca remada con los pies entre arrozales.', p: '~€8 p. p.', how: 'taquilla', links: [], tip: 'Se compra en el embarcadero. Evitad el mediodía.' },
-    { id: 'cruise-link', ph: ['crucero', 'halong', 'sungsot'], d: 'mar16', alt: null, t: 'Crucero por la bahía de Hạ Long', w: 'Se reserva como alojamiento: elegid la categoría y el operador.', p: '€100–300 p. p.', how: 'online', links: [L('Ir a Estancia', 'estancia.html', 1)], tip: 'En Tết se llenan los mejores barcos. Preguntad por el traslado desde Ninh Bình y el regreso a Hà Nội.' },
+    { id: 'cruise-link', ph: ['crucero', 'halong', 'sungsot'], d: 'mar16', alt: null, t: 'Crucero por la bahía de Hạ Long', w: 'Se reserva como alojamiento: elegid la categoría y el operador.', p: '€100–300 p. p.', how: 'online', links: [L('Ir a Estancia', 'reservas.html#estancia', 1)], tip: 'En Tết se llenan los mejores barcos. Preguntad por el traslado desde Ninh Bình y el regreso a Hà Nội.' },
     { id: 'etnologia', ph: ['dantoc', 'hoalo'], d: 'jue18', alt: null, t: 'Museo de Etnología y prisión de Hỏa Lò', w: 'Dos museos de entrada barata.', p: '~€1,5 + ~€4 p. p.', how: 'taquilla', links: [], tip: 'Se pagan en la taquilla.' },
     { id: 'maichau', ph: ['maichau', 'poom'], d: 'jue18', alt: 'maichau', t: 'Valle de Mai Châu: aldeas y bici', w: 'Excursión de un día desde Hà Nội.', p: '€35–60 p. p.', how: 'tour', links: [GYG('Mai Chau day trip from Hanoi', 1), KLK('Mai Chau day tour'), VIA('Mai Chau day trip')], tip: 'Si ya tenéis coche, solo necesitáis la bici y la comida.' },
     { id: 'fansipan', ph: ['fansipan'], d: 'jue18', alt: 'sapa', t: 'Teleférico del Fansipan', w: 'Ida y vuelta en teleférico y tren de cremallera hasta el mirador.', p: '€25–35 p. p.', how: 'online', links: [L('Sun World (guía de compra)', 'https://sunparadiseland.com/SunParadiseLandSaPa/tin-tuc/where-to-buy-fansipan-cable-car-tickets-complete-booking-guide-28376', 1), L('Headout', 'https://www.headout.com/tour/30781/vietnam/sa-pa/sun-world-fansipan-legend/'), L('Traveloka', 'https://traveloka.com/en-th/activities/vietnam/product/sun-world-fansipan-legend-cable-car-in-sapa-2000908873656')], tip: 'Se compra en línea o en taquilla. Si hay niebla fuerte, la cumbre puede quedar tapada: llevad abrigo y dejad margen.' },
@@ -272,6 +273,17 @@ var VNB = (function () {
     n++; if (done.seguro) d++;
     return { stays: s.length, legs: l.length, events: e.length, total: n, done: d };
   };
+  /* Reservas pendientes por orden de urgencia: seguro, vuelos internos, alojamientos, resto de traslados y entradas */
+  var pending = function () {
+    var out = [], when = function (d) { return d ? longD(d) : 'Todo el viaje'; };
+    if (!done.seguro) out.push({ id: 'seguro', t: 'Contratar el seguro de viaje', s: 'Cuanto antes: la cobertura de anulación suele exigir contratarlo pocos días después de reservar.', href: 'reservas.html#seguro', tab: 'transporte' });
+    var ls = legs(), isFl = function (l) { return l.opts.some(function (o) { return o.m === 'flight' || o.m === 'search'; }); };
+    ls.filter(isFl).forEach(function (l) { if (!done[l.stuff]) out.push({ id: l.stuff, t: l.t, s: when(l.d) + ' · en Tết los vuelos se llenan', href: 'reservas.html#' + l.stuff, tab: 'transporte' }); });
+    stays().forEach(function (x) { if (!done[x.id]) out.push({ id: x.id, t: 'Alojamiento en ' + x.c.name, s: 'Entrada el ' + longD(x.from) + ' · ' + x.nights + (x.nights > 1 ? ' noches' : ' noche'), href: 'reservas.html#' + x.id, tab: 'estancia' }); });
+    ls.filter(function (l) { return !isFl(l) && l.d; }).forEach(function (l) { if (!done[l.stuff]) out.push({ id: l.stuff, t: l.t, s: when(l.d), href: 'reservas.html#' + l.stuff, tab: 'transporte' }); });
+    events().forEach(function (e) { if (e.how !== 'taquilla' && e.id !== 'seguro' && !done[evKey(e)]) out.push({ id: evKey(e), t: e.t, s: when(e.d) + ' · ' + e.p, href: 'reservas.html#ev-' + e.id, tab: 'entradas' }); });
+    return out;
+  };
   var forDay = function (d) {
     return {
       stays: stays().filter(function (s) { return s.from === d; }),
@@ -290,10 +302,10 @@ var VNB = (function () {
     var x = forDay(d), rows = [];
     x.stays.forEach(function (s) {
       var t = TIERS[1], l = s.c.cruise ? null : L('Buscar ' + s.c.name, bkLink(s, t), 1);
-      rows.push({ i: 'hotel', t: 'Alojamiento en ' + s.c.name, s: s.nights + (s.nights > 1 ? ' noches' : ' noche') + ' · ' + short(s.from) + ' → ' + (NAMES[ORDER[ORDER.indexOf(s.last) + 1]] || ''), l: l || L('Elegir crucero', 'estancia.html#' + s.id, 1), id: s.id, page: 'estancia.html#' + s.id });
+      rows.push({ i: 'hotel', t: 'Alojamiento en ' + s.c.name, s: s.nights + (s.nights > 1 ? ' noches' : ' noche') + ' · ' + short(s.from) + ' → ' + (NAMES[ORDER[ORDER.indexOf(s.last) + 1]] || ''), l: l || L('Elegir crucero', 'reservas.html#' + s.id, 1), id: s.id, page: 'reservas.html#' + s.id });
     });
-    x.legs.forEach(function (l) { var o = l.opts.filter(function (q) { return q.best; })[0] || l.opts.filter(function (q) { return q.sel; })[0] || l.opts[0], b = bestLink(o.buy) || bestLink(l.opts[l.opts.length - 1].buy); rows.push({ i: o.m === 'flight' || o.m === 'search' ? 'flight' : o.m === 'train' ? 'train' : 'local_taxi', t: l.t, s: o.n + ' · ' + o.p, l: b, id: l.stuff, page: 'transporte.html#' + l.stuff }); });
-    x.events.forEach(function (e) { var b = bestLink(e.links); rows.push({ i: e.how === 'tour' ? 'tour' : 'confirmation_number', t: e.t, s: e.p, l: b, id: evKey(e), page: 'eventos.html#ev-' + e.id }); });
+    x.legs.forEach(function (l) { var o = l.opts.filter(function (q) { return q.best; })[0] || l.opts.filter(function (q) { return q.sel; })[0] || l.opts[0], b = bestLink(o.buy) || bestLink(l.opts[l.opts.length - 1].buy); rows.push({ i: o.m === 'flight' || o.m === 'search' ? 'flight' : o.m === 'train' ? 'train' : 'local_taxi', t: l.t, s: o.n + ' · ' + o.p, l: b, id: l.stuff, page: 'reservas.html#' + l.stuff }); });
+    x.events.forEach(function (e) { var b = bestLink(e.links); rows.push({ i: e.how === 'tour' ? 'tour' : 'confirmation_number', t: e.t, s: e.p, l: b, id: evKey(e), page: 'reservas.html#ev-' + e.id }); });
     if (!rows.length) return '';
     return '<ul class="bklist">' + rows.map(function (r) {
       return '<li><span class="mi bi" aria-hidden="true">' + r.i + '</span><div><b>' + esc(r.t) + '</b><small>' + esc(r.s) + '</small></div>' + (r.l ? linkA(r.l, 'btn mini') : '') + '<a class="btn mini ghost" href="' + r.page + '">Detalles</a>' + checkH(r.id, '') + '</li>';
@@ -312,7 +324,7 @@ var VNB = (function () {
   };
   var load = function () {
     if (plan) return Promise.resolve(plan);
-    return fetch('index.html').then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (h) { plan = parse(h); return plan; });
+    try { plan = parse(VN.DAYS_HTML); return Promise.resolve(plan); } catch (e) { return Promise.reject(e); }
   };
   var mins = function (t) { var p = String(t).split(':'); return (+p[0]) * 60 + (+p[1] || 0); };
   var planDay = function (d) {
@@ -417,7 +429,7 @@ var VNB = (function () {
         if (m) { var o = m.opts.filter(function (z) { return z.best; })[0] || m.opts.filter(function (z) { return z.sel; })[0] || m.opts[0]; hit = bestLink(o.buy) || bestLink(m.opts[m.opts.length - 1].buy); }
       } else if (r[1] === 'stay') {
         var s = stays().filter(function (z) { return ORDER.indexOf(z.from) <= ORDER.indexOf(d) && ORDER.indexOf(d) <= ORDER.indexOf(z.last) + 1; }).pop();
-        if (s) hit = s.c.cruise ? L('', 'estancia.html#' + s.id) : L('', bkLink(s, TIERS[1]));
+        if (s) hit = s.c.cruise ? L('', 'reservas.html#' + s.id) : L('', bkLink(s, TIERS[1]));
       } else {
         var e = events().filter(function (z) { return z.d === d && norm(z.t + ' ' + z.id).indexOf(q) >= 0; })[0] || events().filter(function (z) { return z.d === d && z.links.length; })[0];
         if (r[2] === 'cu chi' || r[2] === 'ciudadela') e = events().filter(function (z) { return z.d === d && z.links.length && (r[2] === 'cu chi' ? /Củ Chi|Mekong/.test(z.t) : /Huế/.test(z.t)); })[0];
@@ -437,7 +449,7 @@ var VNB = (function () {
   var bookingRows = function (d) {
     var x = forDay(d), rows = [];
     x.stays.forEach(function (s) {
-      var l = s.c.cruise ? L('Elegir crucero', 'estancia.html#' + s.id) : L('Buscar ' + s.c.name, bkLink(s, TIERS[1]));
+      var l = s.c.cruise ? L('Elegir crucero', 'reservas.html#' + s.id) : L('Buscar ' + s.c.name, bkLink(s, TIERS[1]));
       rows.push('<li><b>' + aTag(l, 'Alojamiento en ' + s.c.name) + '</b> <small>· ' + s.nights + (s.nights > 1 ? ' noches' : ' noche') + ' (' + s.in + ' → ' + s.out + ')</small>' + cfPdf(s.id) + '</li>');
     });
     x.legs.forEach(function (l) {
@@ -457,7 +469,7 @@ var VNB = (function () {
         p.items.map(function (i) { var k = itemLink(d, i, p.place), tt = k ? '<a class="' + (k.book ? 'bl' : 'ml') + '" href="' + esc(k.u) + '">' + esc(i.title) + '</a>' : esc(i.title); return '<li><span class="t">' + esc(i.time) + '</span><div><h3>' + tt + (i.alt && !p.sw ? '<span class="x">extra</span>' : '') + '</h3>' + (i.text ? '<p>' + esc(i.text) + '</p>' : '') + '</div></li>'; }).join('') + '</ul>' +
         (bk.length ? '<div class="bk"><h4>Reservas y enlaces</h4><ul>' + bk.join('') + '</ul></div>' : '') + '</section>';
     }).join('');
-    var st = stays().map(function (s) { var l = s.c.cruise ? L('', 'estancia.html#' + s.id) : L('', bkLink(s, TIERS[1])); return '<li><a href="' + esc(absU(l.u)) + '">' + esc(s.c.name) + '</a>: ' + s.in + ' → ' + s.out + ' (' + s.nights + (s.nights > 1 ? ' noches' : ' noche') + ')</li>'; }).join('');
+    var st = stays().map(function (s) { var l = s.c.cruise ? L('', 'reservas.html#' + s.id) : L('', bkLink(s, TIERS[1])); return '<li><a href="' + esc(absU(l.u)) + '">' + esc(s.c.name) + '</a>: ' + s.in + ' → ' + s.out + ' (' + s.nights + (s.nights > 1 ? ' noches' : ' noche') + ')</li>'; }).join('');
     return '<!doctype html><html lang="es"><head><meta charset="utf-8"><base href="' + esc(location.href) + '"><title>Vietnam 5–21 febrero 2027</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"><style>' + PDF_CSS + '</style></head><body>' +
       '<div class="bar"><button type="button" onclick="window.print()">Guardar como PDF / imprimir</button><span>En el diálogo de impresión elegid «Guardar como PDF». Azul: enlace de reserva · punteado: lugar en el mapa.</span></div>' +
       '<div class="hero"><p class="eye">Vietnam · Tết 2027</p><h1>5–21 de febrero de 2027</h1><p>Itinerario seleccionado para tres viajeros, con horas, actividades y enlaces de reserva.</p><p>' + (ch.length ? 'Alternativas elegidas: ' + esc(ch.map(function (a) { return a.title; }).join('; ')) + '.' : 'Plan base, sin alternativas.') + '</p></div>' +
@@ -515,7 +527,7 @@ var VNB = (function () {
         if (i.text) body.push(para(run(i.text), { ind: 720, after: 80 }));
       });
       x.stays.forEach(function (st) {
-        var l = st.c.cruise ? L('', 'estancia.html#' + st.id) : L('', bkLink(st, TIERS[1]));
+        var l = st.c.cruise ? L('', 'reservas.html#' + st.id) : L('', bkLink(st, TIERS[1]));
         bk.push(link('Alojamiento en ' + st.c.name, l.u) + run(' · ' + st.nights + (st.nights > 1 ? ' noches' : ' noche') + ' (' + st.in + ' → ' + st.out + ')'));
       });
       x.legs.forEach(function (l) {
@@ -533,7 +545,7 @@ var VNB = (function () {
     });
     body.push(para(run('Alojamiento'), { style: 'Heading1', keep: 1 }));
     stays().forEach(function (st) {
-      var l = st.c.cruise ? L('', 'estancia.html#' + st.id) : L('', bkLink(st, TIERS[1]));
+      var l = st.c.cruise ? L('', 'reservas.html#' + st.id) : L('', bkLink(st, TIERS[1]));
       body.push(para(run('•  ') + link(st.c.name, l.u) + run(': ' + st.in + ' → ' + st.out + ' (' + st.nights + (st.nights > 1 ? ' noches' : ' noche') + ')'), { ind: 360, after: 40 }));
     });
     body.push(para(run('Horas locales de cada lugar. Precios y horarios son estimaciones; confirmadlos al reservar. Los enlaces son de búsqueda o de la web de cada proveedor, sin comisiones.', { i: 1, sz: 18, color: '4A5361' })));
@@ -579,35 +591,11 @@ var VNB = (function () {
     document.addEventListener('click', function (e) { if (!dt.contains(e.target)) dt.open = false; });
   };
 
-  /* ================= PÁGINAS ================= */
-  var PG = { itinerario: ['itinerario.html', 'Línea de tiempo', 'timeline'], estancia: ['estancia.html', 'Estancia', 'hotel'], transporte: ['transporte.html', 'Transporte', 'directions_transit'], eventos: ['eventos.html', 'Eventos', 'confirmation_number'], comida: ['comida.html', 'Comida', 'restaurant'] };
-  var ACC = { itinerario: '--indigo', estancia: '--teal', transporte: '--red', eventos: '--gold', comida: '--jade' };
-  var HEAD = { estancia: ['Dónde dormir', 'hotel'], transporte: ['Cómo moveros', 'directions_transit'], eventos: ['Qué reservar', 'confirmation_number'], comida: ['Dónde comer', 'restaurant'] };
+  /* ================= RESERVAS (reservas.html) ================= */
   var mIcon = { flight: 'flight', search: 'travel_explore', train: 'train', bus: 'directions_bus', taxi: 'local_taxi', car: 'directions_car', walk: 'directions_walk' };
   var $ = function (id) { return document.getElementById(id); };
-  var chrome = function (key, title, lead) {
-    document.body.innerHTML = '<header class="top"><div class="wrap"><div class="bar"><a class="back" href="index.html" title="Volver a la web principal"><span class="mi" aria-hidden="true">arrow_back</span><span class="t">Web principal</span></a><h1 class="ttl">' + esc(title) + '<small>Vietnam · 5–21 de febrero de 2027</small></h1><span id="dlMount"></span><button type="button" class="ibtn" id="themeBtn" aria-label="Cambiar entre modo claro y nocturno" title="Modo claro o nocturno"><span class="mi" aria-hidden="true">contrast</span></button></div>' +
-      '<div class="tabrow"><nav class="tabs" aria-label="Secciones">' + Object.keys(PG).map(function (k) { return '<a href="' + PG[k][0] + '" style="--tz: var(' + ACC[k] + ')"' + (k === key ? ' aria-current="page"' : '') + '><span class="mi" aria-hidden="true">' + PG[k][2] + '</span>' + PG[k][1] + '</a>'; }).join('') + '</nav><details class="toc" id="toc"><summary class="btn"><span class="mi" aria-hidden="true">format_list_bulleted</span>Índice</summary><nav class="tocm" id="tocm" aria-label="Índice de contenidos"></nav></details></div></div></header>' +
-      '<main class="wrap"><header class="chap" style="--z: var(' + ACC[key] + ')"><span class="chap-ic" aria-hidden="true"><span class="mi">' + HEAD[key][1] + '</span></span><div><span class="chap-k">' + esc(PG[key][1]) + '</span><h2>' + esc(HEAD[key][0]) + '</h2></div><p class="chap-s">' + lead + '</p><div class="sum" id="sum"></div></header><div id="app"><p class="msg">Cargando…</p></div></main><footer class="wrap f">Los precios son estimaciones y los enlaces son de búsqueda o de la web de cada proveedor, sin comisiones. Comprobad el precio y la cancelación antes de pagar. <a href="index.html">Volver a la web principal</a></footer>';
-    $('themeBtn').addEventListener('click', function () {
-      var t = document.documentElement.getAttribute('data-theme'), dark = t ? t === 'dark' : !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
-      document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark'); try { localStorage.setItem('theme', dark ? 'light' : 'dark'); } catch (e) {}
-    });
-    mountDownload($('dlMount'), 'ic');
-    var toc = $('toc');
-    toc.addEventListener('toggle', function () {
-      if (!toc.open) return;
-      var items = [].slice.call(document.querySelectorAll('main .card[id], main .zone[id]')).map(function (el) { var h = el.querySelector('h2, h3'); return h && h.firstChild ? '<a href="#' + esc(el.id) + '">' + esc(h.firstChild.textContent || h.textContent) + '</a>' : ''; }).join('');
-      $('tocm').innerHTML = items || '<p class="msg">Sin secciones todavía.</p>';
-    });
-    toc.addEventListener('click', function (e) { if (e.target.closest('a')) toc.open = false; });
-    document.addEventListener('click', function (e) { if (toc.open && !toc.contains(e.target)) toc.open = false; });
-    var cur = document.querySelector('.tabs a[aria-current]'); if (cur && cur.scrollIntoView) { var tb = cur.parentNode; tb.scrollLeft = cur.offsetLeft - (tb.clientWidth - cur.offsetWidth) / 2; }
-  };
-  var summary = function () {
-    var c = counts(), ch = chosen();
-    $('sum').innerHTML = '<span><b>' + c.done + '</b> de <b>' + c.total + '</b> reservas hechas</span><span>' + (ch.length ? '<b>' + ch.length + '</b> alternativas elegidas' : 'Plan base') + ' · <a href="index.html#alternativas">cambiar</a></span>';
-  };
+  var onChange = null;
+  var summary = function () { if (onChange) onChange(); };
   var bind = function (root) {
     root.addEventListener('change', function (e) {
       var f = e.target.closest('[data-conf]');
@@ -621,7 +609,6 @@ var VNB = (function () {
     });
     window.addEventListener('storage', function (e) { if (e.key === SK || e.key === BK || e.key === CK) location.reload(); });
   };
-  var hashScroll = function () { if (location.hash) { var el = document.getElementById(location.hash.slice(1)); if (el) setTimeout(function () { el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); }, 150); } };
 
   /* Fotos de cada ficha: data-ph lleva las claves de assets/img y data-pt el título; addPhotos pone el carrusel de
      assets/js/gallery.js a la izquierda del texto (las opciones y categorías, debajo a todo el ancho) */
@@ -640,10 +627,9 @@ var VNB = (function () {
     });
   };
   var grp = function (ic, t, sub, z) { return '<div class="grp" style="--z: var(' + (z || '--teal') + ')"><span class="gi" aria-hidden="true"><span class="mi">' + ic + '</span></span><div><b>' + esc(t) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div></div>'; };
-  var pageStay = function () {
-    chrome('estancia', 'Estancia', 'Dónde dormir en cada tramo de vuestro itinerario, con cuatro categorías de precio (tres en los homestays de montaña y en el crucero). Cada botón abre la búsqueda con las fechas, tres personas y el rango de precio ya puestos.');
+  var pageStay = function (root) {
     var ss = stays();
-    $('app').innerHTML = '<div class="best"><span class="mi" aria-hidden="true">verified</span><div><b>Mejor sitio para reservar</b><p>Booking.com: la mayoría de las tarifas se cancelan gratis hasta unos días antes y se paga en el alojamiento, así que podéis reservar ya y ajustar después. Probad la misma búsqueda en Google Hoteles y comparad el precio final con impuestos. En Tết las habitaciones buenas se agotan.</p></div></div>' +
+    root.innerHTML = '<div class="best"><span class="mi" aria-hidden="true">verified</span><div><b>Mejor sitio para reservar</b><p>Booking.com: la mayoría de las tarifas se cancelan gratis hasta unos días antes y se paga en el alojamiento, así que podéis reservar ya y ajustar después. Probad la misma búsqueda en Google Hoteles y comparad el precio final con impuestos. En Tết las habitaciones buenas se agotan.</p></div></div>' +
       '<p class="note">Los precios son por <b>habitación para tres personas</b> y noche, con impuestos. «P. p.» es por persona y refleja el coste típico de la categoría.</p>' +
       grp('bed', 'Noche a noche', ss.length + (ss.length === 1 ? ' alojamiento' : ' alojamientos') + ' según vuestro itinerario', '--teal') + ss.map(function (s) {
         var c = s.c, T = c.cruise ? TIERS_CRUISE : (c.home ? TIERS_HOME : TIERS), base = c.cruise ? c.base * 1.3 / 3 : c.base * 1.3 / 3 * s.nights;
@@ -659,7 +645,7 @@ var VNB = (function () {
           (s.first ? '<p class="warn"><span class="mi" aria-hidden="true">schedule</span>Reservad desde la noche del 5: aterrizáis a la 1:10 del sábado y así entráis directamente a la habitación.</p>' : '') +
           '<p class="note">' + esc(c.tip) + (c.cruise ? ' El presupuesto base cuenta ~€87 p. p. por la noche en cabina; los precios habituales de mercado son más altos.' : '') + '</p>' + (c.picks ? '<p class="note"><b>Sugerencias:</b> ' + c.picks.map(function (h) { return linkA(L(h[0], U.bk(h[0] + ', Sa Pa, Vietnam', s.in, s.out, 0, 9999))) + ' (' + esc(h[1]) + ')'; }).join(' · ') + '. Precios orientativos de verano de 2026 en tiket.com; confirmad calefacción y tarifa de Tết antes de reservar.</p>' : '') + '<div class="tiers t' + T.length + '">' + tiers + '</div></section>';
       }).join('');
-    addPhotos($('app')); summary(); bind($('app')); addConf($('app')); hashScroll();
+    addPhotos(root); summary(); bind(root); addConf(root);
   };
 
 
@@ -688,10 +674,9 @@ var VNB = (function () {
       }).join('') + '</div></section>';
   };
 
-  var pageTransport = function () {
-    chrome('transporte', 'Transporte', 'El seguro de viaje y cada traslado de vuestro itinerario, con dos o tres formas de hacerlo, su precio y dónde comprarlo. Los billetes de tren se suelen abrir unos 60 días antes de la salida (confirmadlo en la web de Vietnam Railways).');
+  var pageTransport = function (root) {
     var ls = legs();
-    $('app').innerHTML = '<div class="best"><span class="mi" aria-hidden="true">verified</span><div><b>Mejor sitio para comprar</b><p><b>Vuelos:</b> comparad en Google Flights o Skyscanner y comprad en la web de la aerolínea. <b>Tren:</b> la web oficial de Vietnam Railways o un agente autorizado como Vexere (más fácil con tarjeta extranjera). <b>Autobús y traslados:</b> 12Go o Klook. <b>Ciudad:</b> Grab. <b>Seguro:</b> contratadlo ya, antes de nada más (ver abajo).</p></div></div>' + grp('health_and_safety', 'Antes de salir', 'Seguro de viaje', '--red') + insHtml() + grp('route', 'Traslados, día a día', ls.length + ' trayectos con dos o tres formas de hacerlos', '--indigo') +
+    root.innerHTML = '<div class="best"><span class="mi" aria-hidden="true">verified</span><div><b>Mejor sitio para comprar</b><p><b>Vuelos:</b> comparad en Google Flights o Skyscanner y comprad en la web de la aerolínea. <b>Tren:</b> la web oficial de Vietnam Railways o un agente autorizado como Vexere (más fácil con tarjeta extranjera). <b>Autobús y traslados:</b> 12Go o Klook. <b>Ciudad:</b> Grab. <b>Seguro:</b> contratadlo ya, antes de nada más (ver abajo).</p></div></div>' + grp('health_and_safety', 'Antes de salir', 'Seguro de viaje', '--red') + insHtml() + grp('route', 'Traslados, día a día', ls.length + ' trayectos con dos o tres formas de hacerlos', '--indigo') +
       ls.map(function (l) {
         return '<section class="card' + (done[l.stuff] ? ' isdone' : '') + '" id="' + l.stuff + '"' + phA(l.ph, l.t) + ' style="--z: var(' + (l.d ? '--teal' : '--muted') + ')"><header class="ch"><div><h2>' + esc(l.t) + '</h2><p class="meta"><span class="mi" aria-hidden="true">calendar_month</span>' + (l.d ? '<b>' + longD(l.d) + '</b> · ' : '') + esc(l.s) + '</p></div>' + checkH(l.stuff) + '</header><div class="opts">' +
           l.opts.map(function (o) {
@@ -700,30 +685,30 @@ var VNB = (function () {
             return '<div class="opt' + (o.best ? ' rec' : '') + (o.sel ? ' sel' : '') + '"><span class="mi mic" aria-hidden="true">' + (mIcon[o.m] || 'commute') + '</span><div class="ob"><div class="oh"><b>' + esc(o.n) + '</b>' + (o.best ? '<span class="pill ok">Recomendada</span>' : '') + (o.sel ? '<span class="pill pref"><span class="mi" aria-hidden="true">star</span>En tu itinerario</span>' : '') + '</div><p class="op"><span>' + esc(o.p) + '</span>' + (o.t ? '<span><span class="mi" aria-hidden="true">schedule</span>' + esc(o.t) + '</span>' : '') + '</p><p class="d">' + esc(o.note) + '</p>' + rail + (o.buy.length ? '<div class="lks">' + o.buy.map(function (b, i) { return linkA(i === 0 ? L(b.n, b.u, 1) : b, 'btn mini' + (i === 0 ? ' primary' : '')); }).join('') + '</div>' : '') + '</div></div>';
           }).join('') + '</div></section>';
       }).join('');
-    addPhotos($('app')); summary(); bind($('app')); addConf($('app')); hashScroll();
+    addPhotos(root); summary(); bind(root); addConf(root);
   };
 
-  var pageEvents = function () {
-    chrome('eventos', 'Eventos', 'Entradas, excursiones y extras de vuestro itinerario elegido, con el mejor sitio para comprarlos. Si cambiáis las alternativas, esta lista cambia con ellas.');
+  var pageEvents = function (root) {
     var es = events(), f = 'all';
     var draw = function () {
       var byDay = {};
       es.forEach(function (e) { if (f === 'buy' && e.how === 'taquilla') return; if (f === 'door' && e.how !== 'taquilla') return; (byDay[e.d] = byDay[e.d] || []).push(e); });
       var days = Object.keys(byDay).sort(function (a, b) { return ORDER.indexOf(a) - ORDER.indexOf(b); });
       var HOW = { online: ['Comprar en línea', 'language'], tour: ['Reservar excursión', 'tour'], taquilla: ['En la entrada', 'storefront'] };
-      $('list').innerHTML = days.length ? days.map(function (d) {
+      root.querySelector('.evlist').innerHTML = days.length ? days.map(function (d) {
         return '<section class="dayg"><h2>' + longD(d) + '<small>' + esc((plan0[d] || '')) + '</small></h2>' + byDay[d].map(function (e) {
           var h = HOW[e.how];
           return '<article class="card ev' + (done[evKey(e)] ? ' isdone' : '') + '" id="ev-' + e.id + '"' + phA(e.ph || (ALT_BY[e.alt] && VN.altImgs(ALT_BY[e.alt])), e.t) + ' style="--z: var(--gold)"><header class="ch"><div><h3>' + esc(e.t) + (e.alt && e.alt !== '*' ? ' <span class="pill pref">Alternativa elegida</span>' : '') + '</h3><p class="meta"><span class="pill"><span class="mi" aria-hidden="true">' + h[1] + '</span>' + h[0] + '</span> <b>' + esc(e.p) + '</b></p></div>' + (e.links.length ? checkH(evKey(e), e.id === 'seguro' ? 'Contratado' : '') : '') + '</header><p class="d">' + esc(e.w) + '</p><p class="note">' + esc(e.tip) + '</p>' + (e.links.length ? '<div class="lks">' + e.links.map(function (b, i) { return linkA(i === 0 ? L(b.n, b.u, 1) : b, 'btn mini' + (i === 0 ? ' primary' : '')); }).join('') + '</div>' : '') + '</article>';
         }).join('') + '</section>';
       }).join('') : '<p class="msg">No hay nada en esta vista.</p>';
-      addPhotos($('list')); addConf($('list')); hashScroll();
+      addPhotos(root.querySelector('.evlist')); addConf(root.querySelector('.evlist'));
     };
     var plan0 = {};
-    $('app').innerHTML = '<div class="best"><span class="mi" aria-hidden="true">verified</span><div><b>Mejor sitio para comprar</b><p>Cuando existe, la <b>web oficial</b> (sin comisión). Para excursiones con recogida, GetYourGuide, Viator o Klook: cancelación gratuita y reseñas. Las entradas de monumentos baratos se compran en la taquilla.</p></div></div><div class="seg" role="group" aria-label="Filtrar"><button type="button" data-f="all" aria-pressed="true">Todo</button><button type="button" data-f="buy" aria-pressed="false">Por reservar</button><button type="button" data-f="door" aria-pressed="false">En la entrada</button></div><div id="list"></div>';
-    $('app').querySelector('.seg').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (!b) return; f = b.dataset.f; this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); draw(); });
-    load().then(function (p) { Object.keys(p).forEach(function (k) { plan0[k] = p[k].place; }); }).catch(function () {}).then(function () { draw(); });
-    summary(); bind($('app'));
+    root.innerHTML = '<div class="best"><span class="mi" aria-hidden="true">verified</span><div><b>Mejor sitio para comprar</b><p>Cuando existe, la <b>web oficial</b> (sin comisión). Para excursiones con recogida, GetYourGuide, Viator o Klook: cancelación gratuita y reseñas. Las entradas de monumentos baratos se compran en la taquilla.</p></div></div><div class="seg" role="group" aria-label="Filtrar"><button type="button" data-f="all" aria-pressed="true">Todo</button><button type="button" data-f="buy" aria-pressed="false">Por reservar</button><button type="button" data-f="door" aria-pressed="false">En la entrada</button></div><div class="evlist"></div>';
+    root.querySelector('.seg').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (!b) return; f = b.dataset.f; this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); draw(); });
+    try { if (!plan) plan = parse(VN.DAYS_HTML); Object.keys(plan).forEach(function (k) { plan0[k] = plan[k].place; }); } catch (e) {}
+    draw();
+    summary(); bind(root);
   };
 
 
@@ -736,8 +721,7 @@ var VNB = (function () {
     catba: function () { return has('catba'); }, dalat: function () { return has('dalat'); }
   };
   var NOMAP = /^(Puestos|Cena |Comida en|Tortita|Marisco del|Lẩu)/;
-  var pageFood = function () {
-    chrome('comida', 'Comida', 'Dónde comer en cada zona de vuestro itinerario, en tres tramos de precio: callejero, medio y especial. Los lugares salen de guías públicas (Michelin, Fodor’s, Time Out y prensa vietnamita) y los precios son orientativos por persona. Si cambiáis las alternativas, las zonas cambian con ellas.');
+  var pageFood = function (root) {
     var F = VNFOOD, zs = F.ZONES.filter(function (z) { return FOOD_OK[z.id](); }), flt = 0;
     var mapA = function (sp, z) { return NOMAP.test(sp.n) ? '' : '<a class="btn mini" href="https://www.google.com/maps/search/?api=1&query=' + enc(sp.n + ' ' + z.city) + '" target="_blank" rel="noopener noreferrer"><span class="mi" aria-hidden="true">map</span>Ver en Google Maps<span class="mi" aria-hidden="true">open_in_new</span></a>'; };
     var spotH = function (sp, z) {
@@ -753,23 +737,74 @@ var VNB = (function () {
         '<div class="zintro"' + phA(z.ph, z.n) + '><p class="dishes"><span class="dl"><span class="mi" aria-hidden="true">restaurant_menu</span>Qué probar</span>' + z.dishes.map(function (d) { return '<span class="dish">' + esc(d) + '</span>'; }).join('') + '</p><p class="note">' + esc(z.tip) + '</p></div><div class="lanes" style="--r: ' + (rows + 1) + '">' + lanes + '</div></section>';
     };
     var apply = function () {
-      var app = $('app');
+      var app = root;
       app.querySelectorAll('.lane').forEach(function (l) { l.hidden = !!flt && +l.dataset.t !== flt; });
       app.querySelectorAll('.tierleg button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.f === flt)); });
       app.classList.toggle('one', !!flt);
     };
-    $('app').innerHTML = '<div class="best"><span class="mi" aria-hidden="true">verified</span><div><b>Cómo usar esta página</b><p>Elegid el tramo de precio y bajad a la zona donde estéis cada día. En cada ficha, «Ver en Google Maps» abre la búsqueda del sitio para ver reseñas recientes, fotos y el horario de hoy.</p></div></div>' +
+    root.innerHTML = '<div class="best"><span class="mi" aria-hidden="true">verified</span><div><b>Cómo usar esta página</b><p>Elegid el tramo de precio y bajad a la zona donde estéis cada día. En cada ficha, «Ver en Google Maps» abre la búsqueda del sitio para ver reseñas recientes, fotos y el horario de hoy.</p></div></div>' +
       '<p class="warn"><span class="mi" aria-hidden="true">celebration</span><span><b>Tết (5–10 de febrero):</b> muchos locales de barrio cierran entre 3 y 7 días porque sus dueños viajan a sus pueblos. Los puestos del centro, los sitios turísticos y los hoteles suelen seguir abiertos, pero comprobad siempre el horario antes de ir y tened un plan B (el restaurante del hotel o un supermercado).</span></p>' +
       '<div class="tierleg" role="group" aria-label="Filtrar por precio"><button type="button" data-f="0" aria-pressed="true" style="--tz: var(--red)"><span class="kb">Todo</span><b>Los tres tramos</b><small>Ver todo junto</small></button>' + F.TIERS.map(function (t) { return '<button type="button" data-f="' + t.t + '" aria-pressed="false" style="--tz: var(' + t.z + ')"><span class="kb">' + t.k + '</span><b>' + t.n + '</b><small>' + t.d + '</small></button>'; }).join('') + '</div>' +
       '<nav class="zchips" aria-label="Ir a una zona">' + zs.map(function (z) { return '<a href="#food-' + z.id + '" style="--z: var(' + z.c + ')"><span class="mi" aria-hidden="true">' + z.ic + '</span>' + esc(z.n) + '</a>'; }).join('') + '</nav>' +
       zs.map(zoneH).join('') + '<p class="note">Los precios son estimaciones para una comida por persona (1 € ≈ 30.000 ₫) y las direcciones se indican solo cuando constan en una fuente. Las menciones de Michelin son de las guías de 2023–2025: comprobad la edición vigente. Los locales abren, cierran y cambian: confirmad antes de ir.</p>';
-    addPhotos($('app'));
-    $('app').querySelector('.tierleg').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (!b) return; flt = +b.dataset.f; apply(); });
-    $('sum').innerHTML = '<span><b>' + zs.length + '</b> zonas según vuestro itinerario</span><span>' + (chosen().length ? '<b>' + chosen().length + '</b> alternativas elegidas' : 'Plan base') + ' · <a href="index.html#alternativas">cambiar</a></span>';
+    addPhotos(root);
+    root.querySelector('.tierleg').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (!b) return; flt = +b.dataset.f; apply(); });
     window.addEventListener('storage', function (e) { if (e.key === SK) location.reload(); });
-    hashScroll();
+   
   };
 
-  var boot = function (page) { ({ stay: pageStay, transport: pageTransport, events: pageEvents, food: pageFood })[page](); };
-  return { boot: boot, counts: counts, foodZone: function (id) { return FOOD_OK[id](); }, dayHtml: dayHtml, mountDownload: mountDownload, download: download, bind: function (root) { root.addEventListener('change', function (e) { var i = e.target.closest('[data-done]'); if (i) toggle(i.dataset.done, i.checked); }); }, setMode: function (m) { mode = m; }, reload: loadSel, esc: esc };
+  /* Pestañas de reservas.html: las cuatro se pintan a la vez (los enlaces #id de cualquier ficha funcionan) y se muestra una */
+  var TABS = [['estancia', 'Estancia', 'hotel', pageStay], ['transporte', 'Transporte', 'directions_transit', pageTransport], ['entradas', 'Entradas', 'confirmation_number', pageEvents], ['comida', 'Comida', 'restaurant', pageFood]];
+  var hub = function () {
+    var app = $('app'), bar = $('rtabs'), TK = 'vn-rtab', cur = null;
+    app.innerHTML = TABS.map(function (t) { return '<section class="rpanel" id="' + t[0] + '" role="tabpanel" aria-labelledby="t-' + t[0] + '" tabindex="-1" hidden></section>'; }).join('');
+    TABS.forEach(function (t) { try { t[3]($(t[0])); } catch (e) { if (window.console) console.error(e); } });
+    var pendOf = function () { var c = { estancia: 0, transporte: 0, entradas: 0 }; pending().forEach(function (x) { c[x.tab]++; }); return c; };
+    bar.innerHTML = TABS.map(function (t) { return '<button type="button" role="tab" id="t-' + t[0] + '" aria-controls="' + t[0] + '"><span class="mi" aria-hidden="true">' + t[2] + '</span>' + t[1] + '<span class="cnt" hidden></span></button>'; }).join('');
+    onChange = function () {
+      var c = counts(), pc = pendOf(), pct = c.total ? Math.round(c.done / c.total * 100) : 0, ch = chosen();
+      $('rsDone').textContent = c.done; $('rsTotal').textContent = c.total; $('rsBar').style.width = pct + '%';
+      $('rsAlt').innerHTML = (ch.length ? '<b>' + ch.length + '</b> alternativas elegidas' : 'Plan base') + ' · <a href="eventos.html">cambiar</a>';
+      TABS.forEach(function (t) {
+        var n = pc[t[0]], el = $('t-' + t[0]).querySelector('.cnt');
+        if (n === undefined) { el.hidden = true; return; }
+        el.hidden = false; el.textContent = n || '✓'; el.className = 'cnt' + (n ? '' : ' ok');
+        el.title = n ? n + ' por reservar' : 'Todo reservado';
+      });
+    };
+    var show = function (k, push) {
+      if (k === cur) return;
+      var go = function () {
+        TABS.forEach(function (t) { var on = t[0] === k; $(t[0]).hidden = !on; $('t-' + t[0]).setAttribute('aria-selected', String(on)); $('t-' + t[0]).tabIndex = on ? 0 : -1; });
+        cur = k;
+      };
+      if (cur) VNS.swap(go); else go();
+      try { localStorage.setItem(TK, k); } catch (e) {}
+      if (push) history.replaceState(null, '', '#' + k);
+    };
+    bar.addEventListener('click', function (e) { var b = e.target.closest('[role="tab"]'); if (b) { show(b.getAttribute('aria-controls'), true); window.scrollTo({ top: Math.min(window.scrollY, bar.offsetTop - 80) }); } });
+    bar.addEventListener('keydown', function (e) {
+      var i = TABS.map(function (t) { return t[0]; }).indexOf(cur), n = TABS.length, k = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i + n - 1) % n : -1;
+      if (k > -1) { e.preventDefault(); show(TABS[k][0], true); $('t-' + TABS[k][0]).focus(); }
+    });
+    /* #estancia abre la pestaña; #id de una ficha abre su pestaña y la resalta */
+    var fromHash = function () {
+      var h = location.hash.slice(1), el = h && $(h);
+      if (el && el.classList.contains('rpanel')) { show(h); return true; }
+      if (el) { var pn = el.closest('.rpanel'); if (pn) { show(pn.id); setTimeout(function () { el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); }, 60); return true; } }
+      return false;
+    };
+    window.addEventListener('hashchange', fromHash);
+    if (!fromHash()) { var last = null; try { last = localStorage.getItem(TK); } catch (e) {} show(last && $(last) ? last : 'estancia'); }
+    onChange();
+    /* Índice: fichas de la pestaña visible, con su color y si ya están reservadas */
+    VNS.toc = function () {
+      var p = $(cur); if (!p) return [];
+      return [].slice.call(p.querySelectorAll('.card[id], .zone[id]')).map(function (el) {
+        var h = el.querySelector('h2, h3'), m = el.querySelector('.meta'), cb = el.querySelector('[data-done]');
+        return { href: '#' + el.id, label: h ? (h.firstChild.textContent || h.textContent).trim() : el.id, sub: m ? m.textContent.trim() : '', z: getComputedStyle(el).getPropertyValue('--z').trim() || '', tag: cb ? (cb.checked ? 'Hecho' : 'Pendiente') : '', ok: !!(cb && cb.checked) };
+      });
+    };
+  };
+  return { hub: hub, pending: pending, counts: counts, foodZone: function (id) { return FOOD_OK[id](); }, dayHtml: dayHtml, mountDownload: mountDownload, download: download, bind: function (root) { root.addEventListener('change', function (e) { var i = e.target.closest('[data-done]'); if (i) toggle(i.dataset.done, i.checked); }); }, setMode: function (m) { mode = m; }, reload: loadSel, esc: esc };
 })();
