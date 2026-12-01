@@ -361,6 +361,23 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .warn { border-left: 5px solid var(--red); padding: .75rem 1rem; background: color-mix(in srgb, var(--red) 9%, var(--surface)); }
 footer { text-align: center; padding-block: 1.5rem; color: var(--muted); font-size: .9rem; }
 
+
+/* Índice lateral: solo en pantallas anchas, donde sobra margen; en móvil y tablet mandan la barra de días y el menú. */
+.rail { display: none; }
+@media (min-width: 1380px) {
+  .rail { display: block; position: fixed; right: 14px; top: 50%; transform: translateY(-50%); z-index: 4; }
+  .rail ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-end; }
+  .rail a { display: flex; align-items: center; justify-content: flex-end; gap: .55rem; min-height: 36px; padding: 0 4px 0 8px; text-decoration: none; color: var(--fg); border-radius: 18px; }
+  .rail .rl { font-size: .82rem; font-weight: 600; padding: 3px 10px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); opacity: 0; transform: translateX(6px); transition: opacity .15s, transform .15s; pointer-events: none; white-space: nowrap; }
+  .rail .rd { width: 10px; height: 10px; border-radius: 50%; background: var(--line); border: 2px solid var(--muted); box-sizing: content-box; transition: transform .15s, background .15s, border-color .15s; }
+  .rail a:hover .rl, .rail a:focus-visible .rl, .rail a[aria-current="true"] .rl { opacity: 1; transform: none; }
+  .rail a:hover .rd, .rail a:focus-visible .rd { transform: scale(1.25); border-color: var(--fg); }
+  .rail a[aria-current="true"] .rd { background: var(--red); border-color: var(--red); transform: scale(1.25); }
+  .rail a[aria-current="true"] .rl { border-color: var(--red); }
+  .rail a:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .rail .rl, .rail .rd { transition: none; } }
+
 @media (max-width: 760px) {
   .sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -889,6 +906,8 @@ div.sdiv:not(.wrap) { margin-top: 2rem; }
   <div class="progress" aria-hidden="true"><span id="navProg"></span></div>
 </nav>
 
+<nav class="rail" id="rail" aria-label="Índice de la página"><ul><li><a href="#ruta"><span class="rl">Ruta</span><i class="rd" aria-hidden="true"></i></a></li><li><a href="#dias"><span class="rl">Día a día</span><i class="rd" aria-hidden="true"></i></a></li><li><a href="#actividades"><span class="rl">Actividades</span><i class="rd" aria-hidden="true"></i></a></li><li><a href="#alternativas"><span class="rl">Alternativas</span><i class="rd" aria-hidden="true"></i></a></li><li><a href="#reservas"><span class="rl">Reservar</span><i class="rd" aria-hidden="true"></i></a></li><li><a href="#presupuesto"><span class="rl">Presupuesto</span><i class="rd" aria-hidden="true"></i></a></li><li><a href="#notas"><span class="rl">Notas</span><i class="rd" aria-hidden="true"></i></a></li></ul></nav>
+
 <main class="wrap">
   <div class="legend" aria-label="Leyenda de colores">
     <span style="--c: var(--red)">Ho Chi Minh</span>
@@ -931,7 +950,7 @@ div.sdiv:not(.wrap) { margin-top: 2rem; }
     <div><span class="chap-k">Capítulo 2 · Día a día</span><h2>Día a día</h2></div>
     <p class="chap-s">Del viernes 5 al domingo 21. El color indica la zona.</p>
   </header>
-  <div class="days">
+  <div class="days" id="dias">
 
     <section class="day trip" id="vie5">
       <div class="date"><span class="dow">Viernes</span><span class="num">5</span><span class="place">Madrid → Ho Chi Minh</span></div>
@@ -3161,6 +3180,22 @@ div.sdiv:not(.wrap) { margin-top: 2rem; }
   }
   played = window.scrollY > limit();
   window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+})();
+</script>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('#rail a'));
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var map = {};
+  links.forEach(function (a) { var el = document.getElementById(a.getAttribute('href').slice(1)); if (el) map[el.id] = a; });
+  var vis = {};
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { vis[e.target.id] = e.isIntersecting; });
+    var cur = links.filter(function (a) { return vis[a.getAttribute('href').slice(1)]; })[0];
+    if (cur) links.forEach(function (a) { if (a === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
 })();
 </script>
 </body>
