@@ -133,7 +133,7 @@ h1 { font-family: var(--display); font-weight: 900; font-size: clamp(2.2rem, 7vw
 }
 
 /* Navegación */
-.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sky-top); }
 .nav .wrap { display: flex; align-items: center; gap: .5rem; }
 .nav ul { flex: 1; min-width: 0; }
@@ -711,7 +711,7 @@ details.dl > summary::-webkit-details-marker { display: none; }
 .nav #dlNav { display: contents; }
 .nav details.dl > summary .mi { font-size: 1.6rem; }
 .nav .dlm { left: auto; right: 0; }
-.dlm { position: absolute; left: 0; top: calc(100% + .4rem); z-index: 40; min-width: 16rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.25); padding: .4rem; display: grid; }
+.dlm { position: absolute; left: 0; top: calc(100% + .4rem); z-index: 40; max-height: calc(100vh - 5rem); overflow-y: auto; min-width: 16rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.25); padding: .4rem; display: grid; }
 .dlm button { display: grid; grid-template-columns: 2rem 1fr; column-gap: .5rem; text-align: left; padding: .5rem .65rem; border: 0; background: none; border-radius: 10px; cursor: pointer; min-height: 3.25rem; align-items: center; font: inherit; color: inherit; }
 .dlm button:hover { background: color-mix(in srgb, var(--gold) 14%, transparent); }
 .dlm button .mi { grid-row: span 2; font-size: 1.5rem; color: var(--gold); }
@@ -1312,7 +1312,7 @@ div.sdiv:not(.wrap) { margin-top: 2rem; }
 <script src="assets/js/data.js"></script>
 <script src="assets/js/gallery.js"></script>
 <script src="assets/js/food.js"></script>
-<script src="assets/js/book.js?v=20261206"></script>
+<script src="assets/js/book.js?v=20261207"></script>
 <script>
 (function () {
   var NS = 'http://www.w3.org/2000/svg';
