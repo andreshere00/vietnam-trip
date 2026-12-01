@@ -366,21 +366,74 @@ var VNB = (function () {
     o.push('END:VCALENDAR');
     return o.join('\r\n');
   };
-  var download = function (fmt) {
+  /* PDF: documento HTML con el estilo de la web (se imprime desde el navegador y se guarda como PDF) */
+  var absU = function (u) { try { return new URL(u, location.href).href; } catch (e) { return u; } };
+  var aTag = function (l, txt) { return '<a href="' + esc(absU(l.u)) + '">' + esc(txt || l.n) + '</a>'; };
+  var PDF_CSS = ':root{--ink:#12161c;--muted:#4a5361;--line:#d3d8e0;--red:#c01c17;--yellow:#ffcd00;--gold:#8a5a00;--teal:#0b6a80;--indigo:#27439a;--jade:#1f7a45;--cream:#f5f6f8}' +
+    '@page{size:A4;margin:14mm 13mm}*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+    'body{margin:0;font:10.5pt/1.45 Inter,system-ui,"Segoe UI",sans-serif;color:var(--ink);background:#fff}a{color:var(--indigo);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}' +
+    '.bar{position:sticky;top:0;background:var(--cream);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center;font-size:10pt}.bar button{font:inherit;font-weight:700;background:var(--red);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}' +
+    '.hero{background:linear-gradient(#dbe7f5,#f5f6f8);padding:22px 20px 16px;border-bottom:5px solid var(--red);box-shadow:0 3px 0 var(--yellow);margin-bottom:16px}' +
+    '.eye{margin:0 0 4px;font-size:8.5pt;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}h1{margin:0 0 6px;font-size:25pt;font-weight:900;line-height:1.05}.hero p{margin:2px 0;color:var(--muted)}' +
+    '.day{border:1px solid var(--line);border-left:5px solid var(--indigo);border-radius:10px;margin:0 0 12px;padding:10px 14px 8px;break-inside:auto}' +
+    '.day>header{display:flex;align-items:baseline;gap:10px;margin-bottom:6px;break-after:avoid}.dn{background:var(--indigo);color:#fff;font-weight:800;border-radius:7px;padding:1px 9px;font-size:12pt}.day h2{margin:0;font-size:12.5pt;font-weight:800}.day h2::first-letter{text-transform:uppercase}.day h2 small{display:block;font-size:9.5pt;font-weight:500;color:var(--muted);text-transform:none}' +
+    '.ev{list-style:none;margin:0;padding:0}.ev li{display:grid;grid-template-columns:48px 1fr;gap:8px;padding:3px 0;border-top:1px dashed var(--line);break-inside:avoid}.ev li:first-child{border-top:0}.t{font-weight:700;font-variant-numeric:tabular-nums;color:var(--red)}.ev h3{margin:0;font-size:10.5pt;font-weight:700}.ev p{margin:0;color:var(--muted);font-size:9.5pt}.x{font-size:7.5pt;font-weight:700;border:1px solid var(--gold);color:var(--gold);border-radius:9px;padding:0 6px;margin-left:6px;vertical-align:1px}' +
+    '.bk{margin-top:7px;padding:7px 10px;background:var(--cream);border-radius:8px;break-inside:avoid}.bk h4{margin:0 0 3px;font-size:8.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}.bk ul{margin:0;padding-left:16px}.bk li{margin:1px 0;font-size:9.5pt}.bk b a{font-weight:700}.bk small{color:var(--muted)}' +
+    '.st{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;break-inside:avoid}.st h2{margin:0 0 4px;font-size:12.5pt}.st li{margin:2px 0}.fn{font-size:8.5pt;color:var(--muted);margin:14px 0 0}' +
+    '@media print{.bar{display:none}.hero{margin-top:0}}@media screen{body{max-width:900px;margin:0 auto}.day,.st{margin-left:12px;margin-right:12px}}';
+  var bookingRows = function (d) {
+    var x = forDay(d), rows = [];
+    x.stays.forEach(function (s) {
+      var l = s.c.cruise ? L('Elegir crucero', 'estancia.html#' + s.id) : L('Buscar ' + s.c.name, bkLink(s, TIERS[1]));
+      rows.push('<li><b>' + aTag(l, 'Alojamiento en ' + s.c.name) + '</b> <small>· ' + s.nights + (s.nights > 1 ? ' noches' : ' noche') + ' (' + s.in + ' → ' + s.out + ')</small></li>');
+    });
+    x.legs.forEach(function (l) {
+      var o = l.opts.filter(function (q) { return q.best; })[0] || l.opts.filter(function (q) { return q.sel; })[0] || l.opts[0], b = bestLink(o.buy) || bestLink(l.opts[l.opts.length - 1].buy);
+      rows.push('<li><b>' + (b ? aTag(b, l.t) : esc(l.t)) + '</b> <small>· ' + esc(o.n) + ' · ' + esc(o.p) + '</small></li>');
+    });
+    x.events.forEach(function (e) {
+      var b = bestLink(e.links), more = e.links.filter(function (q) { return q !== b; });
+      rows.push('<li><b>' + (b ? aTag(b, e.t) : esc(e.t)) + '</b> <small>· ' + esc(e.p) + (more.length ? ' · también: ' : '') + '</small>' + more.map(function (q) { return aTag(q); }).join(', ') + '</li>');
+    });
+    return rows;
+  };
+  var pdfHtml = function () {
+    var ch = chosen(), days = ORDER.map(function (d) {
+      var p = planDay(d), bk = bookingRows(d);
+      return '<section class="day"><header><span class="dn">' + dnum(d) + '</span><h2>' + esc(longD(d)) + '<small>' + esc(p.place) + (p.sw ? ' · ' + esc(p.sw.title) : '') + '</small></h2></header><ul class="ev">' +
+        p.items.map(function (i) { return '<li><span class="t">' + esc(i.time) + '</span><div><h3>' + esc(i.title) + (i.alt && !p.sw ? '<span class="x">extra</span>' : '') + '</h3>' + (i.text ? '<p>' + esc(i.text) + '</p>' : '') + '</div></li>'; }).join('') + '</ul>' +
+        (bk.length ? '<div class="bk"><h4>Reservas y enlaces</h4><ul>' + bk.join('') + '</ul></div>' : '') + '</section>';
+    }).join('');
+    var st = stays().map(function (s) { var l = s.c.cruise ? L('', 'estancia.html#' + s.id) : L('', bkLink(s, TIERS[1])); return '<li><a href="' + esc(absU(l.u)) + '">' + esc(s.c.name) + '</a>: ' + s.in + ' → ' + s.out + ' (' + s.nights + (s.nights > 1 ? ' noches' : ' noche') + ')</li>'; }).join('');
+    return '<!doctype html><html lang="es"><head><meta charset="utf-8"><base href="' + esc(location.href) + '"><title>Vietnam 5–21 febrero 2027</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"><style>' + PDF_CSS + '</style></head><body>' +
+      '<div class="bar"><button type="button" onclick="window.print()">Guardar como PDF / imprimir</button><span>En el diálogo de impresión elegid «Guardar como PDF».</span></div>' +
+      '<div class="hero"><p class="eye">Vietnam · Tết 2027</p><h1>5–21 de febrero de 2027</h1><p>Itinerario seleccionado para tres viajeros, con horas, actividades y enlaces de reserva.</p><p>' + (ch.length ? 'Alternativas elegidas: ' + esc(ch.map(function (a) { return a.title; }).join('; ')) + '.' : 'Plan base, sin alternativas.') + '</p></div>' +
+      days + '<section class="st"><h2>Alojamiento</h2><ul>' + st + '</ul></section><p class="fn">Horas locales de cada lugar. Precios y horarios son estimaciones; confirmadlos al reservar. Los enlaces son de búsqueda o de la web de cada proveedor, sin comisiones.</p></body></html>';
+  };
+  var printPdf = function (win) {
+    var html = pdfHtml(), go = function (w) { var ready = w.document.fonts && w.document.fonts.ready ? Promise.race([w.document.fonts.ready, new Promise(function (r) { setTimeout(r, 2500); })]) : Promise.resolve(); ready.then(function () { w.focus(); w.print(); }); };
+    if (win && !win.closed) { win.document.open(); win.document.write(html); win.document.close(); win.addEventListener('load', function () { go(win); }); setTimeout(function () { if (!win.closed && win.document.readyState === 'complete' && !win.__p) { win.__p = 1; go(win); } }, 1200); return; }
+    var f = document.createElement('iframe'); f.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0'; document.body.appendChild(f);
+    f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
+    setTimeout(function () { go(f.contentWindow); setTimeout(function () { f.remove(); }, 60000); }, 600);
+  };
+  var download = function (fmt, win) {
     return load().then(function () {
-      if (fmt === 'ics') saveFile('vietnam-itinerario.ics', 'text/calendar', ical());
+      if (fmt === 'pdf') printPdf(win);
+      else if (fmt === 'ics') saveFile('vietnam-itinerario.ics', 'text/calendar', ical());
       else saveFile('vietnam-itinerario.txt', 'text/plain', txt());
     });
   };
   /* Botón con menú de formatos; se monta en el elemento dado */
   var mountDownload = function (el, cls) {
     var ic = cls === 'ic';
-    el.innerHTML = '<details class="dl ' + (ic ? 'dlic' : '') + '"><summary class="' + (ic ? 'ibtn theme-btn' : 'btn') + '" title="Descargar el itinerario seleccionado" aria-label="Descargar el itinerario seleccionado"><span class="mi" aria-hidden="true">download</span>' + (ic ? '' : '<span class="dlt">Descargar itinerario</span>') + '</summary><div class="dlm" role="menu"><button type="button" role="menuitem" data-fmt="ics"><span class="mi" aria-hidden="true">calendar_month</span><b>Calendario (.ics)</b><small>Para Google, Apple u Outlook</small></button><button type="button" role="menuitem" data-fmt="txt"><span class="mi" aria-hidden="true">description</span><b>Texto (.txt)</b><small>Día a día, para leer o imprimir</small></button></div></details>';
+    el.innerHTML = '<details class="dl ' + (ic ? 'dlic' : '') + '"><summary class="' + (ic ? 'ibtn theme-btn' : 'btn') + '" title="Descargar el itinerario seleccionado" aria-label="Descargar el itinerario seleccionado"><span class="mi" aria-hidden="true">download</span>' + (ic ? '' : '<span class="dlt">Descargar itinerario</span>') + '</summary><div class="dlm" role="menu"><button type="button" role="menuitem" data-fmt="ics"><span class="mi" aria-hidden="true">calendar_month</span><b>Calendario (.ics)</b><small>Para Google, Apple u Outlook</small></button><button type="button" role="menuitem" data-fmt="pdf"><span class="mi" aria-hidden="true">picture_as_pdf</span><b>PDF</b><small>Con el estilo de la web y enlaces de reserva</small></button><button type="button" role="menuitem" data-fmt="txt"><span class="mi" aria-hidden="true">description</span><b>Texto (.txt)</b><small>Día a día, para leer o imprimir</small></button></div></details>';
     var dt = el.querySelector('details');
     dt.addEventListener('click', function (e) {
       var b = e.target.closest('[data-fmt]'); if (!b) return;
       b.disabled = true;
-      download(b.dataset.fmt).catch(function () { alert('No se ha podido preparar la descarga. Si abrís el archivo desde el disco, servid la carpeta o usad la web publicada.'); }).then(function () { b.disabled = false; dt.open = false; });
+      var win = b.dataset.fmt === 'pdf' ? window.open('', '_blank') : null;
+      download(b.dataset.fmt, win).catch(function () { alert('No se ha podido preparar la descarga. Si abrís el archivo desde el disco, servid la carpeta o usad la web publicada.'); }).then(function () { b.disabled = false; dt.open = false; });
     });
     document.addEventListener('click', function (e) { if (!dt.contains(e.target)) dt.open = false; });
   };
