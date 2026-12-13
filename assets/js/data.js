@@ -5,7 +5,7 @@ var VN = (function () {
   var COST = {
     vie5: ['trans:5', 'note:El billete va en el presupuesto'],
     sab6: ['trans:8', '', 'trans:3', 'act:1,trans:3', 'food:10', 'trans:2', '', 'food:15'],
-    dom7: ['act:45', 'note:Entrada incluida en la excursión', 'act:20,note:Balas aparte', 'note:Incluido en la excursión', 'note:Incluido en la excursión', '', 'food:10'],
+    dom7: ['act:20', 'note:Entrada incluida en la excursión', 'act:20,note:Balas aparte', 'food:10', 'note:Compras aparte; unos €30–60', '', 'act:12', 'food:10'],
     lun8: ['', 'act:2,trans:2', 'food:6', '', 'trans:7', 'fly:60', 'trans:7', '', 'food:12'],
     mar9: ['food:4', 'act:4', 'food:8', 'note:Compras aparte', 'act:4', 'food:12'],
     mie10: ['trans:25', 'act:6', 'food:8', 'act:2', 'food:3', 'food:12'],
@@ -30,6 +30,9 @@ var VN = (function () {
     ngochoang: { lon: 106.6985, lat: 10.7922, l: 'Emperador de Jade', full: 'Pagoda del Emperador de Jade (Phước Hải)', t: 'mon' },
     thienhau: { lon: 106.6603, lat: 10.7527, l: 'Thiên Hậu', full: 'Templo de Thiên Hậu (Chợ Lớn)', t: 'mon' },
     benthanh: { lon: 106.698, lat: 10.7725, l: 'Bến Thành', full: 'Mercado de Bến Thành', t: 'mkt' },
+    takashimaya: { lon: 106.7005, lat: 10.7733, l: 'Takashimaya', full: 'Centros comerciales Takashimaya y Saigon Centre', t: 'mkt' },
+    opera: { lon: 106.7032, lat: 10.7767, l: 'Ópera', full: 'Teatro Municipal, Ayuntamiento y calle Đồng Khởi', t: 'mon' },
+    bitexco: { lon: 106.7044, lat: 10.7717, l: 'Bitexco Skydeck', full: 'Torre Bitexco y su mirador (Skydeck)', t: 'mon' },
     chungtich: { lon: 106.6921, lat: 10.7795, l: 'Museo de la Guerra', full: 'Museo de los Vestigios de la Guerra', t: 'mus' },
     rio: { lon: 106.7065, lat: 10.77, l: 'Río Sài Gòn', full: 'Paseo junto al río Sài Gòn', t: 'nat' },
     sastre: { lon: 108.329, lat: 15.878, l: 'Sastrería', full: 'Sastrería de Hội An', t: 'mkt' },
@@ -85,14 +88,13 @@ var VN = (function () {
       route: ['hsg', [106.685, 10.762], [106.67, 10.7545], 'thienhau', [106.67, 10.76], [106.686, 10.776], [106.693, 10.786], 'ngochoang', [106.699, 10.785], 'ducba', 'nguyenhue', 'hsg'],
       lab: { hsg: [-14, 24, 'end'], thienhau: [16, 24, 'start'], ngochoang: [-16, 5, 'end'], ducba: [-16, 20, 'end'], nguyenhue: [16, 5, 'start'] } }],
     dom7: [
-      { title: 'Củ Chi y Mỹ Tho', box: [106.2, 106.85, 11.25, 10.28], mode: 'car', speed: 40,
-        route: ['hsg', [106.63, 10.85], [106.55, 10.98], 'cuchi', [106.5, 10.95], [106.47, 10.8], [106.45, 10.6], [106.4, 10.42], 'myt', [106.45, 10.53], [106.58, 10.7], 'hsg'],
-        lab: { hsg: [16, 5, 'start'], cuchi: [16, 5, 'start'], myt: [-16, 5, 'end'] },
+      { title: 'Củ Chi', box: [106.38, 106.78, 11.2, 10.72], mode: 'car', speed: 40,
+        route: ['hsg', [106.63, 10.85], [106.55, 10.98], 'cuchi', [106.56, 10.97], [106.64, 10.86], 'hsg'],
+        lab: { hsg: [16, 5, 'start'], cuchi: [16, 5, 'start'] },
         note: 'Trazado aproximado; la excursión puede hacer el orden inverso.' },
-      { title: 'Barco por el río Tiền', box: [106.22, 106.52, 10.42, 10.18], mode: 'boat',
-        route: ['myt', 'ton', 'myt'],
-        lab: { myt: [16, -10, 'start'], ton: [16, 22, 'start'] },
-        note: 'Los puntos del delta son aproximados; el itinerario exacto depende del operador.' }
+      { title: 'Compras, Ópera y Skydeck', box: [106.682, 106.72, 10.786, 10.758], mode: 'walk',
+        route: ['hsg', 'takashimaya', 'opera', 'bitexco', 'hsg'],
+        lab: { hsg: [-16, 18, 'end'], takashimaya: [-16, 18, 'end'], opera: [-16, 5, 'end'], bitexco: [16, 18, 'start'] } }
     ],
     lun8: [
       { title: 'Museo, mercado y aeropuerto', box: [106.63, 106.725, 10.83, 10.76], mode: 'car',
@@ -160,6 +162,9 @@ var VN = (function () {
     ducba: { img: 'ducba', why: 'Basílica de ladrillo rojo de 1880, junto a la Oficina Central de Correos (1891): dos joyas coloniales francesas a un paseo una de la otra.' },
     ngochoang: { img: 'ngochoang', why: 'Templo taoísta de 1909 lleno de humo de incienso y figuras de madera. Los primeros días de Tết se llena de fieles pidiendo suerte.' },
     thienhau: { img: 'thienhau', why: 'Templo chino de 1760 dedicado a la diosa del mar, con espirales de incienso que cuelgan del techo y un interior ornamentado, en el barrio de Chợ Lớn.' },
+    takashimaya: { img: null, why: 'Dos centros comerciales unidos, de precio fijo y con aire acondicionado, que suelen abrir en Tết. Marcas, cosmética y regalos sin regateo.' },
+    opera: { img: null, why: 'Teatro Municipal de 1900, el Ayuntamiento y la calle Đồng Khởi, el eje elegante de la ciudad colonial, con cafés y tiendas. No entró en el plan del día 6.' },
+    bitexco: { img: null, why: 'Torre en forma de capullo de loto con un mirador a 178 m: la mejor vista del río y del Distrito 1 al atardecer.' },
     benthanh: { img: 'benthanh', why: 'Mercado de 1914, símbolo de la ciudad: souvenirs, café, especias y puestos de comida. Ideal para el regateo.' },
     chungtich: { img: 'chungtich', why: 'Museo sobre la guerra de Vietnam vista por los vietnamitas. Es uno de los más visitados del país y deja huella.' },
     cuchi: { img: 'cuchi', why: 'Unos 250 km de túneles excavados a mano durante la guerra, con cocinas, hospitales y trampas. Es la visita bélica más famosa del país, y junto al recinto hay un campo de tiro.' },
@@ -387,7 +392,7 @@ var VN = (function () {
   var EVP = {
     vie5: [null, null],
     sab6: ['sgn', 'hsg', 'thienhau', 'ngochoang', null, 'ducba', 'nguyenhue', 'rio'],
-    dom7: [null, 'cuchi', 'cuchi', 'myt', 'ton', null, null],
+    dom7: [null, 'cuchi', 'cuchi', null, 'takashimaya', 'opera', 'bitexco', null],
     lun8: [null, 'chungtich', 'benthanh', null, 'sgn', null, 'dad', 'hh', 'hoian'],
     mar9: ['cho', 'hoian', null, 'sastre', 'ben', null],
     mie10: [null, 'myson', null, 'nguhanhson', 'mykhe', null],
@@ -427,15 +432,6 @@ var VN = (function () {
         ['14:30', 'Huertos de cocoteros en Bến Tre', 'Carro de caballos, bici entre cocoteros y música tradicional.', ''],
         ['17:30', 'Regreso a Ho Chi Minh', 'Llegada hacia las 19:30.', ''],
         ['20:00', 'Cena en el Distrito 1', 'Cơm tấm o bún thịt nướng.', 'food:10']
-      ], ex: { food: 6 }, room: 55, n: 'Distrito 1, Ho Chi Minh' } } },
-    { id: 'cuchi', img: ['cuchi'], kind: 'swap', grp: 'Excursiones desde Ho Chi Minh', title: 'Solo Củ Chi y tiro, con tarde libre', s: 'Túneles y campo de tiro por la mañana, y tarde en el centro. El Mekong queda fuera.',
-      days: { dom7: { ev: [
-        ['8:00', 'Salida hacia Củ Chi', 'Excursión de media jornada (4–5 h) o coche con conductor; 70 km, 1 h 15 min.', 'act:20'],
-        ['9:30', 'Túneles de Củ Chi', 'Recorrido por los túneles, trampas y cocinas subterráneas; se puede bajar al tramo ensanchado.', 'note:Entrada incluida en la excursión'],
-        ['11:00', 'Campo de tiro de Củ Chi', 'Balas a ~€2, en paquetes de 10, en efectivo.', 'act:20'],
-        ['12:30', 'Almuerzo en el Distrito 1', 'Vuelta hacia las 13:00.', 'food:8'],
-        ['14:30', 'Tarde libre: Ópera, Đồng Khởi y Bitexco', 'Paseo por la Ópera, el Ayuntamiento y la calle Đồng Khởi; mirador del Bitexco Skydeck.', 'act:12'],
-        ['19:30', 'Cena en el Distrito 1', 'Phở, bánh xèo o cơm tấm.', 'food:10']
       ], ex: { food: 6 }, room: 55, n: 'Distrito 1, Ho Chi Minh' } } },
     { id: 'dalat', kind: 'swap', grp: 'Excursiones desde Ho Chi Minh', title: 'Đà Lạt y la pagoda de las botellas', s: 'Excursión en avión para ver Linh Phước, la «pagoda de las botellas». Madrugón y dos vuelos, sin cambiar de hotel.',
       days: { dom7: { ev: [
@@ -659,7 +655,7 @@ var VN = (function () {
   /* Punto de cada evento de una alternativa, en el orden de sus eventos
      (claves de P o, si son aproximados, de XP en itinerario.html) */
   var AG = {
-    'mekong-full': { dom7: ['myt', 'ton', null, 'bt', 'hsg', null] }, cuchi: { dom7: [null, 'cuchi', 'cuchi', null, null, null] },
+    'mekong-full': { dom7: ['myt', 'ton', null, 'bt', 'hsg', null] },
     dalat: { dom7: ['sgn', 'dlk', 'linhphuoc', 'dalat', 'datanla', 'dlk', 'hsg'] },
     catba: { mar16: ['hnb', 'catba', 'viethai', 'lanha'], mie17: ['lanha', 'catba', null, 'hh2', 'hh2'] },
     maichau: { jue18: ['hh2', 'poom', 'mc', 'mc', null, 'hh2'] },

@@ -97,25 +97,23 @@
     },
     dom7: {
       trans: [
-        ['Excursión combinada Củ Chi + Mekong', '€40–55 por persona', 'Minibús desde el hotel, guía en español o inglés, entradas y comida incluidas en la mayoría. Reservad con antelación: en Tết hay menos salidas. Estimado: €45.'],
-        ['Coche privado con conductor', '€70–100 por coche', 'Más flexible. Salida temprana y regreso hacia las 17:30.'],
-        ['Autobús + barco por libre', '€6–10', 'Autobús desde la estación de Miền Tây hasta Mỹ Tho y lancha en el muelle. Hay menos servicios en Tết.']
+        ['Excursión de media jornada a Củ Chi', '€20–40 por persona', 'Minibús desde el hotel, guía en español o inglés y entrada a los túneles incluida. Salida a las 7:00 y vuelta hacia las 12:30. Reservad con antelación: en Tết hay menos salidas. Estimado: €20.'],
+        ['Coche privado con conductor', '€45–70 por coche', 'Más flexible: salís cuando queráis y volvéis al hotel hacia las 12:30.'],
+        ['Grab entre centros comerciales y la Ópera', '€2–4 por coche', 'Son trayectos de 5–10 min; con el tráfico de Tết suele ser más rápido que ir a pie.']
       ],
       tick: [
         ['Túneles de Củ Chi', 'Incluido', 'Entrada (~125.000 ₫) incluida en la excursión.'],
         ['Campo de tiro', '~€2 por bala', 'Se paga aparte, en efectivo y en paquetes de 10. Estimado: €20 por persona.'],
-        ['Barco, islas y degustaciones', 'Incluido', 'El precio de la excursión cubre barco, sampán y visitas a talleres (caramelo de coco, miel, fruta).'],
-        ['Carro de caballos y bici', '€1–3', 'Paseos cortos de 15–30 min por huertos; suelen ser extras.'],
-        ['Mercado flotante de Cái Bè (opcional)', '€10–15', 'Alternativa más lejana, con salida muy temprana. En Tết suele estar parado.']
+        ['Bitexco Skydeck', '~€12', 'Mirador a 178 m. Comprad la entrada en línea y confirmad el horario de Tết.']
       ],
       food: [
-        ['Almuerzo en finca', 'Incluido', 'Pescado oreja de elefante, rollitos de arroz y fruta.'],
+        ['Almuerzo cerca de Đồng Khởi', '€8–12', 'Muchos locales cierran en mùng 2; los centros comerciales tienen patio de comidas abierto.'],
         ['Cena en el Distrito 1', '€8–12', 'Bún thịt nướng, cơm tấm o hủ tiếu.'],
         ['Agua y fruta', '€1–2', 'Comprad agua fría y un coco recién abierto.']
       ],
       tet: [
         ['Menos salidas', '', 'Muchos operadores reducen o cierran las salidas en mùng 1–3. Reservad con días de antelación y confirmad por WhatsApp.'],
-        ['Pueblos animados', '', 'En el delta se ven jardines de mai amarilla, mercados de flores y música en las casas.'],
+        ['Comercios cerrados', '', 'Saigon Square y la mayoría de las tiendas pequeñas cierran en mùng 2; Takashimaya y Vincom suelen abrir, con horario reducido.'],
         ['Operador abierto', '', 'Elegid uno con reseñas recientes de Tết.']
       ]
     },
