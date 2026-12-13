@@ -190,13 +190,13 @@
     jue11: {
       trans: [
         ['Bici del hotel', 'Gratis–€1', 'A Trà Quế hay 4 km por caminos entre arrozales.'],
-        ['Taxi Grab a An Bàng', '€2–3', '10 min desde el casco antiguo.'],
+        ['Grab a Cẩm Thanh', '€3–5', '15 min desde el casco antiguo; pedid también la vuelta.'],
         ['Moto-taxi', '€1–2', 'Para ir y volver de Trà Quế si no queréis pedalear.']
       ],
       tick: [
         ['Aldea de Trà Quế', 'Gratis–€2', 'Entrada libre; se paga el paseo con un agricultor (€2–4).'],
         ['Clase de cocina', '€20–30 por persona', 'Incluye visita al mercado; reservad con días de antelación.'],
-        ['Playa de An Bàng', 'Gratis', 'Las tumbonas son gratis si consumís en los chiringuitos.']
+        ['Barca de cestas en Cẩm Thanh', '€8–15', 'Barcas de bambú entre cocoteros de agua; fijad el precio antes de subir.']
       ],
       food: [
         ['Almuerzo de la clase', 'Incluido', 'Los platos que cocináis vosotros.'],
@@ -1282,7 +1282,7 @@
         ['both', 'Ambos', 'Un poco de cada', 'terrain'], ['city', 'Mejor ciudades y cultura', 'Sin escapadas extra', 'location_city']] },
       { k: 'extras', multi: 1, t: 'Eventos y planes extra', h: 'Marcad los que os gusten (podéis elegir varios o ninguno).', o: [
         ['food', 'Gastronomía', 'Tour de comida, desayuno local', 'ramen_dining'], ['culture', 'Historia y templos', 'Tumbas, pagodas y museos', 'temple_buddhist'],
-        ['nature', 'Naturaleza y aventura', 'Barca de cestas, snorkel', 'kayaking'], ['show', 'Espectáculos y paseos', 'Barco dragón, ciclo', 'theater_comedy'],
+        ['nature', 'Naturaleza y aventura', 'Snorkel y lancha', 'kayaking'], ['show', 'Espectáculos y paseos', 'Barco dragón, ciclo', 'theater_comedy'],
         ['well', 'Bienestar', 'Masaje y descanso', 'self_care']] },
       { k: 'shop', t: 'Compras', h: 'Añade tardes de compras en Hội An, Hà Nội y Ho Chi Minh.', o: [
         ['fan', 'Soy súper fan', 'Las tres ciudades', 'shopping_bag'], ['ok', 'Está bien', 'Una tarde en Hội An', 'local_mall'], ['none', 'No me gustan', 'Sin compras', 'do_not_disturb_on']] },
@@ -1310,13 +1310,13 @@
         else if (lvl === 'full' && A.nature === 'mountain') { w('hagiang'); w('sapa'); } else w('sapa');
         if (lvl === 'full') w('dalat');
       }
-      if (A.party === 'full') { w('fiesta-hoian'); w('fiesta-hn'); w('fiesta-sgn'); } else if (A.party === 'some') { w('fiesta-hoian'); w('fiesta-hn'); }
+      if (A.party === 'full') { w('fiesta-hn'); w('fiesta-sgn'); } else if (A.party === 'some') { w('fiesta-hn'); }
       if (A.shop === 'fan') { w('comp-hoian'); w('comp-hn'); w('comp-sgn'); } else if (A.shop === 'ok') w('comp-hoian');
       if (has('well') || lvl === 'relax') { w('sab6-masaje'); w('dom21-sala'); }
       if (lvl === 'relax') { if (A.tet !== 'safe') w('sab6-relax'); w('vie12-equipaje'); }
       if (has('food')) { w('dom14-comida'); }
       if (has('culture')) { w('sab13-tuduc'); w('lun15-baidinh'); w('vie12-dragon'); }
-      if (has('nature')) { w('mie10-thung'); w('jue11-champan'); }
+      if (has('nature')) { w('jue11-champan'); }
       if (has('show')) { w('dom14-tranvia'); w('vie12-dragon'); }
       w('vie5-esim');
       var HARD = { hagiang: 1, dalat: 1, 'hue-diario': 1 };
