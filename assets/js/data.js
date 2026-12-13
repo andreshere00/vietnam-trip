@@ -4,7 +4,7 @@ var VN = (function () {
 
   var COST = {
     vie5: ['trans:5', 'note:El billete va en el presupuesto'],
-    sab6: ['trans:8', '', 'trans:3', 'act:1,trans:3', 'food:10', 'trans:2', '', 'food:15'],
+    sab6: ['trans:8', '', 'trans:3', 'act:1,trans:3', 'food:10', 'trans:2', '', 'food:25'],
     dom7: ['act:20', 'note:Entrada incluida en la excursión', 'act:20,note:Balas aparte', 'food:10', 'note:Compras aparte; unos €30–60', '', 'act:12', 'food:10'],
     lun8: ['', 'act:2,trans:2', 'food:6', '', 'trans:7', 'fly:60', 'trans:7', '', 'food:12'],
     mar9: ['food:4', 'act:4', 'food:8', 'note:Compras aparte', 'act:4', 'food:12'],
@@ -518,8 +518,6 @@ var VN = (function () {
 
     { id: 'sab6-masaje', img: ['nguyenhue', 'thienhau'], kind: 'add', grp: 'Ho Chi Minh', title: 'Masaje tras el viaje', s: 'Una hora de masaje para soltar el jet lag, en mùng 1.',
       days: { sab6: { ev: [['16:00', 'Masaje de una hora', 'Muchos spas abren en Tết (con recargo). Reservad por teléfono o por la app del hotel.', 'act:15']] } } },
-    { id: 'sab6-barco', kind: 'add', grp: 'Ho Chi Minh', title: 'Cena en barco por el río Sài Gòn', s: 'Cena con vistas a la ciudad iluminada, en vez de la terraza.',
-      days: { sab6: { ev: [['19:00', 'Cena en barco por el río Sài Gòn', 'Barcos desde el muelle de Bạch Đằng, 1 h 30 min de paseo con buffet y música en directo. Reservad: en Tết se llenan.', 'food:25']] } } },
     { id: 'sab6-relax', img: ['nguyenhue', 'saigonriver'], kind: 'swap', grp: 'Ho Chi Minh', title: 'Día de descanso por el jet lag', s: 'Plan tranquilo: desayuno tardío, spa y paseo, en vez de los templos de Chợ Lớn.',
       days: { sab6: { ev: [
         ['10:30', 'Desayuno tardío y café', 'Ya habéis dormido poco: phở o bánh mì sin prisa en el hotel o en un café abierto.', 'food:8'],
@@ -668,7 +666,7 @@ var VN = (function () {
     'dom7-privado': { dom7: ['myt', 'ton', null, 'bt', 'hsg', null] },
     'fiesta-hoian': { jue11: ['hoian'] }, 'fiesta-hn': { vie19: ['tahien'] }, 'fiesta-sgn': { sab20: ['buivien'] },
     'comp-hoian': { mar9: ['hoian'] }, 'comp-hn': { mie17: ['hh2'] }, 'comp-sgn': { sab20: ['benthanh'] },
-    'sab6-barco': { sab6: ['rio'] }, 'vie12-dragon': { vie12: ['hhue'] }, 'dom14-comida': { dom14: ['hh2'] }, 'dom14-tranvia': { dom14: ['hh2'] }, 'lun8-desayuno': { lun8: ['hsg'] }
+    'vie12-dragon': { vie12: ['hhue'] }, 'dom14-comida': { dom14: ['hh2'] }, 'dom14-tranvia': { dom14: ['hh2'] }, 'lun8-desayuno': { lun8: ['hsg'] }
   };
 
   /* Fotos de una alternativa: las de su campo img o, si no lo tiene, las de los lugares de sus eventos (AG),

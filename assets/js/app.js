@@ -1282,7 +1282,7 @@
         ['both', 'Ambos', 'Un poco de cada', 'terrain'], ['city', 'Mejor ciudades y cultura', 'Sin escapadas extra', 'location_city']] },
       { k: 'extras', multi: 1, t: 'Eventos y planes extra', h: 'Marcad los que os gusten (podéis elegir varios o ninguno).', o: [
         ['food', 'Gastronomía', 'Tour de comida, desayuno local', 'ramen_dining'], ['culture', 'Historia y templos', 'Tumbas, pagodas y museos', 'temple_buddhist'],
-        ['nature', 'Naturaleza y aventura', 'Barca de cestas, snorkel', 'kayaking'], ['show', 'Espectáculos y paseos', 'Cena en barco, barco dragón, ciclo', 'theater_comedy'],
+        ['nature', 'Naturaleza y aventura', 'Barca de cestas, snorkel', 'kayaking'], ['show', 'Espectáculos y paseos', 'Barco dragón, ciclo', 'theater_comedy'],
         ['well', 'Bienestar', 'Masaje y descanso', 'self_care']] },
       { k: 'shop', t: 'Compras', h: 'Añade tardes de compras en Hội An, Hà Nội y Ho Chi Minh.', o: [
         ['fan', 'Soy súper fan', 'Las tres ciudades', 'shopping_bag'], ['ok', 'Está bien', 'Una tarde en Hội An', 'local_mall'], ['none', 'No me gustan', 'Sin compras', 'do_not_disturb_on']] },
@@ -1317,7 +1317,7 @@
       if (has('food')) { w('dom14-comida'); w('lun8-desayuno'); }
       if (has('culture')) { w('sab13-tuduc'); w('lun15-baidinh'); w('vie12-dragon'); }
       if (has('nature')) { w('mie10-thung'); w('jue11-champan'); }
-      if (has('show')) { w('sab6-barco'); w('dom14-tranvia'); w('vie12-dragon'); }
+      if (has('show')) { w('dom14-tranvia'); w('vie12-dragon'); }
       w('vie5-esim');
       var HARD = { hagiang: 1, dalat: 1, 'hue-diario': 1 };
       want.sort(function (a, b) { return (ALT_BY[a].kind === 'swap' ? 0 : 1) - (ALT_BY[b].kind === 'swap' ? 0 : 1); });
