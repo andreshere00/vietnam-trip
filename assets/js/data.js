@@ -6,7 +6,7 @@ var VN = (function () {
     vie5: ['trans:5', 'note:El billete va en el presupuesto'],
     sab6: ['trans:8', '', 'trans:3', 'act:1,trans:3', 'food:10', 'trans:2', '', 'food:25'],
     dom7: ['act:20', 'note:Entrada incluida en la excursión', 'act:20,note:Balas aparte', 'food:10', 'note:Compras aparte; unos €30–60', '', 'act:12', 'food:10'],
-    lun8: ['', 'act:2,trans:2', 'food:6', '', 'trans:7', 'fly:60', 'trans:7', '', 'food:12'],
+    lun8: ['trans:7', 'fly:60', 'trans:7', '', 'food:6', '', 'trans:2', '', 'food:12'],
     mar9: ['food:4', 'act:4', 'food:8', 'note:Compras aparte', 'act:4', 'food:12'],
     mie10: ['trans:25', 'act:6', 'food:8', 'act:2', 'food:3', 'food:12'],
     jue11: ['act:3', 'act:25', 'food:8', 'note:Compras aparte', 'food:15'],
@@ -18,7 +18,7 @@ var VN = (function () {
     mie17: ['', 'note:Incluido en el crucero', 'trans:8', '', 'food:10'],
     jue18: ['act:2,trans:4', 'food:8,trans:3', 'act:4', 'food:3', 'food:10', 'food:18'],
     vie19: ['act:6,trans:6', 'food:6', 'note:Compras aparte', 'act:15', 'food:15'],
-    sab20: ['trans:7', 'fly:65', 'trans:7,act:3', 'act:10', 'food:8', '', 'trans:7'],
+    sab20: ['trans:7', 'fly:65', 'trans:7,act:3', 'act:10', 'food:8', 'act:2,trans:2', '', 'trans:7'],
     dom21: ['note:El billete va en el presupuesto', 'trans:5']
   };
 
@@ -97,9 +97,9 @@ var VN = (function () {
         lab: { hsg: [-16, 18, 'end'], takashimaya: [-16, 18, 'end'], opera: [-16, 5, 'end'], bitexco: [16, 18, 'start'] } }
     ],
     lun8: [
-      { title: 'Museo, mercado y aeropuerto', box: [106.63, 106.725, 10.83, 10.76], mode: 'car',
-        route: ['hsg', 'chungtich', 'benthanh', [106.69, 10.78], [106.67, 10.8], 'sgn'],
-        lab: { hsg: [-16, 14, 'end'], chungtich: [-16, -10, 'end'], benthanh: [16, 18, 'start'], sgn: [18, 6, 'start'] } },
+      { title: 'Del hotel al aeropuerto', box: [106.63, 106.725, 10.83, 10.76], mode: 'car',
+        route: ['hsg', [106.69, 10.78], [106.67, 10.8], 'sgn'],
+        lab: { hsg: [-16, 14, 'end'], sgn: [18, 6, 'start'] } },
       { title: 'Del aeropuerto de Đà Nẵng a Hội An', box: [108.15, 108.4, 16.08, 15.84], mode: 'car',
         route: ['dad', [108.215, 16.03], [108.245, 15.99], [108.285, 15.94], [108.315, 15.9], 'hh'],
         lab: { dad: [-16, 6, 'end'], hh: [-16, 5, 'end'] } }
@@ -151,8 +151,8 @@ var VN = (function () {
       route: ['hh2', [105.857, 21.02], [105.872, 21.005], [105.895, 20.99], 'battrang', [105.895, 20.99], [105.872, 21.005], [105.857, 21.02], 'hh2'],
       lab: { hh2: [-14, -10, 'end'], battrang: [-16, 24, 'end'] } }],
     sab20: [{ title: 'Última tarde en Ho Chi Minh', box: [106.63, 106.725, 10.83, 10.76], mode: 'car',
-      route: ['sgn', [106.662, 10.807], [106.677, 10.7925], [106.689, 10.7835], 'benthanh', [106.693, 10.785], 'ngochoang', [106.67, 10.805], 'sgn'],
-      lab: { sgn: [18, 6, 'start'], benthanh: [16, 22, 'start'], ngochoang: [16, 5, 'start'] } }]
+      route: ['sgn', [106.662, 10.807], [106.677, 10.7925], [106.689, 10.7835], 'benthanh', 'chungtich', [106.693, 10.785], 'ngochoang', [106.67, 10.805], 'sgn'],
+      lab: { sgn: [18, 6, 'start'], benthanh: [16, 22, 'start'], chungtich: [-16, -10, 'end'], ngochoang: [16, 5, 'start'] } }]
   };
 
   var PLACE = {
@@ -393,7 +393,7 @@ var VN = (function () {
     vie5: [null, null],
     sab6: ['sgn', 'hsg', 'thienhau', 'ngochoang', null, 'ducba', 'nguyenhue', 'rio'],
     dom7: [null, 'cuchi', 'cuchi', null, 'takashimaya', 'opera', 'bitexco', null],
-    lun8: [null, 'chungtich', 'benthanh', null, 'sgn', null, 'dad', 'hh', 'hoian'],
+    lun8: ['sgn', null, 'dad', 'hh', 'hoian', null, 'anbang', null, 'hoian'],
     mar9: ['cho', 'hoian', null, 'sastre', 'ben', null],
     mie10: [null, 'myson', null, 'nguhanhson', 'mykhe', null],
     jue11: ['traque', 'cocina', 'anbang', null, null],
@@ -405,7 +405,7 @@ var VN = (function () {
     mie17: [null, 'titop', null, 'hh2', null],
     jue18: ['dantoc', 'tranquoc', 'hoalo', null, 'tahien', 'tahien'],
     vie19: ['battrang', null, null, null, null],
-    sab20: [null, null, null, null, 'benthanh', 'ngochoang', 'sgn'],
+    sab20: [null, null, null, null, 'benthanh', 'chungtich', 'ngochoang', 'sgn'],
     dom21: [null, null]
   };
 
@@ -526,9 +526,6 @@ var VN = (function () {
         ['19:30', 'Cena junto al río Sài Gòn', 'Muelle de Bạch Đằng y terrazas del Distrito 1.', 'food:15']
       ], ex: { food: 8 }, room: 55, n: 'Distrito 1, Ho Chi Minh' } } },
 
-    { id: 'lun8-desayuno', img: ['benthanh'], kind: 'add', grp: 'Ho Chi Minh', title: 'Desayuno de phở y café vietnamita', s: 'Empezar el día como un local antes del museo.',
-      days: { lun8: { ev: [['7:30', 'Desayuno de phở y cà phê sữa đá', 'Un cuenco de phở bò y café con leche condensada en una calle del Distrito 1, antes de abrir el museo.', 'food:4']] } } },
-
     { id: 'mie10-banahills', kind: 'swap', grp: 'Hội An y Đà Nẵng', title: 'Bà Nà Hills y el Puente Dorado', s: 'En vez de Mỹ Sơn: teleférico a la montaña, jardines franceses y el Puente Dorado. Muy turístico, pero espectacular.', noadd: true,
       days: { mie10: { ev: [
         ['8:30', 'Salida hacia Bà Nà Hills', 'Coche con conductor o Grab, ~1 h 15 min desde Hội An (~45 km).', 'trans:20'],
@@ -607,17 +604,7 @@ var VN = (function () {
         ['15:00', 'Paseo en barco por el río Sài Gòn', 'Barco turístico desde Bạch Đằng, 1 h 30 min.', 'act:12'],
         ['19:00', 'Cena en el Distrito 1', 'Reservada con antelación.', 'food:15']
       ], ex: { food: 5 }, room: 55, n: 'Distrito 1, Ho Chi Minh' } } },
-    { id: 'lun8-tet', img: ['ducba', 'saigonriver'], kind: 'swap', grp: 'Plan B por el Tết', title: 'Mùng 3: miradores en vez de museo y mercado', s: 'Si el Museo de la Guerra y Bến Thành están cerrados: paseo, Skydeck y traslado al vuelo.',
-      days: { lun8: { ev: [
-        ['8:30', 'Paseo por el Distrito 1', 'Ópera, Ayuntamiento y Correos por fuera, y café en la calle Đồng Khởi.', 'food:4'],
-        ['10:00', 'Bitexco Skydeck', 'Mirador a 178 m con vistas del río; ~€12.', 'act:12'],
-        ['12:00', 'Traslado al aeropuerto', '', 'trans:7'],
-        ['14:30', 'Vuelo Ho Chi Minh → Đà Nẵng', '1 h 20 min.', 'fly:60'],
-        ['17:00', 'Llegada a Đà Nẵng y traslado a Hội An', '~45 min.', 'trans:7'],
-        ['18:30', 'Check-in en el hotel de Hội An', '', ''],
-        ['19:30', 'Primer paseo y cena en Hội An', '', 'food:12']
-      ], ex: { food: 6 }, room: 55, n: 'Hội An' } } },
-    { id: 'mar9-tet', img: ['hoian', 'cuadai', 'chuacau'], kind: 'swap', grp: 'Plan B por el Tết', title: 'Hội An sin tiendas: bici, playa y linternas', s: 'Si el sastre y muchos locales siguen cerrados: bici entre arrozales, playa y paseo por el casco al caer la tarde.',
+    { id: 'mar9-tet', img: ['hoian', 'cuadai', 'chuacau'], kind: 'swap', grp: 'Plan B por el Tết', title: 'Hội An sin tiendas: bici, playa y linternas', s: 'Si muchos locales siguen cerrados: bici entre arrozales, playa y paseo por el casco al caer la tarde.',
       days: { mar9: { ev: [
         ['8:30', 'Desayuno en el hotel', '', 'food:5'],
         ['9:30', 'Casco antiguo de Hội An', 'Las calles siguen abiertas; algunas casas históricas y tiendas cierran.', 'act:4'],
@@ -666,7 +653,7 @@ var VN = (function () {
     'dom7-privado': { dom7: ['myt', 'ton', null, 'bt', 'hsg', null] },
     'fiesta-hoian': { jue11: ['hoian'] }, 'fiesta-hn': { vie19: ['tahien'] }, 'fiesta-sgn': { sab20: ['buivien'] },
     'comp-hoian': { mar9: ['hoian'] }, 'comp-hn': { mie17: ['hh2'] }, 'comp-sgn': { sab20: ['benthanh'] },
-    'vie12-dragon': { vie12: ['hhue'] }, 'dom14-comida': { dom14: ['hh2'] }, 'dom14-tranvia': { dom14: ['hh2'] }, 'lun8-desayuno': { lun8: ['hsg'] }
+    'vie12-dragon': { vie12: ['hhue'] }, 'dom14-comida': { dom14: ['hh2'] }, 'dom14-tranvia': { dom14: ['hh2'] }
   };
 
   /* Fotos de una alternativa: las de su campo img o, si no lo tiene, las de los lugares de sus eventos (AG),

@@ -119,12 +119,11 @@
     },
     lun8: {
       trans: [
-        ['Grab al aeropuerto', '€6–9 por coche', '25–35 min. Saliendo a las 12:00 llegáis con 2 h de margen.'],
+        ['Grab al aeropuerto', '€6–9 por coche', '25–35 min. Saliendo hacia las 5:00 llegáis con 2 h de margen para el vuelo de las 8:00. Reservadlo la víspera.'],
         ['Vuelo SGN → DAD', '€45–90 por persona', 'Vietnam Airlines y Vietjet salen varias veces al día; en Tết las tarifas suben, comprad ya. Equipaje facturado aparte en low-cost. Estimado: €60.'],
         ['Aeropuerto de Đà Nẵng → Hội An', '€12–16 por coche', 'Grab o taxi, unos 45 min. Que el hotel os organice el traslado evita buscar.']
       ],
       tick: [
-        ['Museo de los Vestigios de la Guerra', '~€1,5', '40.000 ₫. Abre de 7:30 a 18:00; confirmad el horario de Tết.'],
         ['Entrada al casco antiguo de Hội An', '~€4', '120.000 ₫ por persona, con cupones para 5 sitios. Se compra en las taquillas de las entradas al casco antiguo.']
       ],
       food: [
@@ -162,7 +161,7 @@
       ],
       tet: [
         ['Faroles y flores', '', 'El casco antiguo se llena de farolillos rojos, ramas de melocotonero y mai amarilla.'],
-        ['Sastres a tope', '', 'Muchos talleres cierran mùng 1–3 y reabren con cola; encargadlo pronto.'],
+        ['Tiendas con cola', '', 'Muchos locales cierran mùng 1–3 y reabren con cola.'],
         ['Horario reducido', '', 'Comprobad antes de ir a cenar: algunos locales cierran a las 20:00.']
       ]
     },
@@ -425,6 +424,7 @@
         ['Consigna de equipaje', '€3–5', 'En el aeropuerto o en un hotel del centro.']
       ],
       tick: [
+        ['Museo de los Vestigios de la Guerra', '~€1,5', '40.000 ₫. Abre de 7:30 a 18:00; llegad antes de las 16:30.'],
         ['Pagoda del Emperador de Jade', '~€1', 'En Rằm hay muchas ofrendas.'],
         ['Mercado de Bến Thành', 'Gratis', 'Último regateo; abre de 6:00 a 18:00.']
       ],
@@ -1302,7 +1302,7 @@
       var cap = ({ tight: 30, normal: 120, free: 1e9 })[A.budget] || 120, maxDay = lvl === 'relax' ? 1 : lvl === 'bal' ? 2 : 3;
       var ex = A.extras || [], has = function (x) { return ex.indexOf(x) >= 0; }, want = [];
       var w = function (id) { if (ALT_BY[id] && want.indexOf(id) < 0) want.push(id); };
-      if (A.tet === 'safe') { w('sab6-tet'); w('dom7-privado'); w('lun8-tet'); w('sab6-cena'); if (A.shop === 'none') w('mar9-tet'); }
+      if (A.tet === 'safe') { w('sab6-tet'); w('dom7-privado'); w('sab6-cena'); if (A.shop === 'none') w('mar9-tet'); }
       if (A.nature === 'beach' || A.nature === 'both') w('jue11-champan');
       if (A.nature === 'beach') w('catba');
       if (A.nature === 'mountain' || A.nature === 'both') {
@@ -1314,7 +1314,7 @@
       if (A.shop === 'fan') { w('comp-hoian'); w('comp-hn'); w('comp-sgn'); } else if (A.shop === 'ok') w('comp-hoian');
       if (has('well') || lvl === 'relax') { w('sab6-masaje'); w('dom21-sala'); }
       if (lvl === 'relax') { if (A.tet !== 'safe') w('sab6-relax'); w('vie12-equipaje'); }
-      if (has('food')) { w('dom14-comida'); w('lun8-desayuno'); }
+      if (has('food')) { w('dom14-comida'); }
       if (has('culture')) { w('sab13-tuduc'); w('lun15-baidinh'); w('vie12-dragon'); }
       if (has('nature')) { w('mie10-thung'); w('jue11-champan'); }
       if (has('show')) { w('dom14-tranvia'); w('vie12-dragon'); }
