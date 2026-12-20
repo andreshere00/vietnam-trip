@@ -74,7 +74,7 @@ export function Presupuesto() {
             {b.days.map((d) => (
               <tr key={d.id}>
                 <th scope="row">
-                  <a href={href('/itinerario', { dia: d.id })} className="inline-flex min-h-11 items-center whitespace-nowrap text-pine underline underline-offset-4">
+                  <a href={href('/itinerario', { dia: d.id })} className="inline-flex min-h-11 items-center whitespace-nowrap text-pine underline underline-offset-4 hover:decoration-2">
                     {legacy.VN.NAMES[d.id]}
                   </a>
                 </th>
@@ -112,7 +112,7 @@ export function Presupuesto() {
         </ul>
         <p className="mt-3 max-w-[65ch] text-muted-foreground">
           Diferencia por persona frente al plan base.{' '}
-          <a href={href('/ideas')} className="font-semibold text-pine underline underline-offset-4">
+          <a href={href('/ideas')} className="font-semibold text-pine underline underline-offset-4 hover:decoration-2">
             Cambiar alternativas
           </a>
           . No incluye el seguro de viaje.

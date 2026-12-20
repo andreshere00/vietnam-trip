@@ -36,6 +36,7 @@ export function legacyData(): Plugin {
         'minus60: minus60, hub: hub,';
 
       const costs = slice(app, '  var PAX = 3', '  var P = VN.P;', 'app.js');
+      const weather = slice(app, '    var WX = {', '    var tone = ', 'app.js');
       const stages = slice(app, '  var STAGES = [', '  /* ---------- Utilidades', 'app.js');
 
       return [
@@ -47,7 +48,8 @@ export function legacyData(): Plugin {
         book.replace(marker, bookExports),
         costs,
         stages,
-        'return { VN, VNB, VNFOOD, VNG, PAX, TRIPLE, LODGE, NOLODGE, FLIGHT, EXTRA, DAYS_VN, OPTS, STAGES };',
+        weather,
+        'return { VN, VNB, VNFOOD, VNG, PAX, TRIPLE, LODGE, NOLODGE, FLIGHT, EXTRA, DAYS_VN, OPTS, STAGES, WX, ZONE, ALTWX };',
         '}',
       ].join('\n');
     },

@@ -84,7 +84,7 @@ export function RouteMap() {
               strokeLinejoin="round"
               style={{ paintOrder: 'stroke' }}
             >
-              {s.name}
+              {s.name.replace(/\s*\(.*?\)/, '')}
             </text>
           </g>
         );

@@ -7,59 +7,39 @@
 @import '@fontsource/raleway/700.css';
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --radius: 0.25rem;
-  --background: #ffffff;
-  --foreground: #151716;
-  --card: #ffffff;
-  --card-foreground: #151716;
-  --popover: #ffffff;
-  --popover-foreground: #151716;
-  --primary: #c8392b;
-  --primary-foreground: #ffffff;
-  --secondary: #f4f5f3;
-  --secondary-foreground: #151716;
-  --muted: #f4f5f3;
-  --muted-foreground: #55605c;
-  --accent: #e7f0ee;
-  --accent-foreground: #151716;
-  --destructive: #c8392b;
-  --destructive-foreground: #ffffff;
-  --border: #dde1df;
-  --input: #7a8581;
-  --ring: #38726c;
-  --primary-hover: #a92f23;
-  --pine: #38726c;
+  --background: light-dark(#ffffff, #0b0f0e);
+  --foreground: light-dark(#151716, #f2f2ef);
+  --card: light-dark(#ffffff, #151b1a);
+  --card-foreground: light-dark(#151716, #f2f2ef);
+  --popover: light-dark(#ffffff, #151b1a);
+  --popover-foreground: light-dark(#151716, #f2f2ef);
+  --primary: light-dark(#c8392b, #f07a6c);
+  --primary-foreground: light-dark(#ffffff, #0b0f0e);
+  --secondary: light-dark(#f4f5f3, #1d2523);
+  --secondary-foreground: light-dark(#151716, #f2f2ef);
+  --muted: light-dark(#f4f5f3, #1d2523);
+  --muted-foreground: light-dark(#55605c, #a7b3af);
+  --accent: light-dark(#e7f0ee, #17302d);
+  --accent-foreground: light-dark(#151716, #f2f2ef);
+  --destructive: light-dark(#c8392b, #f07a6c);
+  --destructive-foreground: light-dark(#ffffff, #0b0f0e);
+  --border: light-dark(#dde1df, #2a3432);
+  --input: light-dark(#7a8581, #66736f);
+  --ring: light-dark(#38726c, #6fb5ad);
+  --primary-hover: light-dark(#a92f23, #f59388);
+  --pine: light-dark(#38726c, #6fb5ad);
   --highlight: #ffff00;
-  --overlay-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+  --overlay-shadow: 0 8px 24px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.5));
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --background: #0b0f0e;
-    --foreground: #f2f2ef;
-    --card: #151b1a;
-    --card-foreground: #f2f2ef;
-    --popover: #151b1a;
-    --popover-foreground: #f2f2ef;
-    --primary: #f07a6c;
-    --primary-foreground: #0b0f0e;
-    --secondary: #1d2523;
-    --secondary-foreground: #f2f2ef;
-    --muted: #1d2523;
-    --muted-foreground: #a7b3af;
-    --accent: #17302d;
-    --accent-foreground: #f2f2ef;
-    --destructive: #f07a6c;
-    --destructive-foreground: #0b0f0e;
-    --border: #2a3432;
-    --input: #66736f;
-    --ring: #6fb5ad;
-    --primary-hover: #f59388;
-    --pine: #6fb5ad;
-    --overlay-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
-  }
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -97,6 +77,17 @@
   }
   html {
     -webkit-tap-highlight-color: transparent;
+  }
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+  /* The fixed bottom bar must never cover the focused element. */
+  @media (max-width: 767px) {
+    html {
+      scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
   }
   body {
     background: var(--background);

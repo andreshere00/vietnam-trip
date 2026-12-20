@@ -14,11 +14,11 @@ import { budget, isBooked, legacy, setBooked } from '@/lib/trip';
 
 /* The international flights are already bought; domestic ones map to a booking leg. */
 const FLIGHTS = [
-  { title: 'Madrid → Ho Chi Minh', when: 'Vie 5 · 0:40', note: '18 h 30, con escala' },
-  { title: 'Ho Chi Minh → Đà Nẵng', when: 'Lun 8 · 8:00', note: '1 h 20', leg: 'sgn-dad' },
-  { title: 'Huế → Hà Nội', when: 'Sáb 13 · 19:00', note: '1 h 15', leg: 'hue-han' },
-  { title: 'Hà Nội → Ho Chi Minh', when: 'Sáb 20 · 9:00', note: '2 h 10', leg: 'han-sgn' },
-  { title: 'Ho Chi Minh → Madrid', when: 'Dom 21 · 2:30', note: '24 h' },
+  { title: 'Madrid → Ho Chi Minh', day: 'vie5', time: '0:40', note: '18\u00a0h 30, con escala' },
+  { title: 'Ho Chi Minh → Đà Nẵng', day: 'lun8', time: '8:00', note: '1\u00a0h 20', leg: 'sgn-dad' },
+  { title: 'Huế → Hà Nội', day: 'sab13', time: '19:00', note: '1\u00a0h 15', leg: 'hue-han' },
+  { title: 'Hà Nội → Ho Chi Minh', day: 'sab20', time: '9:00', note: '2\u00a0h 10', leg: 'han-sgn' },
+  { title: 'Ho Chi Minh → Madrid', day: 'dom21', time: '2:30', note: '24\u00a0h' },
 ];
 
 export function Inicio() {
@@ -51,7 +51,7 @@ export function Inicio() {
 
       <div className="page">
         <div className="mt-8 grid gap-6 md:grid-cols-[1.4fr_1fr_1fr]">
-          <Card className={next ? 'border-primary' : undefined}>
+          <Card aria-live="polite" className={next ? 'border-primary' : undefined}>
             {next ? (
               <>
                 <p className="flex items-center gap-2 text-sm font-bold text-primary">
@@ -102,7 +102,7 @@ export function Inicio() {
                 <li key={f.title} className="grid gap-x-4 border-b py-3 md:grid-cols-[1fr_14rem_10rem] md:items-center">
                   <p className="font-serif text-[1.375rem] leading-tight">{f.title}</p>
                   <p className="text-sm">
-                    {f.when} <span className="text-muted-foreground">· {f.note}</span>
+                    {legacy.VN.NAMES[f.day]} · {f.time} <span className="text-muted-foreground">· {f.note}</span>
                   </p>
                   <p className="md:justify-self-end">
                     <Badge variant={done ? 'done' : 'pending'}>

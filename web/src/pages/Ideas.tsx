@@ -192,6 +192,7 @@ export function Ideas({ params }: { params: URLSearchParams }) {
               </button>
             ))}
           </div>
+          <h2 className="sr-only">Dónde comer, por zona</h2>
           <Accordion type="multiple" defaultValue={[zones[0]?.id]} className="border-t">
             {zones.map((z) => (
               <ZoneSection key={z.id} zone={z} price={price} />

@@ -100,9 +100,19 @@ export interface Zone {
   spots: Spot[];
 }
 
+export interface Weather {
+  i: string;
+  l: string;
+  t: [min: number, max: number];
+  h: number;
+  r: string;
+  tip: string;
+}
+
 export interface Legacy {
   VN: {
     NAMES: Record<string, string>;
+    DAYS_HTML: string;
     COST: Record<string, string[]>;
     ALTS: Alt[];
     altImgs: (a: Alt) => string[] | string;
@@ -144,6 +154,9 @@ export interface Legacy {
   EXTRA: Record<string, { food?: number; trans?: number; n?: string }>;
   DAYS_VN: number;
   OPTS: Record<string, Partial<Record<'trans' | 'tick' | 'food' | 'sleep' | 'tet', [string, string, string][]>>>;
+  WX: Record<string, Weather>;
+  ZONE: Record<string, string>;
+  ALTWX: Record<string, string>;
   STAGES: [date: string, title: string, mode: 'intl' | 'air' | 'car', transport: string, duration: string][];
 }
 

@@ -25,6 +25,7 @@ function Booking(props: { id: string; title: string; meta: ReactNode; bookable?:
   const { id, title, meta, children, bookable = true, doneLabel = 'Reservado' } = props;
   const done = bookable && isBooked(id);
   const url = confirmation(id);
+  const invalid = url !== '' && !/^https?:\/\/\S+$/i.test(url);
   return (
     <Card className={cn(done && 'border-pine')}>
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
@@ -34,7 +35,7 @@ function Booking(props: { id: string; title: string; meta: ReactNode; bookable?:
         </div>
         {bookable ? (
           <label className="flex min-h-11 cursor-pointer items-center gap-2 font-semibold">
-            <input type="checkbox" className="size-5 accent-pine" checked={done} onChange={(e) => setBooked(id, e.target.checked)} />
+            <input type="checkbox" name={`hecho-${id}`} className="size-5 accent-pine" checked={done} onChange={(e) => setBooked(id, e.target.checked)} />
             {doneLabel}
             <span className="sr-only">: {title}</span>
           </label>
@@ -62,10 +63,16 @@ function Booking(props: { id: string; title: string; meta: ReactNode; bookable?:
               placeholder="https://…"
               defaultValue={url}
               onBlur={(e) => setConfirmation(id, e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
+              aria-invalid={invalid}
+              aria-describedby={invalid ? `error-${id}` : undefined}
               className="mt-1 block min-h-11 w-full rounded-md border border-input bg-background px-3 text-base font-normal"
             />
           </label>
-          {/^https?:\/\/\S+$/i.test(url) && <ExtLink url={url}>Abrir confirmación</ExtLink>}
+          {url && !invalid && <ExtLink url={url}>Abrir confirmación</ExtLink>}
+          <p id={`error-${id}`} aria-live="polite" className="basis-full text-sm text-primary empty:hidden">
+            {invalid && 'El enlace debe empezar por https://. Copiadlo entero desde el correo o la web.'}
+          </p>
         </div>
       )}
       <div className="mt-3">{children}</div>
@@ -114,7 +121,9 @@ function StayCard({ stay }: { stay: Stay }) {
                         <ExtLink url="https://www.bestpricetravel.com/halong-bay-cruises/cruise-tours">Comparar cruceros</ExtLink>
                       ) : (
                         <>
-                          <ExtLink url={VNB.bkLink(stay, t)}>Booking.com</ExtLink>
+                          <ExtLink url={VNB.bkLink(stay, t)}>
+                            <span translate="no">Booking.com</span>
+                          </ExtLink>
                           <ExtLink url={VNB.ggh(c.ss, stay.in, stay.out)}>Google Hoteles</ExtLink>
                         </>
                       )}
@@ -277,7 +286,7 @@ export function Reservas({ params }: { params: URLSearchParams }) {
           ))}
         </TabsList>
         <label className="my-2 flex min-h-11 w-fit cursor-pointer items-center gap-2">
-          <input type="checkbox" className="size-5 accent-pine" checked={onlyPending} onChange={(e) => set(tab, e.target.checked)} />
+          <input type="checkbox" name="solo-pendientes" className="size-5 accent-pine" checked={onlyPending} onChange={(e) => set(tab, e.target.checked)} />
           Ocultar lo ya reservado
         </label>
         <TabsContent value="estancia">

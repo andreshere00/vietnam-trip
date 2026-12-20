@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight, ExternalLink, Footprints } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { Figure } from '@/components/Figure';
+import { WeatherNote } from '@/components/WeatherNote';
 import { PageTitle } from '@/components/Section';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Badge } from '@/components/ui/badge';
@@ -12,6 +13,7 @@ import { href, replaceParams } from '@/lib/router';
 import { COSTS, COST_LABEL, DAY_IDS, dayNumber, dayTotals, legacy, parseCost, sum } from '@/lib/trip';
 import type { PlanItem } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import { weatherFor } from '@/lib/weather';
 
 /* Tết 2027: mùng 1 is Saturday 6 February. */
 const lunar = (n: number) => (n >= 6 && n <= 9 ? `Mùng ${n - 5}` : n === 5 ? 'Giao thừa' : null);
@@ -51,6 +53,7 @@ export function Itinerario({ params }: { params: URLSearchParams }) {
   const stay = legacy.VNB.stays().find((s) => DAY_IDS.indexOf(s.from) <= index && index <= DAY_IDS.indexOf(s.last));
   const photo = firstPhoto(stay?.c.ph);
   const opts = legacy.OPTS[day] ?? {};
+  const weather = weatherFor(day);
 
   return (
     <div className="page">
@@ -62,7 +65,7 @@ export function Itinerario({ params }: { params: URLSearchParams }) {
             key={id}
             type="button"
             aria-current={id === day ? 'date' : undefined}
-            aria-label={capitalize(tripDate(dayNumber(id)))}
+            aria-label={`${legacy.VN.NAMES[id]} · ${tripDate(dayNumber(id))}`}
             onClick={() => select(id)}
             className={cn(
               'flex min-h-14 min-w-12 shrink-0 snap-center flex-col items-center justify-center rounded-md border px-2',
@@ -87,11 +90,13 @@ export function Itinerario({ params }: { params: URLSearchParams }) {
           {(plan.sw || plan.adds.length > 0) && (
             <p className="mt-1 text-sm">
               Con vuestra elección: {[plan.sw?.title, ...plan.adds.map((a) => a.title)].filter(Boolean).join(', ')}.{' '}
-              <a href={href('/ideas')} className="font-semibold text-pine underline underline-offset-4">
+              <a href={href('/ideas')} className="font-semibold text-pine underline underline-offset-4 hover:decoration-2">
                 Cambiar
               </a>
             </p>
           )}
+
+          {weather && <WeatherNote weather={weather} />}
 
           <ol className="mt-4 border-t border-foreground">
             {plan.items.map((item, i) => {
