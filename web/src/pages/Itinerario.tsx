@@ -16,7 +16,7 @@ import { href, internalUrl, replaceParams } from '@/lib/router';
 import { COSTS, COST_LABEL, DAY_IDS, dayNumber, dayTotals, legacy, parseCost, sum } from '@/lib/trip';
 import type { Cost, PlanItem } from '@/lib/types';
 import { cn } from '@/lib/utils';
-import { weatherFor } from '@/lib/weather';
+import { regionFor, weatherFor, type Region } from '@/lib/weather';
 
 /* Tết 2027: mùng 1 is Saturday 6 February. */
 const lunar = (n: number) => (n >= 6 && n <= 9 ? `Mùng ${n - 5}` : n === 5 ? 'Giao thừa' : null);
@@ -28,6 +28,8 @@ const INFO = [
   ['food', 'Dónde y qué comer', Utensils],
   ['sleep', 'Dónde dormir', BedDouble],
 ] as const;
+
+const REGION_DOT: Record<Region, string> = { Norte: 'bg-pine', Centro: 'bg-[#d99100]', Sur: 'bg-primary' };
 
 function CostIcon({ kind }: { kind: Cost }) {
   const Icon = COST_ICON[kind];
@@ -78,22 +80,34 @@ export function Itinerario({ params }: { params: URLSearchParams }) {
       <PageTitle title="Itinerario">Diecisiete días, de Madrid a la bahía de Hạ Long y vuelta.</PageTitle>
 
       <div ref={strip} role="group" aria-label="Elegir día" className="-mx-5 flex snap-x gap-2 overflow-x-auto px-5 pt-1 pb-3">
-        {DAY_IDS.map((id) => (
+        {DAY_IDS.map((id) => {
+          const region = regionFor(id);
+          return (
           <button
             key={id}
             type="button"
             aria-current={id === day ? 'date' : undefined}
-            aria-label={`${legacy.VN.NAMES[id]} · ${tripDate(dayNumber(id))}`}
+            aria-label={[legacy.VN.NAMES[id], tripDate(dayNumber(id)), region].filter(Boolean).join(' · ')}
             onClick={() => select(id)}
             className={cn(
-              'flex min-h-14 min-w-12 shrink-0 snap-center flex-col items-center justify-center rounded-md border px-2',
+              'flex min-h-14 min-w-12 shrink-0 snap-center flex-col items-center justify-center rounded-md border px-2 py-1.5',
               id === day ? 'border-primary bg-primary font-bold text-primary-foreground' : 'hover:bg-secondary',
             )}
           >
             <span className="text-sm capitalize">{legacy.VN.NAMES[id].split(' ')[0]}</span>
             <span className="font-serif text-2xl leading-none">{dayNumber(id)}</span>
+            {/* Kept on flight days too, so every button lines up. */}
+            <span className="mt-1 flex h-4 items-center gap-1 text-[0.6875rem] leading-none font-normal">
+              {region && (
+                <>
+                  <span aria-hidden className={cn('size-1.5 rounded-full', id === day ? 'bg-current' : REGION_DOT[region])} />
+                  {region}
+                </>
+              )}
+            </span>
           </button>
-        ))}
+          );
+        })}
       </div>
 
       <div key={day} className="enter mt-6 grid gap-10 lg:grid-cols-[1fr_20rem]">

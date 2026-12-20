@@ -10,13 +10,26 @@ const NORTH: [RegExp, string][] = [
   [/Ninh Bình/, 'ninh'],
 ];
 
-/** February historical averages where you will be that day; null on flight days. Same rules as the current site. */
-export function weatherFor(day: string) {
-  const { VNB, WX, ZONE, ALTWX } = legacy;
+/** Where you will be that day; undefined on flight days. */
+function zoneFor(day: string): string | undefined {
+  const { VNB, ZONE, ALTWX } = legacy;
   const swap = VNB.swapFor(day);
   if (swap?.north) {
     const place = swap.days[day].place ?? '';
-    return WX[NORTH.find(([re]) => re.test(place))?.[1] ?? 'hanoi'];
+    return NORTH.find(([re]) => re.test(place))?.[1] ?? 'hanoi';
   }
-  return WX[(swap && ALTWX[swap.id]) || ZONE[BASE[day]]] ?? null;
+  return (swap && ALTWX[swap.id]) || ZONE[BASE[day]];
 }
+
+/** February historical averages for that day's zone. Same rules as the current site. */
+export const weatherFor = (day: string) => legacy.WX[zoneFor(day) ?? ''] ?? null;
+
+export type Region = 'Norte' | 'Centro' | 'Sur';
+
+const REGION: Record<string, Region> = {
+  sgn: 'Sur', mekong: 'Sur',
+  dalat: 'Centro', hoian: 'Centro', hue: 'Centro', bana: 'Centro',
+  hanoi: 'Norte', ninh: 'Norte', halong: 'Norte', sapa: 'Norte', hagiang: 'Norte', maichau: 'Norte',
+};
+
+export const regionFor = (day: string): Region | undefined => REGION[zoneFor(day) ?? ''];
