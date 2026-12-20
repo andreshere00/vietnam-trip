@@ -1,0 +1,186 @@
+@import 'tailwindcss';
+@import '@fontsource/eb-garamond/400.css';
+@import '@fontsource/eb-garamond/500.css';
+@import '@fontsource/raleway/400.css';
+@import '@fontsource/raleway/500.css';
+@import '@fontsource/raleway/600.css';
+@import '@fontsource/raleway/700.css';
+
+:root {
+  color-scheme: light dark;
+  --radius: 0.25rem;
+  --background: light-dark(#ffffff, #0b0f0e);
+  --foreground: light-dark(#151716, #f2f2ef);
+  --card: light-dark(#ffffff, #151b1a);
+  --card-foreground: light-dark(#151716, #f2f2ef);
+  --popover: light-dark(#ffffff, #151b1a);
+  --popover-foreground: light-dark(#151716, #f2f2ef);
+  --primary: light-dark(#c8392b, #f07a6c);
+  --primary-foreground: light-dark(#ffffff, #0b0f0e);
+  --secondary: light-dark(#f4f5f3, #1d2523);
+  --secondary-foreground: light-dark(#151716, #f2f2ef);
+  --muted: light-dark(#f4f5f3, #1d2523);
+  --muted-foreground: light-dark(#55605c, #a7b3af);
+  --accent: light-dark(#e7f0ee, #17302d);
+  --accent-foreground: light-dark(#151716, #f2f2ef);
+  --destructive: light-dark(#c8392b, #f07a6c);
+  --destructive-foreground: light-dark(#ffffff, #0b0f0e);
+  --border: light-dark(#dde1df, #2a3432);
+  --input: light-dark(#7a8581, #66736f);
+  --ring: light-dark(#38726c, #6fb5ad);
+  --primary-hover: light-dark(#a92f23, #f59388);
+  --pine: light-dark(#38726c, #6fb5ad);
+  --highlight: #ffff00;
+  /* Map and illustration */
+  --sea: light-dark(#dcecee, #0e1d21);
+  --sea-line: light-dark(#a9ced1, #23444a);
+  --land: light-dark(#f6f1e2, #1c2a23);
+  --land-other: light-dark(#eceeea, #141918);
+  --relief: light-dark(#8a9a78, #56715f);
+  --relief-fill: light-dark(#e3e6cf, #263a2e);
+  --overlay-shadow: 0 8px 24px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.5));
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-pine: var(--pine);
+  --color-highlight: var(--highlight);
+  --color-sea: var(--sea);
+  --color-sea-line: var(--sea-line);
+  --color-land: var(--land);
+  --color-land-other: var(--land-other);
+  --color-relief: var(--relief);
+  --color-relief-fill: var(--relief-fill);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --font-serif: 'EB Garamond', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Raleway', system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+  /* The fixed bottom bar must never cover the focused element. */
+  @media (max-width: 767px) {
+    html {
+      scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    font-variant-numeric: lining-nums tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    text-wrap: balance;
+    scroll-margin-top: 5rem;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  button,
+  a,
+  summary,
+  label,
+  input,
+  select {
+    touch-action: manipulation;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@utility page {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: max(1.25rem, env(safe-area-inset-left)) max(1.25rem, env(safe-area-inset-right));
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@utility enter {
+  animation: rise 220ms ease-out both;
+}
+
+/* The junk sails in and settles, once and under 5 s, so it needs no pause control. */
+@keyframes sail {
+  0% { transform: translateX(-90px) rotate(0deg); }
+  25% { transform: translateX(-52px) rotate(-1.8deg); }
+  50% { transform: translateX(-24px) rotate(1.4deg); }
+  75% { transform: translateX(-7px) rotate(-0.8deg); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+
+.junk {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sail 4.8s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

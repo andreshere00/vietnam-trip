@@ -657,6 +657,46 @@ var VN = (function () {
     'vie12-dragon': { vie12: ['hhue'] }, 'dom14-comida': { dom14: ['hh2'] }, 'dom14-tranvia': { dom14: ['hh2'] }
   };
 
+
+  PH['fansipan-2'] = { by: 'Vivu Vietnam', lic: 'CC BY-SA 4.0' };
+  PH['maichau-3'] = { by: 'Viethavvh', lic: 'Dominio público' };
+  PH['halong-3'] = { by: 'Shyamal', lic: 'CC BY-SA 4.0' };
+
+  /* Las tres rutas completas del norte se eligen como una sola unidad. */
+  var northDays = ['lun15', 'mar16', 'mie17', 'jue18', 'vie19'];
+  ALTS = ALTS.filter(function (a) { return !northDays.some(function (d) { return a.days[d]; }); });
+  var north = function (id, title, summary, photos, days, recommended) {
+    return { id: id, kind: 'swap', grp: 'Tres rutas por el norte', title: title, s: summary,
+      img: photos, noadd: true, north: true, pref: !!recommended, days: days };
+  };
+  var day = function (place, room, hotel, events) { return { place: place, room: room, n: hotel, ex: { food: 8 }, ev: events }; };
+  ALTS.unshift(
+    north('norte-fansipan-bahia', '1 · Fansipan y Hạ Long', 'Sa Pa y Fansipan, Ninh Bình y excursión de día a la bahía. Dos jornadas de traslado largas.', ['fansipan-2', 'sapa', 'trangan', 'halong-3'], {
+      lun15: day('Hà Nội → Sa Pa', 45, 'hotel en Sa Pa', [['7:00','Hà Nội → Sa Pa','Coche o minibús: unas 5–6 h; salida y disponibilidad pendientes de confirmar.','trans:45'],['14:00','Paseo por Sa Pa','Tiempo para el pueblo o un paseo corto por el valle; dejad las maletas en el hotel.','food:10']]),
+      mar16: day('Fansipan y Sa Pa', 45, 'hotel en Sa Pa', [['8:00','Fansipan en teleférico','Confirmad horario, mantenimiento y visibilidad; en febrero puede hacer frío y haber niebla.','act:32'],['14:00','Sa Pa o aldeas cercanas','Paseo flexible y tiempo para descansar.','food:12']]),
+      mie17: day('Sa Pa → Ninh Bình', 50, 'hotel en Tam Cốc, Ninh Bình', [['7:00','Coche privado hacia Ninh Bình','Calculad 7–8 h o más con paradas; confirmad espacio para piernas y equipaje.','trans:105'],['15:30','Llegada a Tam Cốc','Check-in y descanso; paseo corto si quedan fuerzas.','food:12']]),
+      jue18: day('Ninh Bình', 50, 'hotel en Tam Cốc, Ninh Bình', [['9:00','Tràng An en barca','Ríos y cuevas entre montañas kársticas; paseo de unas 2–3 h.','act:12'],['15:00','Mirador de Hang Múa','Unos 500 escalones y vistas del valle; alternativa: Bích Động.','act:4'],['19:00','Cena en Tam Cốc','Noche en Ninh Bình.','food:12']]),
+      vie19: day('Ninh Bình → Hạ Long → Hà Nội', 52, 'hotel en Hà Nội', [['6:00','Salida hacia la bahía','Coche al puerto, 3,5–4 h o más; confirmad puerto y embarque.','trans:85'],['11:00','Crucero de día por Hạ Long','Navegación entre islotes; duración y actividades dependen del operador.','act:45'],['17:00','Regreso a Hà Nội','Unas 2,5–3,5 h por carretera; coordinad desembarque, coche y equipaje. Jornada larga.','trans:55']])
+    }),
+    north('norte-maichau-bahia', '2 · Mai Châu y Hạ Long', 'Valle rural, Ninh Bình y una noche en crucero: la opción recomendada por su equilibrio.', ['maichau-3', 'trangan', 'hangmua', 'halong-3'], {
+      lun15: day('Hà Nội → Mai Châu', 45, 'hotel en Mai Châu', [['8:00','Hà Nội → Mai Châu','Coche por el valle y el paso de Thung Khe, unas 3–4 h.','trans:50'],['13:00','Aldeas y bicicleta por el valle','Paseo entre aldeas y campos; el aspecto de los arrozales depende de la estación.','act:4']]),
+      mar16: day('Mai Châu → Ninh Bình', 50, 'hotel en Tam Cốc, Ninh Bình', [['9:00','Mañana en Mai Châu','Desayuno y paseo tranquilo por el valle.','food:8'],['12:00','Coche directo a Ninh Bình','Aproximadamente 3–4 h; confirmad recogida, equipaje y precio.','trans:65'],['16:30','Llegada y descanso en Tam Cốc','Paseo corto si apetece.','food:10']]),
+      mie17: day('Ninh Bình', 50, 'hotel en Tam Cốc, Ninh Bình', [['9:00','Tràng An en barca','Paseo de 2–3 h entre karst y cuevas.','act:12'],['15:00','Hang Múa y Tam Cốc','Mirador de unos 500 escalones o visita tranquila a Bích Động.','act:4'],['19:00','Cena en Tam Cốc','Descanso antes del crucero.','food:12']]),
+      jue18: day('Ninh Bình → Hạ Long', 200, 'cabina de crucero Hạ Long', [['6:00','Salida al puerto','Calculad 3,5–4 h más margen. Confirmad puerto y hora límite de embarque.','trans:85'],['11:00','Embarque y crucero por la bahía','Almuerzo, paisaje kárstico y actividades según el barco.','note:Comidas según operador'],['19:00','Cena y noche a bordo','Confirmad itinerario, equipaje y política de cancelación.','note:Según crucero']]),
+      vie19: day('Hạ Long → Hà Nội', 52, 'hotel en Hà Nội', [['10:30','Desembarque','Hora orientativa; confirmadla con el crucero.',''],['12:00','Regreso a Hà Nội','Unas 2,5–3,5 h; tarde libre en el Old Quarter.','trans:55'],['19:00','Cena en Hà Nội','Noche en la capital antes del vuelo interno.','food:12']])
+    }, true),
+    north('norte-fansipan-ninh', '3 · Fansipan y Ninh Bình', 'Sin Hạ Long: Sa Pa y Fansipan, dos días para Ninh Bình y regreso tranquilo a Hà Nội.', ['fansipan-2', 'sapa', 'trangan', 'hangmua'], {
+      lun15: day('Hà Nội → Sa Pa', 45, 'hotel en Sa Pa', [['7:00','Hà Nội → Sa Pa','Coche o minibús, aproximadamente 5–6 h.','trans:45'],['14:00','Paseo por Sa Pa','Aldeas, paisaje y descanso.','food:10']]),
+      mar16: day('Fansipan y Sa Pa', 45, 'hotel en Sa Pa', [['8:00','Fansipan en teleférico','Confirmad horarios y mantenimiento; flexibilidad por niebla o viento.','act:32'],['14:00','Paseo por el valle','Tarde flexible por Sa Pa o alguna aldea cercana.','food:12']]),
+      mie17: day('Sa Pa → Ninh Bình', 50, 'hotel en Tam Cốc, Ninh Bình', [['7:00','Coche privado a Ninh Bình','Aproximadamente 7–8 h o más con paradas; confirmad vehículo y espacio para el grupo.','trans:105'],['15:30','Llegada a Tam Cốc','Check-in y descanso.','food:12']]),
+      jue18: day('Ninh Bình', 50, 'hotel en Tam Cốc, Ninh Bình', [['9:00','Tràng An en barca','Cuevas y ríos entre karst.','act:12'],['15:00','Hang Múa','Mirador accesible tras unos 500 escalones; Bích Động es una alternativa más tranquila.','act:4']]),
+      vie19: day('Ninh Bình → Hà Nội', 52, 'hotel en Hà Nội', [['9:00','Tam Cốc, Bích Động o Hoa Lư','Mañana libre para profundizar en el paisaje y patrimonio.','act:5'],['13:00','Regreso a Hà Nội','Alrededor de 2 h por carretera.','trans:40'],['17:00','Tarde en el Old Quarter','Cena y descanso antes del vuelo interno.','food:12']])
+    })
+  );
+  AG['norte-fansipan-bahia'] = {lun15:['hh2','sapa'],mar16:['fansipan','sapa'],mie17:['sapa','hnb'],jue18:['trangan','hangmua','hnb'],vie19:['hnb','hl','hh2']};
+  AG['norte-maichau-bahia'] = {lun15:['hh2','mc'],mar16:['mc','hnb','hnb'],mie17:['trangan','hangmua','hnb'],jue18:['hnb','hl','hl'],vie19:['hl','hh2','hh2']};
+  AG['norte-fansipan-ninh'] = {lun15:['hh2','sapa'],mar16:['fansipan','sapa'],mie17:['sapa','hnb'],jue18:['trangan','hangmua'],vie19:['tamcoc','hh2','hh2']};
+
   /* Fotos de una alternativa: las de su campo img o, si no lo tiene, las de los lugares de sus eventos (AG),
      sin aeropuertos ni hoteles; devuelve claves de assets/img */
   var altImgs = function (a) {

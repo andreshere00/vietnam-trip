@@ -25,6 +25,7 @@ var VNB = (function () {
   var loadSel = function () {
     var s = {}; ALTS.forEach(function (a) { if (a.pref) s[a.id] = 1; });
     try { var raw = localStorage.getItem(SK); if (raw !== null) { s = {}; (JSON.parse(raw) || []).forEach(function (id) { if (ALT_BY[id]) s[id] = 1; }); } } catch (e) {}
+    if (!ALTS.some(function (a) { return a.north && s[a.id]; })) s['norte-maichau-bahia'] = 1;
     sel = s; return s;
   };
   loadSel();
@@ -83,6 +84,7 @@ var VNB = (function () {
     hue: { ph: ['hueriver', 'daino', 'khaidinh'], name: 'Huế', ss: 'Hue, Vietnam', base: 45, c: '--centro', tip: 'Orilla sur del río Perfume, cerca del puente Trường Tiền.' },
     hanoi: { ph: ['hanoi', 'hoankiem'], name: 'Hà Nội (Old Quarter)', ss: 'Old Quarter, Hanoi, Vietnam', base: 52, c: '--norte', tip: 'Old Quarter o lago Hoàn Kiếm: todo a pie, aunque con ruido de noche (pedid habitación interior).' },
     ninh: { ph: ['tamcoc', 'trangan', 'hangmua'], name: 'Ninh Bình (Tam Cốc)', ss: 'Tam Coc, Ninh Binh, Vietnam', base: 50, c: '--norte', tip: 'Un hotel o bungalow entre arrozales, con recepción donde dejar las maletas antes del check-in.' },
+    maichau: { ph: ['maichau', 'poom'], name: 'Mai Châu', ss: 'Mai Chau, Vietnam', base: 45, c: '--norte', tip: 'Alojamiento en el valle, cerca de las aldeas y con calefacción si refresca.' },
     sapa: { ph: ['sapa', 'catcat', 'fansipan'], name: 'Sa Pa', ss: 'Sa Pa, Lao Cai, Vietnam', base: 40, c: '--norte', tip: 'Pedid calefacción y vistas a los valles; de febrero hace 3–12 °C.', picks: [['Pao’s Sapa Leisure Hotel', 'Medio, con piscina cubierta climatizada y spa; desde ~US$35 la habitación'], ['Pistachio Hotel Sapa', 'Medio, muy bien valorado; desde ~US$57'], ['Heart of Sapa Hotel', '3★ cerca del lago y del teleférico, con habitaciones con vistas a la montaña'], ['Hôtel de la Coupole (MGallery)', 'Superior, fuera del presupuesto; desde ~US$82']] },
     hagiang: { ph: ['hagiang', 'hgroad'], name: 'Hà Giang', ss: 'Ha Giang, Vietnam', base: 25, c: '--norte', home: 1, tip: 'El easy rider suele incluir o recomendar el alojamiento.' },
     dongvan: { ph: ['hgroad', 'lungcu', 'mapileng'], name: 'Đồng Văn', ss: 'Dong Van, Ha Giang, Vietnam', base: 18, c: '--norte', home: 1, tip: 'Homestays sencillos; frío por la noche.' },
@@ -108,7 +110,7 @@ var VNB = (function () {
   var BASE_CITY = { vie5: 'hcm', sab6: 'hcm', dom7: 'hcm', lun8: 'hoian', mar9: 'hoian', mie10: 'hoian', jue11: 'hoian', vie12: 'hue', sab13: 'hanoi', dom14: 'hanoi', lun15: 'ninh', mar16: 'cruise', mie17: 'hanoi', jue18: 'hanoi', vie19: 'hanoi' };
   var NIGHTS = ORDER.slice(0, 15);
   var cityOfN = function (n) {
-    var m = [[/crucero/i, 'cruise'], [/Sa Pa/, 'sapa'], [/Hà Giang/, 'hagiang'], [/Đồng Văn/, 'dongvan'], [/Du Già/, 'duga'], [/Tam Cốc|Ninh/, 'ninh'], [/Hội An/, 'hoian'], [/Huế/, 'hue'], [/Hà Nội/, 'hanoi'], [/Ho Chi Minh/, 'hcm']];
+    var m = [[/crucero/i, 'cruise'], [/Sa Pa/, 'sapa'], [/Mai Châu/, 'maichau'], [/Hà Giang/, 'hagiang'], [/Đồng Văn/, 'dongvan'], [/Du Già/, 'duga'], [/Tam Cốc|Ninh/, 'ninh'], [/Hội An/, 'hoian'], [/Huế/, 'hue'], [/Hà Nội/, 'hanoi'], [/Ho Chi Minh/, 'hcm']];
     for (var i = 0; i < m.length; i++) if (m[i][0].test(n)) return m[i][1];
     return null;
   };
@@ -155,7 +157,7 @@ var VNB = (function () {
     ] },
     { id: 'hue-han', ph: ['hoankiem', 'hanoi'], d: 'sab13', t: 'Vuelo Huế → Hà Nội', s: 'Sábado 13 de febrero, por la tarde.', ok: function () { return !has('hue-diario'); }, flightOpts: ['HUI', 'HAN', 'sab13', ['€35–70 p. p.', '€65–110 p. p.'], '1 h 15'] },
     { id: 'dad-han', ph: ['hoankiem', 'hanoi'], d: 'sab13', t: 'Vuelo Đà Nẵng → Hà Nội', s: 'Con «Huế en un día»: salís desde Hội An.', ok: function () { return has('hue-diario'); }, flightOpts: ['DAD', 'HAN', 'sab13', ['€35–75 p. p.', '€65–110 p. p.'], '1 h 20'] },
-    { id: 'han-ninh', ph: ['trangan', 'tamcoc'], d: 'lun15', t: 'Hà Nội → Ninh Bình', s: 'Lunes 15 de febrero, ~2 h.', ok: function () { return true; }, opts: [
+    { id: 'han-ninh', ph: ['trangan', 'tamcoc'], d: 'lun15', t: 'Hà Nội → Ninh Bình', s: 'Lunes 15 de febrero, ~2 h.', ok: function () { return !swapFor('lun15'); }, opts: [
       { m: 'train', n: 'Tren Hà Nội → Ninh Bình', p: '€6–12 p. p.', t: '2 h – 2 h 30', note: 'Estación de Hà Nội, al oeste del Old Quarter. Sin atascos, pero con maletas hay que ir a la estación en los dos extremos.', buy: [RAIL, VXR, L('12Go', U.go12('hanoi', 'ninh-binh'))], rail: 'lun15' },
       { m: 'bus', n: 'Limousine (minibús)', p: '€8–15 p. p.', t: '2 h 30', note: 'Recogida en el hotel, pero puede dejaros lejos del hotel de Ninh Bình; confirmad la parada.', buy: [L('12Go', U.go12('hanoi', 'ninh-binh')), VXR] },
       { m: 'car', n: 'Coche privado', p: '€45–60 el coche (~€15–20 p. p.)', t: '2 h', note: 'De puerta a puerta con las maletas: recogida en el hotel de Hà Nội y parada en el de Ninh Bình antes de Tràng An. Para tres sale parecido al tren.', buy: [L('Klook', U.klk('Hanoi to Ninh Binh private car')), L('GetYourGuide', U.gyg('Hanoi to Ninh Binh private transfer'))], best: 1 }
@@ -203,6 +205,12 @@ var VNB = (function () {
       { m: 'walk', n: 'A pie y en bici', p: 'Gratis', t: '', note: 'Hội An, Old Quarter y Huế se ven mejor andando; en Hội An alquilad bici en el hotel (~€1–2).', buy: [] }
     ] }
   ];
+  LEGS = LEGS.concat([
+    { id:'north-start', ph:['sapa','maichau'], d:'lun15', t:'Hà Nội → Sa Pa o Mai Châu', s:'Lunes 15; según la ruta elegida.', ok:function(){ return !!swapFor('lun15'); }, opts:[{m:'car',n:'Coche privado o minibús',p:'Consultar tarifa',t:'Sa Pa: 5–6 h · Mai Châu: 3–4 h',note:'Confirmad destino, espacio para piernas y equipaje.',buy:[L('Comparar traslados', U.klk('Hanoi Sapa Mai Chau private transfer'))]}]},
+    { id:'north-middle', ph:['trangan','sapa'], d:'mie17', t:'Hacia Ninh Bình', s:'Desde Sa Pa el 17 o desde Mai Châu el 16, según ruta.', ok:function(){return !!swapFor('mie17');}, opts:[{m:'car',n:'Coche privado de puerta a puerta',p:'Consultar tarifa por vehículo',t:'Desde Sa Pa: 7–8 h · Mai Châu: 3–4 h',note:'La fecha depende de la ruta elegida; confirmadla con el conductor.',buy:[L('Sa Pa a Ninh Bình', 'https://viettripvn.com/transfers/sapa-to-ninh-binh-private-car'),L('Mai Châu a Ninh Bình','https://hanoiecotour.com/ninh-binh-to-mai-chau/')]}]},
+    { id:'north-bay', ph:['halong','trangan'], d:'jue18', t:'Ninh Bình → Hạ Long → Hà Nội', s:'El 18–19 en crucero nocturno o el 19 en excursión de día.', ok:function(){return has('norte-maichau-bahia') || has('norte-fansipan-bahia');}, opts:[{m:'car',n:'Coche al puerto y regreso a Hà Nội',p:'Consultar tarifa',t:'3,5–4 h + 2,5–3,5 h',note:'Confirmad puerto, horario y conexión con el barco según la ruta.',buy:[L('Traslado al puerto','https://vietnamvacation.com.vn/ninh-binh-to-halong-bay/')]}]},
+    { id:'north-return', ph:['trangan','hanoi'], d:'vie19', t:'Ninh Bình → Hà Nội', s:'Viernes 19, tras la visita de Ninh Bình.', ok:function(){return has('norte-fansipan-ninh');}, opts:[{m:'car',n:'Coche privado',p:'Consultar tarifa',t:'~2 h',note:'Recogida en el hotel o punto de visita con equipaje.',buy:[L('Comparar traslados',U.klk('Ninh Binh Hanoi private car'))]}]}
+  ]);
   var legs = function () {
     return LEGS.filter(function (l) { return l.ok(); }).map(function (l) {
       var o = {}; for (var k in l) o[k] = l[k];
@@ -241,18 +249,23 @@ var VNB = (function () {
     { id: 'puppets', ph: ['roi'], d: 'dom14', alt: null, t: 'Teatro de marionetas sobre el agua Thăng Long', w: 'Una hora de marionetas con música en directo.', p: '€8–15 p. p.', how: 'online', links: [SG('Teatro Thăng Long (web oficial)', 'https://thanglongwaterpuppet.org/', 1), L('Klook', 'https://www.klook.com/en-US/activity/35653-thang-long-water-puppet-show-ticket-hanoi/'), L('Booking.com', 'https://www.booking.com/attractions/vn/priy47gam78x-thang-long-water-puppet-show.html')], tip: 'Reservad con antelación y elegid sección: hay aforo limitado y los revendedores suelen entregar un vale que se canjea en el teatro.' },
     { id: 'comida', ph: ['huevo', 'hanoi'], d: 'dom14', alt: 'dom14-comida', t: 'Tour de comida callejera por el Old Quarter', w: 'Tres horas y 5–6 paradas con guía local.', p: '€20–35 p. p.', how: 'tour', links: [GYG('Hanoi street food tour', 1), KLK('Hanoi street food tour'), VIA('Hanoi street food tour')], tip: 'Mejor de tarde-noche; avisad de alergias al reservar.' },
     { id: 'cyclo', ph: ['hanoi', 'hoankiem'], d: 'dom14', alt: 'dom14-tranvia', t: 'Paseo en ciclo por el Old Quarter', w: '45–60 min en triciclo.', p: '€10–15 por vehículo', how: 'taquilla', links: [], tip: 'Fijad el precio, el tiempo y la ruta antes de subir.' },
-    { id: 'trangan', ph: ['trangan', 'hangmua'], d: 'lun15', alt: null, t: 'Tràng An en barca y Hang Múa', w: 'Paseo remado de 2–3 h y 500 escalones hasta el mirador.', p: '~€9 + ~€4 p. p.', how: 'taquilla', links: [], tip: 'Se pagan en la taquilla de cada sitio. Id temprano y con calzado cerrado.' },
+    { id: 'trangan', ph: ['trangan', 'hangmua'], d: 'mie17', alt: null, t: 'Tràng An en barca y Hang Múa', w: 'Paseo remado de 2–3 h y 500 escalones hasta el mirador.', p: '~€9 + ~€4 p. p.', how: 'taquilla', links: [], tip: 'Se pagan en la taquilla de cada sitio. Id temprano y con calzado cerrado.' },
     { id: 'tamcoc', ph: ['tamcoc'], d: 'lun15', alt: 'lun15-tamcoc', t: 'Barca de Tam Cốc', w: 'Barca remada con los pies entre arrozales.', p: '~€8 p. p.', how: 'taquilla', links: [], tip: 'Se compra en el embarcadero. Evitad el mediodía.' },
-    { id: 'cruise-link', ph: ['crucero', 'halong', 'sungsot'], d: 'mar16', alt: null, t: 'Crucero por la bahía de Hạ Long', w: 'Se reserva como alojamiento: elegid la categoría y el operador.', p: '€100–300 p. p.', how: 'online', links: [L('Ir a Estancia', 'reservas.html#estancia', 1)], tip: 'En Tết se llenan los mejores barcos. Preguntad por el traslado desde Ninh Bình y el regreso a Hà Nội.' },
+    { id: 'cruise-link', ph: ['crucero', 'halong', 'sungsot'], d: 'jue18', alt: null, t: 'Crucero por la bahía de Hạ Long', w: 'Se reserva como alojamiento: elegid la categoría y el operador.', p: '€100–300 p. p.', how: 'online', links: [L('Ir a Estancia', 'reservas.html#estancia', 1)], tip: 'En Tết se llenan los mejores barcos. Preguntad por el traslado desde Ninh Bình y el regreso a Hà Nội.' },
     { id: 'etnologia', ph: ['dantoc', 'hoalo'], d: 'jue18', alt: null, t: 'Museo de Etnología y prisión de Hỏa Lò', w: 'Dos museos de entrada barata.', p: '~€1,5 + ~€4 p. p.', how: 'taquilla', links: [], tip: 'Se pagan en la taquilla.' },
-    { id: 'maichau', ph: ['maichau', 'poom'], d: 'jue18', alt: 'maichau', t: 'Valle de Mai Châu: aldeas y bici', w: 'Excursión de un día desde Hà Nội.', p: '€35–60 p. p.', how: 'tour', links: [GYG('Mai Chau day trip from Hanoi', 1), KLK('Mai Chau day tour'), VIA('Mai Chau day trip')], tip: 'Si ya tenéis coche, solo necesitáis la bici y la comida.' },
-    { id: 'fansipan', ph: ['fansipan'], d: 'jue18', alt: 'sapa', t: 'Teleférico del Fansipan', w: 'Teleférico de ida y vuelta; comprobad si el funicular está incluido o se paga aparte.', p: '€25–35 p. p.', how: 'online', links: [L('Sun World (guía de compra)', 'https://sunparadiseland.com/SunParadiseLandSaPa/tin-tuc/where-to-buy-fansipan-cable-car-tickets-complete-booking-guide-28376', 1), L('Headout', 'https://www.headout.com/tour/30781/vietnam/sa-pa/sun-world-fansipan-legend/'), L('Traveloka', 'https://traveloka.com/en-th/activities/vietnam/product/sun-world-fansipan-legend-cable-car-in-sapa-2000908873656')], tip: 'Se compra en línea o en taquilla. Si hay niebla fuerte, la cumbre puede quedar tapada: llevad abrigo y dejad margen.' },
+    { id: 'maichau', ph: ['maichau', 'poom'], d: 'lun15', alt: 'norte-maichau-bahia', t: 'Valle de Mai Châu: aldeas y bici', w: 'Noche en el valle entre Hà Nội y Ninh Bình.', p: '€35–60 p. p.', how: 'tour', links: [GYG('Mai Chau day trip from Hanoi', 1), KLK('Mai Chau day tour'), VIA('Mai Chau day trip')], tip: 'Si ya tenéis coche, solo necesitáis la bici y la comida.' },
+    { id: 'fansipan', ph: ['fansipan'], d: 'mar16', alt: 'norte-fansipan-ninh', t: 'Teleférico del Fansipan', w: 'Teleférico de ida y vuelta; comprobad si el funicular está incluido o se paga aparte.', p: '€25–35 p. p.', how: 'online', links: [L('Sun World (guía de compra)', 'https://sunparadiseland.com/SunParadiseLandSaPa/tin-tuc/where-to-buy-fansipan-cable-car-tickets-complete-booking-guide-28376', 1), L('Headout', 'https://www.headout.com/tour/30781/vietnam/sa-pa/sun-world-fansipan-legend/'), L('Traveloka', 'https://traveloka.com/en-th/activities/vietnam/product/sun-world-fansipan-legend-cable-car-in-sapa-2000908873656')], tip: 'Se compra en línea o en taquilla. Si hay niebla fuerte, la cumbre puede quedar tapada: llevad abrigo y dejad margen.' },
     { id: 'hagiang', ph: ['hagiang', 'hgroad', 'lungcu', 'duga'], d: 'mar16', alt: 'hagiang', t: 'Hà Giang Loop con easy rider (3 días)', w: 'Moto con conductor, alojamiento en homestays y permisos de la zona fronteriza.', p: '€150–250 p. p.', how: 'tour', links: [GYG('Ha Giang Loop easy rider 3 days 2 nights', 1), VIA('Ha Giang Loop motorbike 3 days'), KLK('Ha Giang Loop')], tip: 'Mirad reseñas recientes y qué incluye (alojamiento, comidas, permiso). Pedid conductor con experiencia y casco para los tres.' },
     { id: 'dayuse', ph: ['saigonriver', 'nguyenhue'], d: 'sab20', alt: null, t: 'Habitación de día en Ho Chi Minh', w: 'Maletas a salvo, ducha y siesta de 1 h antes de las 24 h de viaje (12:30 a 22:00).', p: '~€30 la habitación (~€10 p. p.)', how: 'online', links: [KLK('Ho Chi Minh day use hotel room', 1), L('Google (hoteles «day use»)', 'https://www.google.com/search?q=' + enc('day use hotel District 1 Ho Chi Minh City')), L('Booking.com', U.bk('District 1, Ho Chi Minh City', '2027-02-20', '2027-02-21', 20, 60))], tip: 'Confirmad que admiten entrada a las 12:30 y salida a las 22:00 con 3 personas; si no, reservad la noche del 20 y cancelad con tarifa flexible. Si el hotel no acepta llegada anticipada, pedid al menos consigna y ducha.' },
     { id: 'vip', ph: ['saigonriver', 'nguyenhue'], d: 'dom21', alt: 'dom21-sala', t: 'Sala VIP o ducha en SGN', w: 'Descanso y ducha antes de 24 h de viaje.', p: '€20–30 p. p.', how: 'online', links: [SG('Priority Pass', 'https://www.prioritypass.com/', 1), KLK('Tan Son Nhat airport lounge')], tip: 'Comprobad que la sala abre a la hora del vuelo (2:30).' }
   ];
+  EV.push({ id: 'bahia-dia', ph: ['halong', 'crucero'], d: 'vie19', alt: 'norte-fansipan-bahia', t: 'Excursión de día por Hạ Long', w: 'Navegación con traslado desde Ninh Bình y vuelta a Hà Nội el mismo día.', p: 'Consultar precio', how: 'tour', links: [GYG('Halong Bay day cruise', 1), KLK('Ha Long Bay day cruise')], tip: 'Confirmad el puerto, duración del crucero, traslado de equipaje y regreso a Hà Nội; no hay servicio confirmado.' });
   var events = function () {
     return EV.filter(function (e) {
+      if (e.id === 'fansipan') return has('norte-fansipan-bahia') || has('norte-fansipan-ninh');
+      if (e.id === 'maichau') return has('norte-maichau-bahia');
+      if (e.id === 'trangan') return !!swapFor('mie17');
+      if (e.id === 'cruise-link') return has('norte-maichau-bahia');
       if (e.alt === '*') return true;
       if (e.alt === null) return !swapFor(e.d);
       var a = ALT_BY[e.alt];
@@ -335,7 +348,7 @@ var VNB = (function () {
         items.splice(at, 0, { time: v[0], title: v[1], text: v[2], alt: a });
       });
     });
-    return { place: sw ? base.place : base.place, items: items, sw: sw, adds: addsFor(d) };
+    return { place: sw && sw.days[d].place || base.place, items: items, sw: sw, adds: addsFor(d) };
   };
   var saveFile = function (name, mime, text) {
     var b = new Blob([text], { type: mime + ';charset=utf-8' }), a = document.createElement('a');
@@ -661,7 +674,7 @@ var VNB = (function () {
   var insHtml = function () {
     var warn = [];
     if (has('hagiang')) warn.push('<b>Hà Giang Loop en moto:</b> muchas pólizas excluyen la moto sin carnet adecuado, o el uso de motos de más de 125 cc. Comprobad la letra pequeña o escoged un conductor local.');
-    if (has('sapa')) warn.push('<b>Fansipan y trekking:</b> subir por sendero o a más de 3.000 m puede contar como deporte de aventura; confirmadlo en la póliza.');
+    if (has('norte-fansipan-bahia') || has('norte-fansipan-ninh')) warn.push('<b>Fansipan y trekking:</b> subir por sendero o a más de 3.000 m puede contar como deporte de aventura; confirmadlo en la póliza.');
     return '<section class="card' + (done.seguro ? ' isdone' : '') + '" id="seguro" style="--z: var(--red)"><header class="ch"><div><h2>Seguro de viaje</h2><p class="meta"><span class="mi" aria-hidden="true">health_and_safety</span>Para los tres, <b>5–21 de febrero</b> (17 días) · contratadlo antes de salir</p></div>' + checkH('seguro', 'Contratado') + '</header>' +
       '<p class="warn"><span class="mi" aria-hidden="true">schedule</span><span><b>Cuanto antes mejor:</b> los vuelos ya están comprados. Muchas aseguradoras dan la cobertura de cancelación completa si contratáis en las 24 h posteriores a la reserva o en pocos días; pasado ese plazo suele haber carencia (por ejemplo, 7 días). Mirad el plazo exacto de cada póliza antes de pagar.</span></p>' +
       '<p class="note">En Vietnam no sirve la tarjeta sanitaria europea: la sanidad privada es cara y la evacuación aún más, así que la asistencia médica es lo que más importa. Los precios son estimaciones para 17 días y no están en el presupuesto base.</p>' +
@@ -713,8 +726,8 @@ var VNB = (function () {
   var FOOD_OK = {
     hcm: function () { return true; }, hoian: function () { return true; }, hue: function () { return true; }, hanoi: function () { return true; }, ninh: function () { return true; },
     mekong: function () { var w = swapFor('dom7'); return !!w && (w.id === 'mekong-full' || w.id === 'dom7-privado'); },
-    halong: function () { return !swapFor('mar16'); },
-    sapa: function () { return has('sapa'); }, hagiang: function () { return has('hagiang'); }, maichau: function () { return has('maichau'); },
+    halong: function () { return has('norte-maichau-bahia') || has('norte-fansipan-bahia'); },
+    sapa: function () { return has('norte-fansipan-bahia') || has('norte-fansipan-ninh'); }, hagiang: function () { return has('hagiang'); }, maichau: function () { return has('norte-maichau-bahia'); },
     catba: function () { return has('catba'); }, dalat: function () { return has('dalat'); }
   };
   var NOMAP = /^(Puestos|Cena |Comida en|Tortita|Marisco del|Lẩu)/;

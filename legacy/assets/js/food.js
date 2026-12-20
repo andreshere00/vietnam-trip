@@ -60,7 +60,7 @@ var VNFOOD = (function () {
         S(3, 'Tinh Gia Viên', 'Cocina imperial', 'Cena de cocina imperial en una casa-jardín tradicional, con menús de varios platos.', '€16–40', 'Huế'),
         S(3, 'Ancient Hue', 'Cocina imperial', 'Casa de madera del siglo XIX; el menú de la «cena imperial» es la opción habitual.', '€20–48', 'Huế')
       ] },
-    { id: 'hanoi', ph: ['huevo', 'hanoi'], n: 'Hà Nội', c: '--norte', ic: 'ramen_dining', when: '13–15 y 17–20 feb', city: 'Hanoi',
+    { id: 'hanoi', ph: ['huevo', 'hanoi'], n: 'Hà Nội', c: '--norte', ic: 'ramen_dining', when: '13–15 y 19–20 feb', city: 'Hanoi',
       dishes: ['Phở bò', 'Bún chả', 'Chả cá', 'Bánh cuốn', 'Cà phê trứng'],
       tip: 'La capital gastronómica del país: el Old Quarter es una calle de comida tras otra. Muchos puestos abren solo por la mañana o hasta que se agota el caldo. A partir del 17, tras el Tết, ya ha reabierto casi todo.',
       spots: [
@@ -76,7 +76,7 @@ var VNFOOD = (function () {
         S(3, 'Gia', 'Menú degustación', 'Menú degustación de unos doce platos con una estrella Michelin; piden un depósito al reservar.', '€40–130 (según menú)', 'Hà Nội', 'Estrella Michelin'),
         S(3, 'La Badiane', 'Franco-vietnamita', 'Cocina francesa con toques vietnamitas en una villa colonial.', '€25–45', 'Hà Nội (Nam Ngư)')
       ] },
-    { id: 'ninh', ph: ['tamcoc', 'trangan'], n: 'Ninh Bình', c: '--norte', ic: 'kayaking', when: '15–16 feb', city: 'Ninh Binh',
+    { id: 'ninh', ph: ['tamcoc', 'trangan'], n: 'Ninh Bình', c: '--norte', ic: 'kayaking', when: '16–19 feb, según ruta', city: 'Ninh Binh',
       dishes: ['Dê (cabra)', 'Cơm cháy', 'Rượu cần'],
       tip: 'Lo típico es la cabra de montaña (a la plancha, estofada o en rollitos) y el cơm cháy, arroz crujiente. Los restaurantes de la carretera de Tràng An sirven a grupos; en Tam Cốc hay más ambiente.',
       spots: [
@@ -87,7 +87,7 @@ var VNFOOD = (function () {
         S(2, 'Đức Dê', 'Cabra', 'Conocido por los rollitos de cabra; su dueño tiene dos locales.', '€6–10', 'Ninh Bình'),
         S(3, 'Cena en el homestay o el resort', 'Cena tranquila', 'Cena entre arrozales con menú local, que casi siempre se reserva en el alojamiento.', '€15–25', 'Tam Cốc')
       ] },
-    { id: 'halong', ph: ['crucero', 'halong'], n: 'Bahía de Hạ Long', c: '--norte', ic: 'sailing', when: '16–17 feb', city: 'Ha Long',
+    { id: 'halong', ph: ['crucero', 'halong'], n: 'Bahía de Hạ Long', c: '--norte', ic: 'sailing', when: '18–19 feb, según ruta', city: 'Ha Long',
       dishes: ['Chả mực (pastel de calamar)', 'Bánh cuốn chả mực', 'Marisco'],
       tip: 'La cena y el desayuno del crucero van incluidos. En tierra, lo típico es el chả mực, un pastel de calamar machacado a mano. Preguntad antes si cobran por cocinar cada plato.',
       spots: [
@@ -99,7 +99,7 @@ var VNFOOD = (function () {
         S(2, 'Mercado de marisco de Bãi Cháy', 'Elegir y cocinar', 'Elegís el marisco y lo cocinan al momento. Fijad el precio por kilo antes de pedir.', '€7–13', 'Bãi Cháy'),
         S(3, 'Cena de vuestro crucero', 'Incluida', 'En los cruceros de gama media y alta, la cena es un menú de varios platos con marisco.', 'Incluida', 'A bordo')
       ] },
-    { id: 'sapa', ph: ['sapa', 'catcat'], n: 'Sa Pa', c: '--norte', ic: 'landscape', when: '18–19 feb', alt: 'sapa', city: 'Sa Pa',
+    { id: 'sapa', ph: ['sapa', 'catcat'], n: 'Sa Pa', c: '--norte', ic: 'landscape', when: '15–17 feb', alt: 'sapa', city: 'Sa Pa',
       dishes: ['Salmón y esturión', 'Thắng cố', 'Cerdo negro', 'Setas y verduras de monte'],
       tip: 'Con 3–12 °C apetece comida caliente: los hotpots de pescado de agua fría son la especialidad. Pedid siempre el precio del hotpot antes de empezar.',
       spots: [
@@ -117,14 +117,14 @@ var VNFOOD = (function () {
         S(1, 'Bà Tư Lan', 'Cocina local', 'Local con especialidades de la zona, entre ellas el thắng cố.', '€2–5', 'Đồng Văn (125, grupo 3)'),
         S(2, 'Cena de homestay', 'Casera', 'Mesa familiar con arroz, cerdo, verduras de monte y rượu de maíz: casi siempre se incluye.', '€5–9', 'Du Già y Đồng Văn')
       ] },
-    { id: 'maichau', ph: ['maichau', 'poom'], n: 'Mai Châu', c: '--norte', ic: 'agriculture', when: '18 feb (excursión)', alt: 'maichau', city: 'Mai Chau',
+    { id: 'maichau', ph: ['maichau', 'poom'], n: 'Mai Châu', c: '--norte', ic: 'agriculture', when: '15–16 feb', alt: 'maichau', city: 'Mai Chau',
       dishes: ['Cơm lam', 'Pescado de arroyo a la parrilla', 'Pollo de colina', 'Xôi de colores'],
       tip: 'La cocina de los thai blancos se come en esteras, en una casa sobre pilotes. Si vais de excursión, la comida suele ir incluida en el valle.',
       spots: [
         S(1, 'Puestos del mercado de Mai Châu', 'Puestos', 'Pinchos a la parrilla y xôi de colores para llevar.', '€1–3', 'Mai Châu'),
         S(2, 'Comida en un homestay del valle', 'Casera', 'Comida sobre pilotes con pollo de colina, pescado y cơm lam; se reserva en el alojamiento o con el guía.', '€6–10', 'Bản Lác y Pom Coong')
       ] },
-    { id: 'catba', ph: ['catba', 'lanha'], n: 'Cát Bà', c: '--norte', ic: 'directions_boat', when: '16–17 feb', alt: 'catba', city: 'Cat Ba',
+    { id: 'catba', ph: ['catba', 'lanha'], n: 'Cát Bà', c: '--norte', ic: 'directions_boat', when: '18–19 feb, según ruta', alt: 'catba', city: 'Cat Ba',
       dishes: ['Marisco al momento', 'Ghẹ (cangrejo azul)', 'Mực (calamar)'],
       tip: 'En el puerto elegís el marisco vivo y lo cocinan. Preguntad el precio por kilo y que lo pesen delante de vosotros.',
       spots: [

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B0F0E" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="Itinerario de Vietnam, del 5 al 21 de febrero de 2027." />
+    <script>
+      /* Applied before the first paint; same key as the current site. */
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.dataset.theme = t;
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+            m.content = t === 'dark' ? '#0B0F0E' : '#FFFFFF';
+          });
+        }
+      } catch (e) {}
+    </script>
+    <title>Vietnam · 5–21 de febrero de 2027</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

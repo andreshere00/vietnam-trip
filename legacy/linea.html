@@ -31,6 +31,7 @@
 .ttl small { display: block; font: 500 .72rem/1.2 var(--body); color: var(--muted); }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); padding: 2px; }
 .seg button { white-space: nowrap; min-height: 40px; padding: 0 14px; border: 0; border-radius: 20px; background: none; cursor: pointer; font-weight: 700; font-size: .85rem; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.seg button[hidden] { display: none; }
 .seg button[aria-pressed="true"] { background: var(--red); color: var(--on-red); }
 .seg .sh { display: none; }
 .ibtn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); cursor: pointer; display: grid; place-items: center; }
@@ -230,7 +231,7 @@ details.dl > summary::-webkit-details-marker { display: none; }
       <nav class="subtabs view" aria-label="Vista del itinerario"><a href="itinerario.html"><span class="mi" aria-hidden="true">view_day</span>Días</a><a href="linea.html" aria-current="page"><span class="mi" aria-hidden="true">timeline</span>Línea de tiempo</a></nav>
       <div class="seg" role="group" aria-label="Qué plan mostrar">
         <button type="button" id="mMine" aria-pressed="true" title="Con las alternativas que habéis elegido en la web principal"><span class="mi" aria-hidden="true">star</span><span class="lg">Mi elección</span><span class="sh" aria-hidden="true">Mi plan</span></button>
-        <button type="button" id="mBase" aria-pressed="false" title="Solo el plan base, sin alternativas"><span class="mi" aria-hidden="true">route</span><span class="lg">Plan base</span><span class="sh" aria-hidden="true">Base</span></button>
+        <button type="button" id="mBase" hidden aria-pressed="false" title="Solo el plan base, sin alternativas"><span class="mi" aria-hidden="true">route</span><span class="lg">Plan base</span><span class="sh" aria-hidden="true">Base</span></button>
       </div>
       <button type="button" class="ibtn" id="btnDet" aria-pressed="false" aria-label="Mostrar todos los detalles" title="Mostrar u ocultar los detalles de cada parada"><span class="mi" aria-hidden="true">notes</span></button>
     </div>
@@ -257,10 +258,10 @@ details.dl > summary::-webkit-details-marker { display: none; }
 
 <noscript><p class="wrap msg">Esta página necesita JavaScript.</p></noscript>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="assets/js/data.js?v=20261220-b2"></script>
+<script src="assets/js/data.js?v=20261220-north3"></script>
 <script src="assets/js/days.js?v=20261220-b2"></script>
 <script src="assets/js/gallery.js?v=20261220"></script>
-<script src="assets/js/book.js?v=20261220-b2"></script>
+<script src="assets/js/book.js?v=20261220-north3"></script>
 <script>
 (function () {
   var P = VN.P, MAPS = VN.MAPS, EVP = VN.EVP, COST = VN.COST, NAMES = VN.NAMES, ALTS = VN.ALTS;
@@ -299,10 +300,11 @@ details.dl > summary::-webkit-details-marker { display: none; }
   var loadSel = function () {
     var s = {}; ALTS.forEach(function (a) { if (a.pref) s[a.id] = 1; });
     try { var raw = localStorage.getItem(SK); if (raw !== null) { s = {}; (JSON.parse(raw) || []).forEach(function (id) { if (ALT_BY[id]) s[id] = 1; }); } } catch (e) {}
+    if (!ALTS.some(function (a) { return a.north && s[a.id]; })) s['norte-maichau-bahia'] = 1;
     return s;
   };
   var sel = loadSel();
-  try { if (localStorage.getItem(MK) === 'base') mode = 'base'; } catch (e) {}
+
   var swapFor = function (d) {
     if (mode === 'base') return null;
     for (var i = 0; i < ALTS.length; i++) if (ALTS[i].kind === 'swap' && sel[ALTS[i].id] && ALTS[i].days[d]) return ALTS[i];
@@ -458,7 +460,7 @@ details.dl > summary::-webkit-details-marker { display: none; }
       markers[g.nums[0]] = { m: m, g: g, col: col };
     });
     var any = Object.keys(groups).length > 0;
-    caption(NAMES[d.id] + ' · ' + d.place, preview ? 'Vista previa: ' + preview.title : usingAlt && !fallback ? 'Plan elegido: ' + (swapFor(d.id) || preview).title : any || routes.length ? Object.keys(groups).length + ' paradas' : 'Sin mapa propio');
+    caption(NAMES[d.id] + ' · ' + ((preview || swapFor(d.id)) && (preview || swapFor(d.id)).days[d.id].place || d.place), preview ? 'Vista previa: ' + preview.title : usingAlt && !fallback ? 'Plan elegido: ' + (swapFor(d.id) || preview).title : any || routes.length ? Object.keys(groups).length + ' paradas' : 'Sin mapa propio');
     note(fallback ? 'Esta opción no tiene puntos propios: se muestra la ruta del plan base.' : (hasAlt && usingAlt ? 'Línea y pines discontinuos: puntos de la alternativa (aproximados).' : (any || routes.length ? 'Los números del mapa coinciden con los de la línea de tiempo.' : 'Este día no tiene mapa.')));
     if (!b.length) { var home = ll(P.hh && 'hh') ; map.setView([16, 107], 5); return; }
     if (b.length === 1) { lastFit = null; map.setView(b[0], 13); } else { lastFit = [b, { padding: [36, 36], maxZoom: 15 }]; map.fitBounds(lastFit[0], lastFit[1]); }
@@ -521,7 +523,7 @@ details.dl > summary::-webkit-details-marker { display: none; }
       var bk = VNB.dayHtml(d.id), nb = bk ? (bk.match(/<li>/g) || []).length : 0;
       var bkH = bk ? '<details class="opts"><summary><span class="mi" aria-hidden="true">shopping_cart</span>Reservar para este día <small>' + nb + (nb > 1 ? ' cosas' : ' cosa') + ' · alojamiento, transporte y entradas</small><span class="mi chv" aria-hidden="true">expand_more</span></summary>' + bk + '</details>' : '';
       return '<section class="tday" id="d-' + d.id + '" style="--z: var(' + z[1] + ')" data-day="' + d.id + '"><button type="button" class="tdh" data-sel="' + d.id + '" aria-label="Ver ' + NAMES[d.id] + ' en el mapa"><span class="tdn"><small>' + esc(d.dow.slice(0, 3)) + '</small><b>' + esc(d.num) + '</b></span>' +
-        '<span class="tdt"><b>' + esc(d.place) + '</b><small>' + z[0] + ' · ' + items.length + ' paradas</small></span><span class="tdp">' + pills + '</span></button>' + banner +
+        '<span class="tdt"><b>' + esc(sw && sw.days[d.id].place || d.place) + '</b><small>' + z[0] + ' · ' + items.length + ' paradas</small></span><span class="tdp">' + pills + '</span></button>' + banner +
         '<ol class="tl">' + items.map(function (i) { return evH(i); }).join('') + '</ol>' + optsH + bkH + '</section>';
     }).join('');
     $('sum').innerHTML = '<span><b>' + DAYS.length + '</b> días</span><span><b>' + totalStops + '</b> paradas en el mapa</span><span>' + (mode === 'mine' ? '<b>' + nSel + '</b> alternativas elegidas' : 'Plan base, sin alternativas') + '</span>';

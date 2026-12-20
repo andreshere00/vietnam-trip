@@ -937,29 +937,29 @@
     return drawOverviewSVG();
   }
 
-  /* La ruta general se sincroniza con la alternativa elegida después de leerla. */
+  /* El mapa general sigue la ruta del norte seleccionada. */
   var overviewBase = { stops: OV.stops.slice(), legs: OV.legs.slice(), stages: STAGES.slice() };
   var overviewChoice = null;
   function syncOverview() {
-    var fig = $id('ovMap');
-    if (!fig) return;
-    var showSapa = !!sel.sapa;
-    if (overviewChoice === showSapa) return;
-    overviewChoice = showSapa;
-    LMAPS = LMAPS.filter(function (rec) {
-      if (!fig.contains(rec.m.getContainer())) return true;
-      rec.m.remove(); return false;
-    });
-    fig.innerHTML = '';
-    OV.stops = overviewBase.stops.slice();
-    OV.legs = overviewBase.legs.slice();
-    STAGES = overviewBase.stages.slice();
-    if (showSapa) {
-      OV.stops[3] = Object.assign({}, OV.stops[3], { sub: '13–15 y 19–20 feb · 3 noches' });
-      OV.stops.push({ n: 'Sa Pa', lon: 103.8438, lat: 22.3364, c: 'var(--norte)', lab: [14, 5, 'start'], sub: '17–19 feb · 2 noches · Fansipan' });
-      OV.legs = [[0, 1, 'air', 30], [1, 2, 'car', 0], [2, 3, 'air', 24], [3, 4, 'car', 0], [4, 5, 'car', 0], [5, 6, 'car', 0], [6, 3, 'car', 0], [3, 0, 'air', 46]];
-      STAGES.splice(6, 1, ['17 feb', 'Hạ Long → Sa Pa', 'car', 'Autobús directo', '8–9 h'], ['19 feb', 'Sa Pa → Hà Nội', 'car', 'Autobús', '~6–6,5 h']);
-    }
+    var fig = $id('ovMap'); if (!fig) return;
+    var id = sel['norte-fansipan-bahia'] ? 'norte-fansipan-bahia' : sel['norte-fansipan-ninh'] ? 'norte-fansipan-ninh' : 'norte-maichau-bahia';
+    if (overviewChoice === id) return; overviewChoice = id;
+    LMAPS = LMAPS.filter(function (rec) { if (!fig.contains(rec.m.getContainer())) return true; rec.m.remove(); return false; });
+    fig.innerHTML = '<figcaption>Vietnam, de sur a norte · ' + ALT_BY[id].title + '</figcaption>';
+    OV.stops = overviewBase.stops.slice(0, 6).map(function (x) { return Object.assign({}, x); });
+    OV.stops[3].sub = '13–15 y 19–20 feb'; OV.stops[4].sub = id === 'norte-maichau-bahia' ? '16–18 feb · 2 noches' : '17–19 feb · 2 noches';
+    var mai = id === 'norte-maichau-bahia', bay = id !== 'norte-fansipan-ninh';
+    OV.stops[5].sub = mai ? '18–19 feb · noche en crucero' : '19 feb · crucero de día';
+    OV.stops.push(mai ? { n:'Mai Châu', lon:105.07, lat:20.67, c:'var(--norte)', lab:[-14,5,'end'], sub:'15–16 feb · valle rural' } : { n:'Sa Pa', lon:103.8438, lat:22.3364, c:'var(--norte)', lab:[14,5,'start'], sub:'15–17 feb · Fansipan' });
+    if (!bay) OV.stops.splice(5, 1);
+    var extra = bay ? 6 : 5;
+    OV.legs = [[0,1,'air',30],[1,2,'car',0],[2,3,'air',24],[3,extra,'car',0],[extra,4,'car',0]];
+    if (bay) OV.legs.push([4,5,'car',0],[5,3,'car',0]); else OV.legs.push([4,3,'car',0]);
+    OV.legs.push([3,0,'air',46]);
+    STAGES = overviewBase.stages.slice(0,4).concat(mai ? [['15 feb','Hà Nội → Mai Châu','car','Coche','3–4 h'],['16 feb','Mai Châu → Ninh Bình','car','Coche','3–4 h']] : [['15 feb','Hà Nội → Sa Pa','car','Coche','5–6 h'],['17 feb','Sa Pa → Ninh Bình','car','Coche','7–8 h']]);
+    if (bay) STAGES = STAGES.concat([[mai ? '18 feb' : '19 feb','Ninh Bình → Hạ Long','car','Coche','3,5–4 h'],[mai ? '19 feb' : '19 feb','Hạ Long → Hà Nội','car','Coche','2,5–3,5 h']]);
+    else STAGES.push(['19 feb','Ninh Bình → Hà Nội','car','Coche','~2 h']);
+    STAGES = STAGES.concat(overviewBase.stages.slice(-2));
     try { drawOverview(); } catch (e) { if (window.console) console.error(e); }
   }
 
@@ -1174,6 +1174,7 @@
   var setDefaults = function () { sel = {}; ALTS.forEach(function (a) { if (a.pref) sel[a.id] = 1; }); };
   setDefaults();
   try { var raw = localStorage.getItem(SK); if (raw !== null) { sel = {}; (JSON.parse(raw) || []).forEach(function (id) { if (ALT_BY[id]) sel[id] = 1; }); } } catch (e) {}
+  if (!ALTS.some(function (a) { return a.north && sel[a.id]; })) sel['norte-maichau-bahia'] = 1;
   var swapFor = function (d) {
     for (var i = 0; i < ALTS.length; i++) if (ALTS[i].kind === 'swap' && sel[ALTS[i].id] && ALTS[i].days[d]) return ALTS[i];
     return null;
@@ -1204,6 +1205,7 @@
   var NDAYS = function (a) { var n = Object.keys(a.days).length; return a.kind === 'add' ? 'Añade al día' : (n > 1 ? 'Cambia ' + n + ' días' : 'Cambia el día'); };
   var cards = [];
   var setAlt = function (a, want) {
+    if (!want && a.north) return;
     if (!want) delete sel[a.id];
     else {
       if (blocked(a)) return;
@@ -1226,7 +1228,7 @@
     var ph = VNG.mix(VN.altImgs(a));
     if (ph.length) c.insertBefore(VNG.carousel({ title: a.title, why: a.s, list: ph }), c.firstChild);
     var b = c.querySelector('.ac-b');
-    b.addEventListener('click', function () { setAlt(a, !sel[a.id]); });
+    b.addEventListener('click', function () { setAlt(a, a.north ? true : !sel[a.id]); });
     cards.push({ a: a, el: c, btn: b });
     return c;
   };
@@ -1244,7 +1246,7 @@
         '<span class="dot"><b>' + (a && a.pref ? '<span class="mi dpref" aria-hidden="true" title="Predilecta">star</span>' : '') + (a ? a.title : 'Plan base') + (sp ? ' <i>' + sp + '</i>' : '') + '</b><small>' + (a ? a.s : 'El itinerario tal cual aparece abajo.') + '</small><em class="dwhy" hidden></em></span>' +
         '<span class="dpr"></span></label>';
     };
-    if (swaps.length) h += '<fieldset><legend>Plan del día <span>elige uno</span></legend>' + row(null, 'radio') + swaps.map(function (a) { return row(a, 'radio'); }).join('') + '</fieldset>';
+    if (swaps.length) h += '<fieldset><legend>Plan del día <span>elige uno</span></legend>' + (swaps.some(function (a) { return a.north; }) ? '' : row(null, 'radio')) + swaps.map(function (a) { return row(a, 'radio'); }).join('') + '</fieldset>';
     if (adds.length) h += '<fieldset><legend>Añadir al día <span>puedes marcar varios</span></legend>' + adds.map(function (a) { return row(a, 'checkbox'); }).join('') + '</fieldset>';
     w.innerHTML = h + '</div>';
     w.querySelectorAll('input').forEach(function (inp) {
@@ -1481,8 +1483,8 @@
       var a = c.a, on = !!sel[a.id], why = on ? '' : blocked(a), dl = delta(a);
       c.el.classList.toggle('on', on); c.el.classList.toggle('dis', !!why);
       c.btn.setAttribute('aria-pressed', on ? 'true' : 'false'); c.btn.disabled = !!why;
-      c.btn.textContent = why ? 'No disponible' : on ? 'Quitar' : 'Elegir';
-      c.btn.setAttribute('aria-label', (on ? 'Quitar: ' : 'Elegir: ') + a.title);
+      c.btn.textContent = why ? 'No disponible' : on ? (a.north ? 'Elegida' : 'Quitar') : 'Elegir';
+      c.btn.setAttribute('aria-label', (on && a.north ? 'Elegida: ' : on ? 'Quitar: ' : 'Elegir: ') + a.title);
       c.el.querySelector('.ac-ok').hidden = !on;
       var dd = c.el.querySelector('.ac-d'), free = a.kind === 'add' && Math.round(dl) === 0;
       dd.className = 'ac-d' + (free ? '' : dl > 0.5 ? ' pos' : dl < -0.5 ? ' neg' : '');
@@ -1493,6 +1495,8 @@
     Object.keys(altDays).forEach(function (d) {
       var r = DAYREF[d], sw = swapFor(d), adds = altDays[d].filter(function (a) { return a.kind === 'add' && sel[a.id]; });
       var on = !!(sw || adds.length);
+      var placeEl = r.day.querySelector('.date .place');
+      if (placeEl) { if (!placeEl.dataset.basePlace) placeEl.dataset.basePlace = placeEl.textContent; placeEl.textContent = sw && sw.days[d].place || placeEl.dataset.basePlace; }
       r.base.classList.toggle('is-off', !!sw);
       r.day.classList.toggle('swapped', !!sw);
       var off = !!sw;
@@ -1502,7 +1506,7 @@
       if (on) {
         var h = '';
         if (sw) {
-          h += '<li class="althead">Plan elegido: <b>' + sw.title + '</b><span>Sustituye al plan base de este día; el mapa y la información práctica del plan base se ocultan. Para volver, elige «Plan base» arriba.</span></li>';
+          h += '<li class="althead">Plan elegido: <b>' + sw.title + '</b><span>Sustituye al plan base de este día; el mapa y la información práctica del plan base se ocultan. Elige otra ruta del norte arriba para cambiarla.</span></li>';
           sw.days[d].ev.forEach(function (v) { h += evH(v); });
         }
         adds.forEach(function (a) {
@@ -1514,6 +1518,7 @@
           return '<div><small>' + LBL[k] + '</small><b>' + (k === 'lodge' && !t.lodge ? 'Sin noche' : '~' + eur(t[k])) + '</b></div>';
         }).join('') + '<div class="tot"><small>Total día</small><b>~' + eur(now) + '</b></div><p>Plan base: ~' + eur(base) + ' · con lo elegido ' + sg(now - base) + '.' + (sw && sw.days[d].room ? ' Alojamiento: ' + roomTxt(sw.days[d].room) + ' (' + sw.days[d].n + '), repartida entre ' + PAX + '.' : '') + '</p></li>';
         r.alt.innerHTML = h;
+        if (sw && sw.north) { var points = (VN.AG[sw.id] || {})[d] || [], keys = []; points.forEach(function (k) { var im = k && ((VN.PLACE[k] && VN.PLACE[k].img) || VN.XIMG[k]); if (im && keys.indexOf(im) < 0) keys.push(im); }); var photos = VNG.mix(keys); if (photos.length) { var photoRow = document.createElement('li'); photoRow.className = 'north-photos'; photoRow.appendChild(VNG.carousel({ title: sw.days[d].place, why: sw.title, list: photos })); r.alt.insertBefore(photoRow, r.alt.children[1] || null); } }
       } else r.alt.innerHTML = '';
       r.dt.innerHTML = 'Día: <b>~' + eur(now) + '</b> por persona' + (on ? ' <small>(con alternativas)</small>' : '');
     });
@@ -1766,7 +1771,7 @@
     var ticon = function (z) { return z.t[1] >= 30 ? 'thermostat_arrow_up' : z.t[1] < 20 ? 'thermostat_arrow_down' : 'thermostat'; };
     var hicon = function (z) { return z.h >= 85 ? 'humidity_high' : z.h >= 75 ? 'humidity_mid' : 'humidity_low'; };
     var zoneOf = function (d) {
-      var sw = swapFor(d); if (sw && ALTWX[sw.id]) return ALTWX[sw.id];
+      var sw = swapFor(d); if (sw && sw.north) { var place = sw.days[d].place; if (/Sa Pa|Fansipan/.test(place)) return 'sapa'; if (/Mai Châu/.test(place)) return 'maichau'; if (/Hạ Long/.test(place)) return 'halong'; if (/Ninh Bình/.test(place)) return 'ninh'; return 'hanoi'; } if (sw && ALTWX[sw.id]) return ALTWX[sw.id];
       var day = DAYREF[d].day, k = Object.keys(ZONE).filter(function (c) { return day.classList.contains(c); })[0];
       return k ? ZONE[k] : null;
     };
@@ -1792,7 +1797,7 @@
       });
     };
     /* Zonas en la ruta general */
-    var ovz = { 'Ho Chi Minh': 'sgn', 'Hội An': 'hoian', 'Huế': 'hue', 'Hà Nội': 'hanoi', 'Ninh Bình': 'ninh', 'Bahía de Hạ Long': 'halong' };
+    var ovz = { 'Ho Chi Minh': 'sgn', 'Hội An': 'hoian', 'Huế': 'hue', 'Hà Nội': 'hanoi', 'Ninh Bình': 'ninh', 'Bahía de Hạ Long': 'halong', 'Sa Pa': 'sapa', 'Mai Châu': 'maichau' };
     document.querySelectorAll('#ovStops li').forEach(function (li) {
       var n = li.querySelector('b'), k = n && ovz[n.textContent]; if (!k) return;
       var z = WX[k], p = document.createElement('span'); p.className = 'wxl'; p.setAttribute('data-t', tone(z));
