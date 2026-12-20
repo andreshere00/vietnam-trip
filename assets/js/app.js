@@ -937,7 +937,31 @@
     return drawOverviewSVG();
   }
 
-  if ($id('ovMap')) try { drawOverview(); } catch (e) { if (window.console) console.error(e); }
+  /* La ruta general se sincroniza con la alternativa elegida después de leerla. */
+  var overviewBase = { stops: OV.stops.slice(), legs: OV.legs.slice(), stages: STAGES.slice() };
+  var overviewChoice = null;
+  function syncOverview() {
+    var fig = $id('ovMap');
+    if (!fig) return;
+    var showSapa = !!sel.sapa;
+    if (overviewChoice === showSapa) return;
+    overviewChoice = showSapa;
+    LMAPS = LMAPS.filter(function (rec) {
+      if (!fig.contains(rec.m.getContainer())) return true;
+      rec.m.remove(); return false;
+    });
+    fig.innerHTML = '';
+    OV.stops = overviewBase.stops.slice();
+    OV.legs = overviewBase.legs.slice();
+    STAGES = overviewBase.stages.slice();
+    if (showSapa) {
+      OV.stops[3] = Object.assign({}, OV.stops[3], { sub: '13–15 y 19–20 feb · 3 noches' });
+      OV.stops.push({ n: 'Sa Pa', lon: 103.8438, lat: 22.3364, c: 'var(--norte)', lab: [14, 5, 'start'], sub: '17–19 feb · 2 noches · Fansipan' });
+      OV.legs = [[0, 1, 'air', 30], [1, 2, 'car', 0], [2, 3, 'air', 24], [3, 4, 'car', 0], [4, 5, 'car', 0], [5, 6, 'car', 0], [6, 3, 'car', 0], [3, 0, 'air', 46]];
+      STAGES.splice(6, 1, ['17 feb', 'Hạ Long → Sa Pa', 'car', 'Autobús directo', '8–9 h'], ['19 feb', 'Sa Pa → Hà Nội', 'car', 'Autobús', '~6–6,5 h']);
+    }
+    try { drawOverview(); } catch (e) { if (window.console) console.error(e); }
+  }
 
   /* ---------- Montaje de cada día ---------- */
   var rows = [], grand = { act: 0, trans: 0, fly: 0, food: 0, lodge: 0 }, DAYREF = {}, ORDER = [];
@@ -1452,6 +1476,7 @@
 
   var afterRender = null;
   var render = function () {
+    syncOverview();
     cards.forEach(function (c) {
       var a = c.a, on = !!sel[a.id], why = on ? '' : blocked(a), dl = delta(a);
       c.el.classList.toggle('on', on); c.el.classList.toggle('dis', !!why);
