@@ -3,7 +3,7 @@ import { fileURLToPath, URL } from 'node:url';
 import type { Plugin } from 'vite';
 
 const ID = 'virtual:vn-legacy';
-const file = (name: string) => fileURLToPath(new URL(`../../assets/js/${name}`, import.meta.url));
+const file = (name: string) => fileURLToPath(new URL(`../../legacy/assets/js/${name}`, import.meta.url));
 
 /** Returns the source between two markers, failing the build if the legacy code moved. */
 function slice(source: string, from: string, to: string, name: string): string {

@@ -1,6 +1,6 @@
 import { legacy } from './trip';
 
-const files = import.meta.glob('../../../assets/img/*.jpg', { eager: true, query: '?url', import: 'default' }) as Record<
+const files = import.meta.glob('../../../legacy/assets/img/*.jpg', { eager: true, query: '?url', import: 'default' }) as Record<
   string,
   string
 >;

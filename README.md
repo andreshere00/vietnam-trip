@@ -13,6 +13,18 @@ Itinerario interactivo de quince noches por Vietnam (Ho Chi Minh, delta del Meko
 
 Horas locales de cada ciudad (Vietnam va 6 h por delante de Madrid). La ida dura 18 h 30 min y la vuelta 24 h; se sale de casa la noche del jueves 4 y se aterriza en Vietnam ya en mùng 1, tras la medianoche del Tết. Entre medias hay tres vuelos internos: Ho Chi Minh → Đà Nẵng (8 feb), Huế → Hà Nội (13 feb) y Hà Nội → Ho Chi Minh (20 feb).
 
+## Las dos webs
+
+- **Web principal (`web/`)**: React, TypeScript, Vite, Tailwind y componentes shadcn/ui. No copia datos: `web/plugins/legacy-data.ts` lee `legacy/assets/js/` al compilar y reutiliza la misma lógica de reservas; las fotos salen de `legacy/assets/img/`.
+- **Web anterior (`legacy/`)**: queda publicada en `/legacy/`. La elección de alternativas y las casillas «Reservado» se comparten por `localStorage`.
+
+```bash
+cd web && npm install && npm run dev     # desarrollo
+cd web && npm run build                  # web/dist, estático y válido bajo cualquier subruta
+```
+
+Las secciones «Qué incluye», «Estilo», «Estructura» y «Cómo está construida» describen la web anterior; sus rutas son relativas a `legacy/`.
+
 ## Qué incluye
 
 - **Noches de fiesta** en el plan base (copas en Hội An el jueves 11 y Old Quarter de Hà Nội el jueves 18), **cena en barco por el río Sài Gòn** el sábado 6 y **Củ Chi + campo de tiro + compras y paseo por el Distrito 1** el domingo 7 (el delta del Mekong es una alternativa).
@@ -56,15 +68,6 @@ Horas locales de cada ciudad (Vietnam va 6 h por delante de Madrid). La ida dura
 
 La paleta sale de la bandera de Vietnam —rojo y amarillo de la estrella— sobre un fondo gris claro neutro de alto contraste. El viaje se divide en **tres zonas con un color cada una**: **sur** (Ho Chi Minh y Mekong, rojo, `--sur`), **centro** (Hội An y Huế, dorado, `--centro`) y **norte** (Hà Nội, Ninh Bình y Hạ Long, índigo, `--norte`); los tokens de color están solo en `assets/css/shell.css`. Verde jade, turquesa, loto y púrpura quedan para categorías (tipos de lugar en el mapa, partidas del presupuesto). Titulares y texto usan **Inter**, una tipografía sans-serif muy legible que cubre los signos diacríticos del vietnamita. Los farolillos, los karst y el junco de la cabecera son SVG propios.
 
-## Web nueva (`web/`)
-
-Rediseño en React, TypeScript, Vite, Tailwind y componentes shadcn/ui, sin tocar la web actual. No copia datos: `web/plugins/legacy-data.ts` lee `assets/js/` al compilar y reutiliza la misma lógica de reservas, así que la elección de alternativas y las casillas «Reservado» se comparten por `localStorage` cuando ambas webs están en el mismo origen. Las fotos salen de `assets/img/`.
-
-```bash
-cd web && npm install && npm run dev     # desarrollo
-cd web && npm run build                  # web/dist, estático y válido bajo cualquier subruta
-```
-
 ## Estructura
 
 ```
@@ -88,7 +91,6 @@ cd web && npm run build                  # web/dist, estático y válido bajo cu
 ├── assets/img/  # fotos de los lugares (Wikimedia Commons): la principal (≤ 800 px) y las de la galería, `<clave>-N.jpg` (1000 px)
 ├── docs/auditoria-ux.md  # auditoría UX que motivó la reorganización
 ├── CREDITS.md   # autores y licencias de las fotos
-├── .nojekyll    # evita el procesado con Jekyll en GitHub Pages
 ├── .gitignore
 └── README.md
 ```
@@ -127,17 +129,17 @@ Las distancias se calculan con la fórmula de Haversine sobre la ruta, multiplic
 
 ## Probar en local
 
-Abre `index.html` directamente en el navegador, o sirve la carpeta:
+Abre `legacy/index.html` directamente en el navegador, o sirve la carpeta:
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000 --directory legacy
 ```
 
 Después visita http://localhost:8000.
 
 ## Despliegue
 
-La web se publica desde la rama `main`, carpeta raíz, con GitHub Pages. Cada `git push` a `main` la actualiza en uno o dos minutos.
+La web se publica con GitHub Actions (`.github/workflows/pages.yml`): cada `git push` a `main` compila `web/`, añade `legacy/` y despliega. En los ajustes del repositorio, Pages → Source debe ser «GitHub Actions».
 
 ## Supuestos y límites
 
