@@ -568,11 +568,11 @@ var VN = (function () {
     { id: 'lun15-tamcoc', kind: 'swap', grp: 'Ninh Bình', title: 'Tam Cốc en barca (en vez de Tràng An)', s: 'Barca remada con los pies entre arrozales y cuevas bajas.',
       days: { lun15: { ev: [
         ['8:00', 'Salida hacia Ninh Bình', 'Coche privado de puerta a puerta, ~2 h.', 'trans:20'],
-        ['10:15', 'Dejar las maletas en el hotel de Ninh Bình', 'Primero al hotel: entregad las maletas en recepción y seguid sin cargar con ellas.', ''],
-        ['10:45', 'Tam Cốc en barca', '2 h entre arrozales y tres cuevas bajas; los barqueros reman con los pies.', 'act:9'],
+        ['10:30', 'Check-in temprano en el hotel de Ninh Bình', 'Confirmad el acceso a las 10:30; si no está disponible, dejad las maletas y completad el check-in al volver.', ''],
+        ['11:00', 'Tam Cốc en barca', '2 h entre arrozales y tres cuevas bajas; los barqueros reman con los pies.', 'act:9'],
         ['13:30', 'Almuerzo', 'Cabra de montaña o pescado de río.', 'food:9'],
         ['15:00', 'Hang Múa', '500 escalones hasta el mirador.', 'act:4'],
-        ['17:30', 'Check-in en el hotel y paseo en bici', '', 'trans:2'],
+        ['17:30', 'Descanso y paseo en bici', 'Si la habitación no estaba lista por la mañana, completad el check-in ahora.', 'trans:2'],
         ['19:30', 'Cena casera', '', 'food:8']
       ], ex: { food: 5 }, room: 50, n: 'hotel en Tam Cốc, Ninh Bình' } } },
     { id: 'lun15-baidinh', kind: 'add', grp: 'Ninh Bình', title: 'Pagoda de Bái Đính', s: 'El complejo budista más grande del sudeste asiático.',

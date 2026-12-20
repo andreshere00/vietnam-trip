@@ -169,6 +169,7 @@ var VNB = (function () {
       { m: 'car', n: 'Coche privado', p: '€70–100 el coche', t: '2 h 30', note: 'El más cómodo para tres si queréis salir cuando os venga bien.', buy: [L('Klook', U.klk('Ha Long to Hanoi private car'))] }
     ] },
     { id: 'halong-sapa', ph: ['sapa', 'halong'], d: 'mie17', t: 'Hạ Long → Sa Pa directo', s: 'Miércoles 17, salida orientativa 13:00–14:00, sujeta a confirmación.', ok: function () { return has('sapa'); }, opts: [
+      { m: 'car', n: 'Coche privado desde el puerto', p: '4.300.000 VND por SUV de 7 plazas, orientativo', t: '7–8 h o más con paradas', note: 'Salida al desembarcar, sin esperar al autobús; confirmad equipaje, hora, puerto y precio para el 17 de febrero.', buy: [L('Prestige Chauffeur', 'https://prestigechauffeur.vn/intercity-routes/halong-bay-to-sapa-private-car/'), L('Hai Phong Tours', 'https://haiphongtours.com/halong-to-sapa-transfer/'), L('A21 Tours', 'https://a21tours.com/ticket/halong-to-sapa-private-car-transfer')] },
       { m: 'bus', n: 'Autobús directo', p: '500.000–960.000 VND p. p. orientativo', t: '8–9 h', note: 'Ejemplos publicados para otra fecha; verificad plaza, horario del 17 y dirección exacta de recogida frente al puerto y hora real de desembarco.', buy: [L('Baolau: Hạ Long → Sa Pa', 'https://www.baolau.com/en/s/ha-long/sapa/bus/'), L('S Trip Vietnam', 'https://strip.vn/en/')], best: 1 }
     ] },
     { id: 'sapa-han', ph: ['fansipan', 'hanoi'], d: 'vie19', t: 'Sa Pa → Hà Nội', s: 'Viernes 19, salida orientativa 14:00–15:00.', ok: function () { return has('sapa'); }, opts: [
