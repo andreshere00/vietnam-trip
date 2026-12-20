@@ -31,7 +31,7 @@ const INFO = [
 
 function CostIcon({ kind }: { kind: Cost }) {
   const Icon = COST_ICON[kind];
-  return <Icon aria-hidden className="size-4 shrink-0 text-pine" />;
+  return <Icon aria-hidden className="size-4 shrink-0 text-primary" />;
 }
 
 function CostBadge({ kind, value }: { kind: Cost; value: number }) {
@@ -87,7 +87,7 @@ export function Itinerario({ params }: { params: URLSearchParams }) {
             onClick={() => select(id)}
             className={cn(
               'flex min-h-14 min-w-12 shrink-0 snap-center flex-col items-center justify-center rounded-md border px-2',
-              id === day ? 'border-pine bg-accent font-bold' : 'hover:bg-secondary',
+              id === day ? 'border-primary bg-primary font-bold text-primary-foreground' : 'hover:bg-secondary',
             )}
           >
             <span className="text-sm capitalize">{legacy.VN.NAMES[id].split(' ')[0]}</span>
@@ -127,8 +127,10 @@ export function Itinerario({ params }: { params: URLSearchParams }) {
                   <p className="pt-0.5 font-semibold">{item.time}</p>
                   <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
-                    <p className="flex items-center gap-1.5 text-sm font-semibold text-pine">
-                      <Icon aria-hidden className="size-4" />
+                    <p className="mb-1 flex items-center gap-2 text-sm font-semibold text-primary">
+                      <span aria-hidden className="flex size-6 items-center justify-center rounded-sm bg-highlight text-black">
+                        <Icon className="size-4" />
+                      </span>
                       {label}
                     </p>
                     <h3 className="text-[1.375rem] leading-snug break-words">{item.title}</h3>
@@ -156,7 +158,7 @@ export function Itinerario({ params }: { params: URLSearchParams }) {
                     <Figure photo={picture} alt={item.title} className="w-full max-w-72 sm:w-40 sm:shrink-0" />
                   ) : (
                     /* No photo of this yet: its kind, rather than a picture of something else. */
-                    <div aria-hidden className="hidden aspect-3/2 w-40 shrink-0 items-center justify-center bg-muted text-pine sm:flex">
+                    <div aria-hidden className="hidden aspect-3/2 w-40 shrink-0 items-center justify-center bg-muted text-primary sm:flex">
                       <Icon className="size-8" strokeWidth={1.25} />
                     </div>
                   )}
@@ -206,7 +208,7 @@ export function Itinerario({ params }: { params: URLSearchParams }) {
               <AccordionItem key={key} value={key}>
                 <AccordionTrigger>
                   <span className="flex items-center gap-2">
-                    <Icon aria-hidden className="size-4 text-pine" />
+                    <Icon aria-hidden className="size-4 text-primary" />
                     {title}
                   </span>
                 </AccordionTrigger>

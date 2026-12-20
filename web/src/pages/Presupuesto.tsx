@@ -44,7 +44,7 @@ export function Presupuesto() {
             <li key={c.label} className="border-b py-3">
               <p className="flex justify-between gap-3">
                 <span>
-                  <c.Icon aria-hidden className="mr-2 inline size-4 text-pine" />
+                  <c.Icon aria-hidden className="mr-2 inline size-4 text-primary" />
                   {c.label}
                   {c.label === 'Vuelo internacional' && <span className="text-muted-foreground"> · ya comprado</span>}
                 </span>
@@ -53,7 +53,7 @@ export function Presupuesto() {
                 </span>
               </p>
               <div aria-hidden className="mt-1.5 h-2">
-                <div className="h-full rounded-r-md bg-pine" style={{ width: `${(c.value / max) * 100}%` }} />
+                <div className="h-full rounded-r-md bg-primary" style={{ width: `${(c.value / max) * 100}%` }} />
               </div>
             </li>
           ))}

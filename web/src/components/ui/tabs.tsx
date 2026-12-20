@@ -12,7 +12,7 @@ export const TabsList = ({ className, ...props }: ComponentProps<typeof T.List>)
 export const TabsTrigger = ({ className, ...props }: ComponentProps<typeof T.Trigger>) => (
   <T.Trigger
     className={cn(
-      'relative -mb-px min-h-11 shrink-0 grow border-b-2 border-transparent px-1.5 text-[0.9375rem] font-semibold sm:grow-0 sm:px-3 text-muted-foreground hover:text-foreground focus-visible:-outline-offset-2 data-[state=active]:border-pine data-[state=active]:text-foreground',
+      'relative -mb-px min-h-11 shrink-0 grow border-b-2 border-transparent px-1.5 text-[0.9375rem] font-semibold sm:grow-0 sm:px-3 text-muted-foreground hover:text-foreground focus-visible:-outline-offset-2 data-[state=active]:border-primary data-[state=active]:text-primary',
       className,
     )}
     {...props}

@@ -26,6 +26,12 @@ export function Shell({ path, children }: { path: string; children: ReactNode })
         Saltar al contenido
       </a>
       <header className="border-b pt-[env(safe-area-inset-top)]">
+        {/* Flag colours: a thin stripe, never behind text. */}
+        <div aria-hidden className="flex h-1.5">
+          <div className="flex-1 bg-primary" />
+          <div className="w-16 bg-highlight" />
+          <div className="flex-1 bg-primary" />
+        </div>
         <div className="page flex h-14 items-center justify-between md:h-16">
           <a href={href('/')} translate="no" className="inline-flex min-h-11 items-center font-serif text-[1.375rem] hover:text-pine">
             Vietnam · 2027
@@ -39,8 +45,8 @@ export function Shell({ path, children }: { path: string; children: ReactNode })
                     href={href(n.path)}
                     aria-current={path === n.path ? 'page' : undefined}
                     className={cn(
-                      'flex items-center border-b-2 border-transparent hover:text-pine',
-                      path === n.path && 'border-pine font-bold',
+                      'flex items-center border-b-3 border-transparent hover:text-primary',
+                      path === n.path && 'border-primary font-bold text-primary',
                     )}
                   >
                     {n.label}
@@ -68,7 +74,7 @@ export function Shell({ path, children }: { path: string; children: ReactNode })
                 aria-current={path === p ? 'page' : undefined}
                 className={cn(
                   'flex min-h-16 flex-col items-center justify-center gap-1 border-t-2 border-transparent text-sm',
-                  path === p ? 'border-pine font-bold text-pine' : 'text-muted-foreground hover:text-foreground',
+                  path === p ? 'border-primary font-bold text-primary' : 'text-muted-foreground hover:text-foreground',
                 )}
               >
                 <Icon aria-hidden className="size-5" strokeWidth={1.75} />
