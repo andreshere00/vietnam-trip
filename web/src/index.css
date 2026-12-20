@@ -31,6 +31,13 @@
   --primary-hover: light-dark(#a92f23, #f59388);
   --pine: light-dark(#38726c, #6fb5ad);
   --highlight: #ffff00;
+  /* Map and illustration */
+  --sea: light-dark(#dcecee, #0e1d21);
+  --sea-line: light-dark(#a9ced1, #23444a);
+  --land: light-dark(#f6f1e2, #1c2a23);
+  --land-other: light-dark(#eceeea, #141918);
+  --relief: light-dark(#8a9a78, #56715f);
+  --relief-fill: light-dark(#e3e6cf, #263a2e);
   --overlay-shadow: 0 8px 24px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.5));
 }
 
@@ -64,6 +71,12 @@
   --color-ring: var(--ring);
   --color-pine: var(--pine);
   --color-highlight: var(--highlight);
+  --color-sea: var(--sea);
+  --color-sea-line: var(--sea-line);
+  --color-land: var(--land);
+  --color-land-other: var(--land-other);
+  --color-relief: var(--relief);
+  --color-relief-fill: var(--relief-fill);
   --radius-sm: var(--radius);
   --radius-md: var(--radius);
   --radius-lg: var(--radius);

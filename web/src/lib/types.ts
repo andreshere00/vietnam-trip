@@ -109,6 +109,8 @@ export interface Weather {
   tip: string;
 }
 
+export type LonLat = [number, number];
+
 export interface Legacy {
   VN: {
     NAMES: Record<string, string>;
@@ -157,6 +159,12 @@ export interface Legacy {
   WX: Record<string, Weather>;
   ZONE: Record<string, string>;
   ALTWX: Record<string, string>;
+  /* Geography as [lon, lat] points. */
+  COAST: LonLat[];
+  BORDER: LonLat[];
+  RIVERS: { n: string; w: number; p: LonLat[] }[];
+  LAKES: Record<string, LonLat[]>;
+  ISL: [lon: number, lat: number, km: number][];
   STAGES: [date: string, title: string, mode: 'intl' | 'air' | 'car', transport: string, duration: string][];
 }
 

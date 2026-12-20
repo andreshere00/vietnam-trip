@@ -39,6 +39,8 @@ export function legacyData(): Plugin {
       const weather = slice(app, '    var WX = {', '    var tone = ', 'app.js');
       const stages = slice(app, '  var STAGES = [', '  /* ---------- Utilidades', 'app.js');
 
+      const geo = slice(app, '  var COAST = [', '  /* t: hw autopista', 'app.js');
+
       return [
         'export default function loadLegacy() {',
         data,
@@ -49,7 +51,8 @@ export function legacyData(): Plugin {
         costs,
         stages,
         weather,
-        'return { VN, VNB, VNFOOD, VNG, PAX, TRIPLE, LODGE, NOLODGE, FLIGHT, EXTRA, DAYS_VN, OPTS, STAGES, WX, ZONE, ALTWX };',
+        geo,
+        'return { VN, VNB, VNFOOD, VNG, PAX, TRIPLE, LODGE, NOLODGE, FLIGHT, EXTRA, DAYS_VN, OPTS, STAGES, WX, ZONE, ALTWX, COAST, BORDER, RIVERS, LAKES, ISL };',
         '}',
       ].join('\n');
     },
