@@ -4,7 +4,7 @@ var VN = (function () {
 
   var COST = {
     vie5: ['trans:5', 'note:El billete va en el presupuesto'],
-    sab6: ['trans:8', '', 'trans:3', 'act:1,trans:3', 'food:10', 'trans:2', '', 'food:25'],
+    sab6: ['trans:8', '', 'food:10', 'trans:2', '', 'food:10'],
     dom7: ['act:20', 'note:Entrada incluida en la excursión', 'act:20,note:Balas aparte', 'food:10', 'note:Compras aparte; unos €30–60', '', 'act:12', 'food:10'],
     lun8: ['trans:7', 'fly:60', 'trans:7', '', 'food:6', '', 'trans:2', '', 'food:12'],
     mar9: ['food:4', 'act:4', 'food:8', 'note:Compras aparte', 'act:4', 'food:12'],
@@ -469,20 +469,22 @@ var VN = (function () {
         ['16:30', 'Regreso a Hà Nội', 'Llegada hacia las 19:30.', ''],
         ['19:30', 'Cena en el Old Quarter', '', 'food:10']
       ], ex: { food: 4 }, room: 52, n: 'Old Quarter, Hà Nội' } } },
-    { id: 'sapa', pref: true, kind: 'swap', grp: 'Escapadas al norte', title: 'Sa Pa: terrazas y Fansipan (2 días)', s: 'Sustituye el 17 y el 18: tras el crucero, limousine a Sa Pa, noche allí, teleférico al Fansipan y aldeas de montaña. El 19 queda libre para Bát Tràng y la fiesta en Hà Nội.', noadd: true, okadd: ['fiesta-hn'],
+    { id: 'sapa', pref: true, kind: 'swap', grp: 'Escapadas al norte', title: 'Sa Pa y Fansipan (17–19)', s: 'Dos noches en Sa Pa: traslado directo tras el crucero, Fansipan el 18 y segunda oportunidad el 19 antes de regresar a Hà Nội.', noadd: true, 
       days: {
         mie17: { ev: [
-          ['9:00', 'Desembarco en Hạ Long', 'Último desayuno a bordo y regreso al puerto de Tuần Châu.', 'note:Incluido en el crucero'],
-          ['11:30', 'Shuttle del crucero a Hà Nội', '~3 h; comida rápida en la parada de la autopista o al llegar. Pedid al operador que os deje en la estación de limousines.', 'trans:8'],
-          ['14:30', 'Limousine de Hà Nội a Sa Pa', 'Minibús de 5 h 30 min por la autopista a Lào Cai. Reservad con antelación: en Tết se llenan.', 'trans:12'],
-          ['20:00', 'Check-in y cena en Sa Pa', 'Pueblo de montaña a 1.600 m; en febrero hace frío (0–10 °C) y hay niebla. Hotpot, brochetas y vino caliente en el mercado nocturno.', 'food:10']
+          ['10:30', 'Desembarco en Hạ Long', 'Hora orientativa: confirmad con el crucero cuándo estaréis en tierra con equipaje y el puerto exacto.', 'note:Incluido en el crucero'],
+          ['13:00', 'Autobús directo a Sa Pa', 'Salida orientativa, no confirmada para el 17: calculad 8–9 h. Confirmad el punto de recogida y la conexión antes de reservar; alternativa vía Hà Nội.', 'trans:45'],
+          ['22:00', 'Llegada y descanso en Sa Pa', 'Avisad al hotel de la llegada tardía y confirmad calefacción.', 'food:10']
         ], ex: { food: 4 }, room: 40, n: 'hotel en Sa Pa' },
         jue18: { ev: [
-          ['7:30', 'Fansipan en teleférico', 'La cumbre más alta de Indochina (3.143 m); con niebla puede no verse nada. Ropa de abrigo.', 'act:30'],
-          ['11:00', 'Aldea de Cát Cát', 'Paseo por terrazas y casas de la etnia H’mông, con cascada y telares.', 'act:3'],
-          ['13:00', 'Almuerzo y paseo por Lao Chải y Tả Van', 'Sendero ligero entre arrozales y aldeas.', 'food:8'],
-          ['15:00', 'Regreso a Hà Nội', 'Limousine; llegada hacia las 20:30.', 'trans:12'],
-          ['21:00', 'Cena en el Old Quarter', '', 'food:10']
+          ['8:00', 'Fansipan en teleférico', 'Reservad varias horas. Confirmad horarios y mantenimiento; abrigo y margen por niebla o viento.', 'act:32'],
+          ['13:00', 'Almuerzo y tarde flexible', 'Descanso o paseo corto por Sa Pa si el tiempo acompaña.', 'food:10'],
+          ['19:30', 'Cena y segunda noche en Sa Pa', 'La mañana siguiente queda disponible como segunda oportunidad.', 'food:10']
+        ], ex: { food: 4 }, room: 40, n: 'hotel en Sa Pa' },
+        vie19: { ev: [
+          ['8:00', 'Fansipan: segunda oportunidad', 'Si no pudisteis subir el 18, intentadlo por la mañana. Un cierre prolongado puede impedir llegar al autobús.', ''],
+          ['14:00', 'Autobús Sa Pa → Hà Nội', 'Horario orientativo: confirmad salida del 19, equipaje y margen tras el teleférico. Contad unas 6–6,5 h.', 'trans:27'],
+          ['21:00', 'Llegada y noche en Hà Nội', 'Descansad antes del vuelo interno del día 20.', 'food:10']
         ], ex: { food: 4 }, room: 52, n: 'Old Quarter, Hà Nội' } } },
     { id: 'hagiang', kind: 'swap', grp: 'Escapadas al norte', title: 'Hà Giang Loop (3 días en moto)', s: 'Sustituye el crucero de Hạ Long y los días en Hà Nội (16–19): montañas del extremo norte con easy rider. Es lo más duro del viaje.', noadd: true,
       days: {
@@ -642,7 +644,7 @@ var VN = (function () {
     dalat: { dom7: ['sgn', 'dlk', 'linhphuoc', 'dalat', 'datanla', 'dlk', 'hsg'] },
     catba: { mar16: ['hnb', 'catba', 'viethai', 'lanha'], mie17: ['lanha', 'catba', null, 'hh2', 'hh2'] },
     maichau: { jue18: ['hh2', 'poom', 'mc', 'mc', null, 'hh2'] },
-    sapa: { mie17: ['hl', 'hh2', 'sapa', 'sapa'], jue18: ['fansipan', 'catcat', 'laochai', 'hh2', 'hh2'] },
+    sapa: { mie17: ['hl', 'sapa', 'sapa'], jue18: ['fansipan', 'sapa', 'sapa'], vie19: ['fansipan', 'hh2', 'hh2'] },
     hagiang: { mar16: ['hnb', 'hh2', 'hg', 'hg'], mie17: ['quanba', 'yenminh', 'dongvan', 'dongvan'], jue18: ['lungcu', 'meovac', null, 'duga', 'duga'], vie19: ['duga', 'hg', 'hg', 'hh2'] },
     'mie10-banahills': { mie10: ['hh', 'bana', null, null, 'hh', null] },
     'jue11-champan': { jue11: ['cuadai', 'clc', 'clc', 'hh', 'hoian'] }, 'vie12-tren': { vie12: ['dnst', 'hst', 'hhue', 'thienmu', 'bunbo'] },

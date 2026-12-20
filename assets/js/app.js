@@ -538,7 +538,7 @@
     ['12 feb', 'Hội An → Huế por Hải Vân', 'car', 'Coche', '~4 h'],
     ['13 feb', 'Huế → Hà Nội', 'air', 'Vuelo', '1 h 15'],
     ['15 feb', 'Hà Nội → Ninh Bình', 'car', 'Coche', '~2 h'],
-    ['16 feb', 'Ninh Bình → bahía de Hạ Long', 'car', 'Coche', '~3 h 30'],
+    ['16 feb', 'Ninh Bình → bahía de Hạ Long', 'car', 'Coche', '3,5–4,5 h'],
     ['17 feb', 'Hạ Long → Hà Nội', 'car', 'Shuttle', '~3 h'],
     ['20 feb', 'Hà Nội → Ho Chi Minh', 'air', 'Vuelo', '2 h 10'],
     ['21 feb', 'Ho Chi Minh → Madrid', 'intl', 'Vuelo', '24 h']
