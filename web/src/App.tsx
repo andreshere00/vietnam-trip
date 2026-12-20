@@ -3,6 +3,7 @@ import { NAV, Shell } from '@/components/Shell';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { useRoute } from '@/lib/router';
 import { useTrip } from '@/lib/trip';
+import { Ideas } from '@/pages/Ideas';
 import { Inicio } from '@/pages/Inicio';
 import { Itinerario } from '@/pages/Itinerario';
 import { Presupuesto } from '@/pages/Presupuesto';
@@ -29,6 +30,8 @@ export function App() {
           <Reservas params={params} />
         ) : page.path === '/presupuesto' ? (
           <Presupuesto />
+        ) : page.path === '/ideas' ? (
+          <Ideas params={params} />
         ) : (
           <Inicio />
         )}

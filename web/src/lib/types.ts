@@ -91,6 +91,7 @@ export interface Spot {
 export interface Zone {
   id: string;
   n: string;
+  city: string;
   when: string;
   tet?: number | boolean;
   ph: string[];
@@ -104,6 +105,7 @@ export interface Legacy {
     NAMES: Record<string, string>;
     COST: Record<string, string[]>;
     ALTS: Alt[];
+    altImgs: (a: Alt) => string[] | string;
     PH: Record<string, { by: string; lic: string }>;
     GAL: Record<string, [string, string, string][]>;
   };
@@ -124,6 +126,7 @@ export interface Legacy {
     pending: () => { id: string; t: string; s: string; tab: BookingTab }[];
     conf: Record<string, string>;
     saveConf: () => void;
+    foodZone: (id: string) => boolean;
     TIERS: Tier[];
     TIERS_HOME: Tier[];
     TIERS_CRUISE: (Tier & { pp: [number, number] })[];
@@ -132,7 +135,7 @@ export interface Legacy {
     ggh: (query: string, checkIn: string, checkOut: string) => string;
     minus60: (day: string) => string;
   };
-  VNFOOD: { ZONES: Zone[] };
+  VNFOOD: { ZONES: Zone[]; TIERS: { t: 1 | 2 | 3; k: string; n: string; d: string }[] };
   PAX: number;
   TRIPLE: number;
   LODGE: Record<string, { room: number; n: string }>;
