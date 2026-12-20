@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { capitalize, eur, tripDate } from '@/lib/format';
 import { firstPhoto } from '@/lib/photos';
-import { href, replaceParams } from '@/lib/router';
+import { href, internalUrl, replaceParams } from '@/lib/router';
 import { COSTS, COST_LABEL, DAY_IDS, dayNumber, dayTotals, legacy, parseCost, sum } from '@/lib/trip';
 import type { PlanItem } from '@/lib/types';
 import { cn } from '@/lib/utils';
@@ -120,7 +120,7 @@ export function Itinerario({ params }: { params: URLSearchParams }) {
                       )}
                       {link && (
                         <Button asChild variant="link">
-                          <a href={link.u} {...(link.u.startsWith('http') && !link.u.includes(location.host) ? { target: '_blank', rel: 'noreferrer' } : {})}>
+                          <a {...(internalUrl(link.u) ? { href: internalUrl(link.u)! } : { href: link.u, target: '_blank', rel: 'noreferrer' })}>
                             {link.book ? 'Reservar' : 'Ver en el mapa'}
                             <ExternalLink aria-hidden />
                             <span className="sr-only">: {item.title}</span>

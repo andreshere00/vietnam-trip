@@ -24,3 +24,10 @@ export function replaceParams(path: string, params: Record<string, string>) {
   window.history.replaceState(null, '', href(path, params));
   window.dispatchEvent(new HashChangeEvent('hashchange'));
 }
+
+/** The data links to tabs of the current site's reservas.html; map those to this app. Null for external links. */
+export function internalUrl(url: string) {
+  const match = url.match(/reservas\.html#?([\w-]*)/);
+  if (!match) return null;
+  return href('/reservas', { tipo: ['transporte', 'entradas'].includes(match[1]) ? match[1] : 'estancia' });
+}
