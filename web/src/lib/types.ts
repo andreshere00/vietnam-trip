@@ -42,6 +42,7 @@ export interface LegOption {
   p: string;
   t?: string;
   note?: string;
+  rail?: string;
   buy: Link[];
   best?: number | boolean;
   sel?: boolean;
@@ -121,6 +122,15 @@ export interface Legacy {
     done: Record<string, number>;
     counts: () => { total: number; done: number };
     pending: () => { id: string; t: string; s: string; tab: BookingTab }[];
+    conf: Record<string, string>;
+    saveConf: () => void;
+    TIERS: Tier[];
+    TIERS_HOME: Tier[];
+    TIERS_CRUISE: (Tier & { pp: [number, number] })[];
+    INS: { k: string; n: string; p: string; d: string; best?: boolean; pts: string[]; links: Link[] }[];
+    bkLink: (stay: Stay, tier: Tier) => string;
+    ggh: (query: string, checkIn: string, checkOut: string) => string;
+    minus60: (day: string) => string;
   };
   VNFOOD: { ZONES: Zone[] };
   PAX: number;
@@ -132,6 +142,15 @@ export interface Legacy {
   DAYS_VN: number;
   OPTS: Record<string, Partial<Record<'trans' | 'tick' | 'food' | 'sleep' | 'tet', [string, string, string][]>>>;
   STAGES: [date: string, title: string, mode: 'intl' | 'air' | 'car', transport: string, duration: string][];
+}
+
+export interface Tier {
+  k: string;
+  n: string;
+  d: string;
+  min: number;
+  max: number;
+  typ: number;
 }
 
 export type BookingTab = 'estancia' | 'transporte' | 'entradas';

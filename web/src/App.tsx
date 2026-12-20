@@ -5,6 +5,8 @@ import { useRoute } from '@/lib/router';
 import { useTrip } from '@/lib/trip';
 import { Inicio } from '@/pages/Inicio';
 import { Itinerario } from '@/pages/Itinerario';
+import { Presupuesto } from '@/pages/Presupuesto';
+import { Reservas } from '@/pages/Reservas';
 
 export function App() {
   useTrip();
@@ -21,7 +23,15 @@ export function App() {
   return (
     <TooltipProvider>
       <Shell path={page.path}>
-        {page.path === '/itinerario' ? <Itinerario params={params} /> : <Inicio />}
+        {page.path === '/itinerario' ? (
+          <Itinerario params={params} />
+        ) : page.path === '/reservas' ? (
+          <Reservas params={params} />
+        ) : page.path === '/presupuesto' ? (
+          <Presupuesto />
+        ) : (
+          <Inicio />
+        )}
       </Shell>
     </TooltipProvider>
   );

@@ -105,6 +105,13 @@ export function setBooked(id: string, on: boolean) {
   emit();
 }
 
+export const confirmation = (id: string) => VNB.conf[id] ?? '';
+export function setConfirmation(id: string, url: string) {
+  VNB.conf[id] = url.trim();
+  VNB.saveConf();
+  emit();
+}
+
 /* ---------- Budget (per person), same rules as the current site ---------- */
 const zero = (): Totals => ({ act: 0, trans: 0, fly: 0, food: 0, lodge: 0 });
 /* Transport amounts in the data are per car shared by two. */

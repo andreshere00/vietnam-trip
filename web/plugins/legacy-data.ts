@@ -32,7 +32,8 @@ export function legacyData(): Plugin {
       const bookExports =
         'return { stays: stays, legs: legs, events: events, evKey: evKey, swapFor: swapFor, addsFor: addsFor, ' +
         'load: load, planDay: planDay, itemLink: itemLink, toggle: toggle, done: done, conf: conf, saveConf: saveConf, ' +
-        'TIERS: TIERS, TIERS_HOME: TIERS_HOME, TIERS_CRUISE: TIERS_CRUISE, bkLink: bkLink, hub: hub,';
+        'TIERS: TIERS, TIERS_HOME: TIERS_HOME, TIERS_CRUISE: TIERS_CRUISE, bkLink: bkLink, INS: INS, ggh: U.ggh, ' +
+        'minus60: minus60, hub: hub,';
 
       const costs = slice(app, '  var PAX = 3', '  var P = VN.P;', 'app.js');
       const stages = slice(app, '  var STAGES = [', '  /* ---------- Utilidades', 'app.js');
