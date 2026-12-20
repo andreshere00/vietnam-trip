@@ -20,7 +20,7 @@
     vie5: { room: 55, n: 'Distrito 1, Ho Chi Minh; noche del 5, con entrada de madrugada' }, sab6: { room: 55, n: 'Distrito 1, Ho Chi Minh' }, dom7: { room: 55, n: 'Distrito 1, Ho Chi Minh' },
     lun8: { room: 55, n: 'Hội An' }, mar9: { room: 55, n: 'Hội An' }, mie10: { room: 55, n: 'Hội An' }, jue11: { room: 55, n: 'Hội An' },
     vie12: { room: 45, n: 'Huế' }, sab13: { room: 52, n: 'Old Quarter, Hà Nội' }, dom14: { room: 52, n: 'Old Quarter, Hà Nội' },
-    lun15: { room: 50, n: 'homestay en Tam Cốc, Ninh Bình' }, mar16: { room: 200, n: 'cabina doble de crucero con todas las comidas, Hạ Long' },
+    lun15: { room: 50, n: 'hotel en Tam Cốc, Ninh Bình' }, mar16: { room: 200, n: 'cabina doble de crucero con todas las comidas, Hạ Long' },
     mie17: { room: 52, n: 'Old Quarter, Hà Nội' }, jue18: { room: 52, n: 'Old Quarter, Hà Nội' }, vie19: { room: 52, n: 'Old Quarter, Hà Nội' }
   };
   var NOLODGE = { sab20: 'Sin alojamiento: el vuelo a Madrid sale a las 2:30 del domingo 21.', dom21: 'Sin alojamiento: de vuelta en casa.' };
@@ -291,10 +291,10 @@
     },
     lun15: {
       trans: [
-        ['Coche privado con conductor', '€40–70 por coche', 'Dos horas hasta Ninh Bình. Pedid que espere o que os lleve al homestay. Estimado: €40 por coche (€20 por persona).'],
-        ['Limusina (van)', '€8–12 por persona', 'Sale de varias paradas del Old Quarter; confirmad que opere en Tết.'],
-        ['Tren Hà Nội → Ninh Bình', '€5–10', 'Unas 2 h desde la estación de Hà Nội; en Tết puede estar completo.'],
-        ['Bici o moto eléctrica local', '€1–3', 'Para moverse entre Tràng An, Hang Múa y el homestay.']
+        ['Coche privado con conductor', '€40–70 por coche', 'Dos horas de puerta a puerta con las maletas en el maletero: recogida en el hotel de Hà Nội y parada en el hotel de Ninh Bình antes de Tràng An. Estimado: €40 por coche (€20 por persona).'],
+        ['Limusina (van)', '€8–12 por persona', 'Sale de varias paradas del Old Quarter y puede dejaros lejos del hotel: con maletas, mejor coche privado. Confirmad que opere en Tết.'],
+        ['Tren Hà Nội → Ninh Bình', '€5–10', 'Unas 2 h desde la estación de Hà Nội; hay que ir con las maletas a la estación en los dos extremos. En Tết puede estar completo.'],
+        ['Bici o moto eléctrica local', '€1–3', 'Para moverse entre Tràng An, Hang Múa y el hotel.']
       ],
       tick: [
         ['Tràng An (barca)', '~€9', '250.000 ₫ por persona; 2–3 h. Elegid la ruta 1, 2 o 3.'],
@@ -304,23 +304,23 @@
       ],
       food: [
         ['Cơm cháy y dê núi', '€8–12', 'Arroz crujiente y cabra de montaña, el plato típico de Ninh Bình.'],
-        ['Cena en el homestay', '€5–10', 'Platos caseros con huerta propia.'],
+        ['Cena en el hotel', '€5–10', 'Platos caseros con huerta propia.'],
         ['Café con vistas', '€2–3', 'Cafés frente a los karst.']
       ],
       sleep: [
-        ['Homestay o bungalow en Tam Cốc (15)', '€35–60 por habitación', 'Entre arrozales y karst, con desayuno. Estimado: €50.'],
+        ['Hotel o bungalow en Tam Cốc (15)', '€35–60 por habitación', 'Entre arrozales y karst, con desayuno y recepción para dejar las maletas. Estimado: €50.'],
         ['Hotel en la ciudad de Ninh Bình', '€25–40', 'Cómodo, sin ambiente.'],
         ['Boutique con piscina', '€80–130', 'Fuera de este presupuesto.']
       ],
       tet: [
         ['Peregrinación', '', 'Los primeros días del año se visita mucho Bái Đính: su festival de primavera llena el complejo de familias.'],
-        ['Reservas', '', 'Reservad el homestay con días de antelación; en Tết algunos cierran.'],
+        ['Reservas', '', 'Reservad el hotel con días de antelación; en Tết algunos cierran.'],
         ['Tràng An', '', 'Hay colas para las barcas; llegad antes de las 9:00.']
       ]
     },
     mar16: {
       trans: [
-        ['Coche privado Ninh Bình → Hạ Long', '€80–100 por coche', '3,5–4 h con paradas. Pedid que os deje en Tuần Châu. Estimado: €84 por coche (€42 por persona).'],
+        ['Coche privado Ninh Bình → Hạ Long', '€80–100 por coche', '3,5–4 h con paradas, del hotel de Ninh Bình al puerto sin pasar por Hà Nội. Id con las maletas y confirmad con el crucero el puerto exacto y el check-in; salid con margen. Estimado: €84 por coche (€42 por persona).'],
         ['Alternativa: volver a Hà Nội y salir con el shuttle del crucero', '€0–10 por persona', 'Suma 2 h; los shuttles de los cruceros salen de Hà Nội a las 8:00.'],
         ['Barco del crucero', 'Incluido', 'Tender de embarque y barco entre los fondeaderos.']
       ],
@@ -348,7 +348,7 @@
     },
     mie17: {
       trans: [
-        ['Shuttle del crucero a Hà Nội', '€8–15 por persona', 'Suele ofrecerlo el crucero; 3 h con una parada. Confirmadlo al reservar. Estimado: €8.'],
+        ['Shuttle del crucero a Hà Nội', '€8–15 por persona', 'Suele ofrecerlo el crucero; 3 h con una parada, y a menudo deja en el Old Quarter y no en la puerta del hotel. Confirmadlo al reservar. Estimado: €8.'],
         ['Coche privado', '€70–90 por coche', 'Más flexible; sin paradas turísticas.'],
         ['Grab en Hà Nội', '€1–3', 'Para ir del hotel a la cena.']
       ],
