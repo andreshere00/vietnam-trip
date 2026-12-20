@@ -184,3 +184,27 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* The printable itinerary (PrintItinerary): off screen, and the only thing on paper. */
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  /* Paper is always the light theme, with its colours kept. */
+  :root,
+  :root[data-theme='dark'] {
+    color-scheme: light;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  body:has(.print-sheet) #root {
+    display: none;
+  }
+  .print-sheet {
+    display: block;
+  }
+}

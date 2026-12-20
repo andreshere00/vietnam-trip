@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import loadLegacy from 'virtual:vn-legacy';
-import type { Alt, Cost, Totals } from './types';
+import type { Alt, Cost, Plan, PlanItem, Totals } from './types';
 
 export const legacy = loadLegacy();
 const { VN, VNB, LODGE, EXTRA, PAX, TRIPLE, FLIGHT } = legacy;
@@ -125,6 +125,13 @@ export function parseCost(spec: string | undefined): { kind: Cost | 'note'; valu
     const [kind, value] = part.split(':');
     return { kind: kind as Cost | 'note', value: perPerson(kind as Cost, Number(value) || 0), note: kind === 'note' ? value : '' };
   });
+}
+
+/* Costs belong to events by position in the base plan; alternatives carry their own. */
+export function itemCosts(day: string, plan: Plan, item: PlanItem) {
+  const source = item.alt?.days[day]?.ev;
+  if (source) return parseCost(source.find((v) => v[0] === item.time && v[1] === item.title)?.[3]);
+  return parseCost(VN.COST[day]?.[plan.items.filter((i) => !i.alt).indexOf(item)]);
 }
 
 function addSpec(t: Totals, spec: string | undefined) {

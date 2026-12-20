@@ -1,7 +1,8 @@
-import { BedDouble, Car, ChevronLeft, ChevronRight, ExternalLink, Footprints, Sparkles, Ticket, Utensils } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { BedDouble, Car, ChevronLeft, ChevronRight, Download, ExternalLink, Footprints, Sparkles, Ticket, Utensils } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Figure } from '@/components/Figure';
 import { WeatherNote } from '@/components/WeatherNote';
+import { PrintItinerary } from '@/components/PrintItinerary';
 import { PageTitle } from '@/components/Section';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Badge } from '@/components/ui/badge';
@@ -13,8 +14,8 @@ import { eventPhoto } from '@/lib/event-photos';
 import { COST_ICON, eventKind } from '@/lib/icons';
 import { photo as findPhoto } from '@/lib/photos';
 import { href, internalUrl, replaceParams } from '@/lib/router';
-import { COSTS, COST_LABEL, DAY_IDS, dayNumber, dayTotals, legacy, parseCost, sum } from '@/lib/trip';
-import type { Cost, PlanItem } from '@/lib/types';
+import { COSTS, COST_LABEL, DAY_IDS, dayNumber, dayTotals, itemCosts, legacy, sum } from '@/lib/trip';
+import type { Cost } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { regionFor, weatherFor, type Region } from '@/lib/weather';
 
@@ -54,6 +55,8 @@ export function Itinerario({ params }: { params: URLSearchParams }) {
   const plan = legacy.VNB.planDay(day);
   const totals = dayTotals(day);
   const select = (id: string) => replaceParams('/itinerario', { dia: id });
+  const [printing, setPrinting] = useState(false);
+  const stopPrinting = useCallback(() => setPrinting(false), []);
   const strip = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -62,14 +65,6 @@ export function Itinerario({ params }: { params: URLSearchParams }) {
     if (box && current) box.scrollLeft = current.offsetLeft - box.offsetLeft - (box.clientWidth - current.clientWidth) / 2;
   }, [day]);
 
-  /* Costs belong to events by position in the base plan; alternatives carry their own. */
-  const costFor = (item: PlanItem) => {
-    const source = item.alt?.days[day]?.ev;
-    if (source) return parseCost(source.find((v) => v[0] === item.time && v[1] === item.title)?.[3]);
-    const baseIndex = plan.items.filter((i) => !i.alt).indexOf(item);
-    return parseCost(legacy.VN.COST[day]?.[baseIndex]);
-  };
-
   const [shotKey, shotAlt] = dayShot(day, plan.sw?.id);
   const photo = findPhoto(shotKey);
   const opts = legacy.OPTS[day] ?? {};
@@ -77,7 +72,14 @@ export function Itinerario({ params }: { params: URLSearchParams }) {
 
   return (
     <div className="page">
-      <PageTitle title="Itinerario">Diecisiete días, de Madrid a la bahía de Hạ Long y vuelta.</PageTitle>
+      <div className="flex flex-wrap items-end justify-between gap-x-6">
+        <PageTitle title="Itinerario">Diecisiete días, de Madrid a la bahía de Hạ Long y vuelta.</PageTitle>
+        <Button className="mb-6" disabled={printing} onClick={() => setPrinting(true)}>
+          <Download aria-hidden />
+          Descargar PDF
+        </Button>
+      </div>
+      {printing && <PrintItinerary onDone={stopPrinting} />}
 
       <div ref={strip} role="group" aria-label="Elegir día" className="-mx-5 flex snap-x gap-2 overflow-x-auto px-5 pt-1 pb-3">
         {DAY_IDS.map((id) => {
@@ -133,7 +135,7 @@ export function Itinerario({ params }: { params: URLSearchParams }) {
           <ol className="mt-4 border-t border-foreground">
             {plan.items.map((item, i) => {
               const link = legacy.VNB.itemLink(day, item, plan.place);
-              const costs = costFor(item);
+              const costs = itemCosts(day, plan, item);
               const picture = eventPhoto(day, item, plan);
               const { label, Icon } = eventKind(item.title, costs.some((c) => c.kind === 'act'));
               return (
