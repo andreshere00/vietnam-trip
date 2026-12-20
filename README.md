@@ -56,6 +56,15 @@ Horas locales de cada ciudad (Vietnam va 6 h por delante de Madrid). La ida dura
 
 La paleta sale de la bandera de Vietnam —rojo y amarillo de la estrella— sobre un fondo gris claro neutro de alto contraste. El viaje se divide en **tres zonas con un color cada una**: **sur** (Ho Chi Minh y Mekong, rojo, `--sur`), **centro** (Hội An y Huế, dorado, `--centro`) y **norte** (Hà Nội, Ninh Bình y Hạ Long, índigo, `--norte`); los tokens de color están solo en `assets/css/shell.css`. Verde jade, turquesa, loto y púrpura quedan para categorías (tipos de lugar en el mapa, partidas del presupuesto). Titulares y texto usan **Inter**, una tipografía sans-serif muy legible que cubre los signos diacríticos del vietnamita. Los farolillos, los karst y el junco de la cabecera son SVG propios.
 
+## Web nueva (`web/`)
+
+Rediseño en React, TypeScript, Vite, Tailwind y componentes shadcn/ui, sin tocar la web actual. No copia datos: `web/plugins/legacy-data.ts` lee `assets/js/` al compilar y reutiliza la misma lógica de reservas, así que la elección de alternativas y las casillas «Reservado» se comparten por `localStorage` cuando ambas webs están en el mismo origen. Las fotos salen de `assets/img/`.
+
+```bash
+cd web && npm install && npm run dev     # desarrollo
+cd web && npm run build                  # web/dist, estático y válido bajo cualquier subruta
+```
+
 ## Estructura
 
 ```
