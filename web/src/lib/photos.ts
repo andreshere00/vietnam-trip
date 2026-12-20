@@ -14,7 +14,9 @@ export interface Photo {
 
 export function photo(key: string | undefined): Photo | null {
   if (!key || !byName[key]) return null;
-  const credit = legacy.VN.PH[key];
+  // Gallery shots are named "<place>-N" and keep their credit in GAL.
+  const extra = legacy.VN.GAL[key.replace(/-\d+$/, '')]?.find(([name]) => name === key);
+  const credit = legacy.VN.PH[key] ?? (extra && { by: extra[1], lic: extra[2] });
   return { src: byName[key], by: credit?.by ?? '', lic: credit?.lic ?? '' };
 }
 

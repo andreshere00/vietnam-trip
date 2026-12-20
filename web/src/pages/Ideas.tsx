@@ -1,4 +1,4 @@
-import { Check, ExternalLink, RotateCcw } from 'lucide-react';
+import { Check, ExternalLink, RotateCcw, Route, Utensils } from 'lucide-react';
 import { Figure } from '@/components/Figure';
 import { PageTitle } from '@/components/Section';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -138,8 +138,14 @@ export function Ideas({ params }: { params: URLSearchParams }) {
       <PageTitle title="Ideas">Cambiad el plan a vuestro gusto y decidid dónde comer. El presupuesto se recalcula solo.</PageTitle>
       <Tabs value={tab} onValueChange={(v) => set({ tipo: v })}>
         <TabsList aria-label="Tipo de idea">
-          <TabsTrigger value="alternativas">Alternativas</TabsTrigger>
-          <TabsTrigger value="comida">Comida</TabsTrigger>
+          <TabsTrigger value="alternativas">
+            <Route aria-hidden className="mx-auto block size-4 sm:mr-1.5 sm:inline sm:align-[-0.125em]" />
+            Alternativas
+          </TabsTrigger>
+          <TabsTrigger value="comida">
+            <Utensils aria-hidden className="mx-auto block size-4 sm:mr-1.5 sm:inline sm:align-[-0.125em]" />
+            Comida
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="alternativas">

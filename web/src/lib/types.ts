@@ -118,6 +118,12 @@ export interface Legacy {
     COST: Record<string, string[]>;
     ALTS: Alt[];
     altImgs: (a: Alt) => string[] | string;
+    /** Place key of each base event, by day. */
+    EVP: Record<string, (string | null)[]>;
+    /** Place keys of an alternative's events, by alternative and day. */
+    AG: Record<string, Record<string, (string | null)[]> | undefined>;
+    PLACE: Record<string, { img?: string } | undefined>;
+    XIMG: Record<string, string | undefined>;
     PH: Record<string, { by: string; lic: string }>;
     GAL: Record<string, [string, string, string][]>;
   };

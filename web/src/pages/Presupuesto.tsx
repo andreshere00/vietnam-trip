@@ -1,6 +1,8 @@
+import { Plane } from 'lucide-react';
 import { PageTitle, Section } from '@/components/Section';
 import { Table } from '@/components/ui/table';
 import { eur, signedEur } from '@/lib/format';
+import { COST_ICON } from '@/lib/icons';
 import { href } from '@/lib/router';
 import { budget, COSTS, COST_LABEL, delta, isSelected, legacy, sum } from '@/lib/trip';
 
@@ -8,8 +10,8 @@ export function Presupuesto() {
   const b = budget();
   const chosen = legacy.VN.ALTS.filter((a) => isSelected(a.id));
   const categories = [
-    ...COSTS.map((k) => ({ label: COST_LABEL[k], value: b.byCost[k] })),
-    { label: 'Vuelo internacional', value: b.flight },
+    ...COSTS.map((k) => ({ label: COST_LABEL[k], value: b.byCost[k], Icon: COST_ICON[k] })),
+    { label: 'Vuelo internacional', value: b.flight, Icon: Plane },
   ].sort((x, y) => y.value - x.value);
   const max = categories[0].value;
   const figures = [
@@ -42,6 +44,7 @@ export function Presupuesto() {
             <li key={c.label} className="border-b py-3">
               <p className="flex justify-between gap-3">
                 <span>
+                  <c.Icon aria-hidden className="mr-2 inline size-4 text-pine" />
                   {c.label}
                   {c.label === 'Vuelo internacional' && <span className="text-muted-foreground"> · ya comprado</span>}
                 </span>

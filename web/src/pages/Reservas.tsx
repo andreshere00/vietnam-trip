@@ -1,4 +1,4 @@
-import { Check, CircleAlert } from 'lucide-react';
+import { BedDouble, Car, Check, CircleAlert, Ticket } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { ExtLink } from '@/components/ExtLink';
 import { PageTitle } from '@/components/Section';
@@ -244,6 +244,13 @@ function Insurance() {
   );
 }
 
+const TAB_ICON = { estancia: BedDouble, transporte: Car, entradas: Ticket };
+
+function TabIcon({ tab }: { tab: keyof typeof TAB_ICON }) {
+  const Icon = TAB_ICON[tab];
+  return <Icon aria-hidden className="mx-auto block size-4 sm:mr-1.5 sm:inline sm:align-[-0.125em]" />;
+}
+
 export function Reservas({ params }: { params: URLSearchParams }) {
   const { VNB } = legacy;
   const requested = params.get('tipo') as BookingTab;
@@ -280,6 +287,7 @@ export function Reservas({ params }: { params: URLSearchParams }) {
         <TabsList aria-label="Tipo de reserva">
           {TABS.map(([key, label]) => (
             <TabsTrigger key={key} value={key}>
+              <TabIcon tab={key} />
               {label} <span className="font-normal">({pendingCount[key]})</span>
               <span className="sr-only"> pendientes</span>
             </TabsTrigger>

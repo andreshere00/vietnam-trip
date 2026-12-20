@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, ExternalLink, Footprints } from 'lucide-react';
+import { BedDouble, Car, ChevronLeft, ChevronRight, ExternalLink, Footprints, Sparkles, Ticket, Utensils } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { Figure } from '@/components/Figure';
 import { WeatherNote } from '@/components/WeatherNote';
@@ -8,10 +8,13 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { capitalize, eur, tripDate } from '@/lib/format';
-import { firstPhoto } from '@/lib/photos';
+import { dayShot } from '@/lib/day-photos';
+import { eventPhoto } from '@/lib/event-photos';
+import { COST_ICON, eventKind } from '@/lib/icons';
+import { photo as findPhoto } from '@/lib/photos';
 import { href, internalUrl, replaceParams } from '@/lib/router';
 import { COSTS, COST_LABEL, DAY_IDS, dayNumber, dayTotals, legacy, parseCost, sum } from '@/lib/trip';
-import type { PlanItem } from '@/lib/types';
+import type { Cost, PlanItem } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { weatherFor } from '@/lib/weather';
 
@@ -19,12 +22,27 @@ import { weatherFor } from '@/lib/weather';
 const lunar = (n: number) => (n >= 6 && n <= 9 ? `Mùng ${n - 5}` : n === 5 ? 'Giao thừa' : null);
 
 const INFO = [
-  ['tet', 'Tết'],
-  ['trans', 'Cómo moverse'],
-  ['tick', 'Entradas y gestiones'],
-  ['food', 'Dónde y qué comer'],
-  ['sleep', 'Dónde dormir'],
+  ['tet', 'Tết', Sparkles],
+  ['trans', 'Cómo moverse', Car],
+  ['tick', 'Entradas y gestiones', Ticket],
+  ['food', 'Dónde y qué comer', Utensils],
+  ['sleep', 'Dónde dormir', BedDouble],
 ] as const;
+
+function CostIcon({ kind }: { kind: Cost }) {
+  const Icon = COST_ICON[kind];
+  return <Icon aria-hidden className="size-4 shrink-0 text-pine" />;
+}
+
+function CostBadge({ kind, value }: { kind: Cost; value: number }) {
+  const Icon = COST_ICON[kind];
+  return (
+    <Badge>
+      <Icon aria-hidden />
+      {COST_LABEL[kind]} ~{eur(value)}
+    </Badge>
+  );
+}
 
 export function Itinerario({ params }: { params: URLSearchParams }) {
   const requested = params.get('dia') ?? '';
@@ -50,8 +68,8 @@ export function Itinerario({ params }: { params: URLSearchParams }) {
     return parseCost(legacy.VN.COST[day]?.[baseIndex]);
   };
 
-  const stay = legacy.VNB.stays().find((s) => DAY_IDS.indexOf(s.from) <= index && index <= DAY_IDS.indexOf(s.last));
-  const photo = firstPhoto(stay?.c.ph);
+  const [shotKey, shotAlt] = dayShot(day, plan.sw?.id);
+  const photo = findPhoto(shotKey);
   const opts = legacy.OPTS[day] ?? {};
   const weather = weatherFor(day);
 
@@ -102,10 +120,17 @@ export function Itinerario({ params }: { params: URLSearchParams }) {
             {plan.items.map((item, i) => {
               const link = legacy.VNB.itemLink(day, item, plan.place);
               const costs = costFor(item);
+              const picture = eventPhoto(day, item, plan);
+              const { label, Icon } = eventKind(item.title, costs.some((c) => c.kind === 'act'));
               return (
                 <li key={`${item.time}-${i}`} className="grid grid-cols-[3.5rem_1fr] gap-x-4 border-b py-4">
                   <p className="pt-0.5 font-semibold">{item.time}</p>
+                  <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
+                    <p className="flex items-center gap-1.5 text-sm font-semibold text-pine">
+                      <Icon aria-hidden className="size-4" />
+                      {label}
+                    </p>
                     <h3 className="text-[1.375rem] leading-snug break-words">{item.title}</h3>
                     {item.text && <p className="max-w-[68ch]">{item.text}</p>}
                     <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -113,9 +138,7 @@ export function Itinerario({ params }: { params: URLSearchParams }) {
                         c.kind === 'note' ? (
                           <Badge key={k}>{c.note}</Badge>
                         ) : (
-                          <Badge key={k}>
-                            {COST_LABEL[c.kind]} ~{eur(c.value)}
-                          </Badge>
+                          <CostBadge key={k} kind={c.kind} value={c.value} />
                         ),
                       )}
                       {link && (
@@ -128,6 +151,15 @@ export function Itinerario({ params }: { params: URLSearchParams }) {
                         </Button>
                       )}
                     </div>
+                  </div>
+                  {picture ? (
+                    <Figure photo={picture} alt={item.title} className="w-full max-w-72 sm:w-40 sm:shrink-0" />
+                  ) : (
+                    /* No photo of this yet: its kind, rather than a picture of something else. */
+                    <div aria-hidden className="hidden aspect-3/2 w-40 shrink-0 items-center justify-center bg-muted text-pine sm:flex">
+                      <Icon className="size-8" strokeWidth={1.25} />
+                    </div>
+                  )}
                   </div>
                 </li>
               );
@@ -154,7 +186,10 @@ export function Itinerario({ params }: { params: URLSearchParams }) {
             <dl className="mt-3">
               {COSTS.filter((k) => totals[k]).map((k) => (
                 <div key={k} className="flex justify-between border-t py-1.5">
-                  <dt>{COST_LABEL[k]}</dt>
+                  <dt className="flex items-center gap-2">
+                    <CostIcon kind={k} />
+                    {COST_LABEL[k]}
+                  </dt>
                   <dd className="font-semibold">{eur(totals[k])}</dd>
                 </div>
               ))}
@@ -165,11 +200,16 @@ export function Itinerario({ params }: { params: URLSearchParams }) {
             <Footprints aria-hidden className="mt-0.5 size-4 shrink-0" />
             Los horarios y precios son orientativos: confirmadlos al reservar, sobre todo en Tết.
           </p>
-          {photo && <Figure photo={photo} alt={stay!.c.name} />}
+          {photo && <Figure photo={photo} alt={shotAlt} />}
           <Accordion type="multiple" className="border-t">
-            {INFO.filter(([key]) => opts[key]?.length).map(([key, title]) => (
+            {INFO.filter(([key]) => opts[key]?.length).map(([key, title, Icon]) => (
               <AccordionItem key={key} value={key}>
-                <AccordionTrigger>{title}</AccordionTrigger>
+                <AccordionTrigger>
+                  <span className="flex items-center gap-2">
+                    <Icon aria-hidden className="size-4 text-pine" />
+                    {title}
+                  </span>
+                </AccordionTrigger>
                 <AccordionContent>
                   <ul className="space-y-3">
                     {opts[key]!.map(([name, price, text]) => (
