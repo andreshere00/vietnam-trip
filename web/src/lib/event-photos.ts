@@ -5,6 +5,11 @@ import type { Plan, PlanItem } from './types';
 /** Events whose place photo says little about what you actually do there. */
 const BY_TITLE: [RegExp, string][] = [
   [/campo de tiro/i, 'cuchi-3'],
+  [/paseo exterior: ópera/i, 'buudien'],
+  [/^ópera/i, 'opera'],
+  [/atardecer en el bitexco/i, 'bitexco'],
+  [/vincom/i, 'vincom'],
+  [/barca de cestas/i, 'thung'],
   [/paseo junto al río y farolillos/i, 'hoaiboat'],
   [/compras de despedida/i, 'hoian-3'],
 ];
@@ -22,8 +27,6 @@ export function eventPhoto(day: string, item: PlanItem, plan: Plan) {
     place = VN.EVP[day]?.[plan.items.filter((i) => !i.alt).indexOf(item)];
   }
   const image = place ? (VN.PLACE[place]?.img ?? VN.XIMG[place]) : undefined;
-  // ducba.jpg shows another church, not Saigon's red-brick Notre-Dame.
-  if (image === 'ducba') return null;
   const own = photo(image);
   if (own || !item.alt) return own;
   // An extra without a mapped place: use the alternative's own photo.
