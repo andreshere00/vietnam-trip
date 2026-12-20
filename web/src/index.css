@@ -160,6 +160,21 @@
   animation: rise 220ms ease-out both;
 }
 
+/* The junk sails in and settles, once and under 5 s, so it needs no pause control. */
+@keyframes sail {
+  0% { transform: translateX(-90px) rotate(0deg); }
+  25% { transform: translateX(-52px) rotate(-1.8deg); }
+  50% { transform: translateX(-24px) rotate(1.4deg); }
+  75% { transform: translateX(-7px) rotate(-0.8deg); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+
+.junk {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sail 4.8s ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

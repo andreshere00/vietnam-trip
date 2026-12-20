@@ -38,7 +38,7 @@ export function HeaderArt({ className }: { className?: string }) {
     <path d="M0 268 H1200"/>
     <path d="M470 284 h90 M590 284 h36 M870 282 h60 M958 292 h110 M640 312 h70 M735 312 h170 M930 314 h40 M560 326 h44 M1080 310 h70"/>
   </g>
-  <g>
+  <g className="junk">
     <path d="M706 270 L706 116" style={{stroke: 'var(--foreground)'}} strokeWidth="2"/>
     <path d="M790 272 L790 74" style={{stroke: 'var(--foreground)'}} strokeWidth="2"/>
     <path d="M858 268 L858 152" style={{stroke: 'var(--foreground)'}} strokeWidth="2"/>
