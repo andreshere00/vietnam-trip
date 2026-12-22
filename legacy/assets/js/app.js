@@ -18,7 +18,7 @@
   /* Habitación doble por noche (€), repartida entre las personas del grupo. El 20 y el 21 no hay noche: el vuelo a Madrid sale a las 2:30 del domingo 21. */
   var LODGE = {
     vie5: { room: 55, n: 'Distrito 1, Ho Chi Minh; noche del 5, con entrada de madrugada' }, sab6: { room: 55, n: 'Distrito 1, Ho Chi Minh' }, dom7: { room: 55, n: 'Distrito 1, Ho Chi Minh' },
-    lun8: { room: 50, n: 'Đà Nẵng' }, mar9: { room: 55, n: 'Hội An' }, mie10: { room: 55, n: 'Hội An' }, jue11: { room: 45, n: 'Huế' },
+    lun8: { room: 58, n: 'Đà Nẵng' }, mar9: { room: 55, n: 'Hội An' }, mie10: { room: 55, n: 'Hội An' }, jue11: { room: 45, n: 'Huế' },
     vie12: { room: 45, n: 'Huế' }, sab13: { room: 52, n: 'Old Quarter, Hà Nội' }, dom14: { room: 52, n: 'Old Quarter, Hà Nội' },
     lun15: { room: 50, n: 'hotel en Tam Cốc, Ninh Bình' }, mar16: { room: 200, n: 'cabina doble de crucero con todas las comidas, Hạ Long' },
     mie17: { room: 52, n: 'Old Quarter, Hà Nội' }, jue18: { room: 52, n: 'Old Quarter, Hà Nội' }, vie19: { room: 55, n: 'Distrito 1, Ho Chi Minh; entrada de madrugada' }
@@ -132,7 +132,7 @@
         ['Mì Quảng', '€2–4', 'Fideos con cerdo y gambas, el plato de la región.']
       ],
       sleep: [
-        ['Hotel junto a Mỹ Khê (8)', '€40–65 por habitación', 'Con desayuno. Estimado: €50 la noche.']
+        ['Halina Hotel and Apartment (8)', '€76 la triple', 'Junto a Mỹ Khê, con desayuno. Precio Genius; cancelación gratis antes del 3 de febrero.']
       ],
       tet: [
         ['Vuelos y trenes llenos', '', 'El 8 es mùng 3: muchos vietnamitas viajan. Reservad con antelación y llegad con tiempo extra al aeropuerto.'],
