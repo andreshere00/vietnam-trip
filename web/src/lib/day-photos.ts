@@ -8,7 +8,7 @@ const BASE: Record<string, Shot> = {
   lun8: ['nguhanhson', 'Montañas de Mármol'],
   mar9: ['bana', 'Puente Dorado de Bà Nà Hills'],
   mie10: ['myson', 'Templos cham del santuario de Mỹ Sơn'],
-  jue11: ['haivan', 'Carretera del paso de Hải Vân'],
+  jue11: ['hueriver', 'Río Perfume en Huế'],
   vie12: ['daino', 'Ciudadela Imperial de Huế'],
   sab13: ['tuduc', 'Tumba de Tự Đức en Huế'],
   dom14: ['vanmieu', 'Templo de la Literatura de Hà Nội'],

@@ -192,13 +192,10 @@
     },
     jue11: {
       trans: [
-        ['Coche con conductor', '€55–75 por coche', 'Hội An → Huế con paradas en Hải Vân y Lăng Cô. Estimado: €60 por coche.'],
+        ['Coche con conductor', '€55–75 por coche', 'Hội An → Huế directo por el túnel, 2,5–3 h. Estimado: €60 por coche.'],
         ['Tren Đà Nẵng → Huế', '€4–8', 'Se sube en Đà Nẵng: 2,5–3 h con vistas al mar. Hay menos plazas en Tết.'],
         ['Autobús limusina', '€8–12', 'Directo; sale hacia las 8:00 del centro de Hội An.'],
         ['Grab en Huế', '€1–3', 'Trayectos cortos entre hotel, pagoda y cenas.']
-      ],
-      tick: [
-        ['Paso de Hải Vân', 'Gratis', 'La cumbre tiene un puesto de souvenirs. En moto es lo clásico; en coche basta.']
       ],
       food: [
         ['Bún bò Huế', '€2–4', 'Sopa picante de ternera y cerdo, el plato de Huế.'],
@@ -530,7 +527,7 @@
     ['5–6 feb', 'Madrid → Ho Chi Minh', 'intl', 'Vuelo', '18 h 30'],
     ['8 feb', 'Ho Chi Minh → Đà Nẵng', 'air', 'Vuelo', '1 h 20'],
     ['9 feb', 'Đà Nẵng → Hội An', 'car', 'Coche', '2 h + visita'],
-    ['11 feb', 'Hội An → Huế por Hải Vân', 'car', 'Coche', '5–6 h con paradas'],
+    ['11 feb', 'Hội An → Huế', 'car', 'Coche', '2,5–3 h'],
     ['13 feb', 'Huế → Hà Nội', 'air', 'Vuelo', '1 h 20'],
     ['15 feb', 'Hà Nội → Ninh Bình', 'car', 'Coche', '~2 h'],
     ['16 feb', 'Ninh Bình → bahía de Hạ Long', 'car', 'Coche', '3,5–4,5 h'],
@@ -1750,7 +1747,7 @@
       mekong: { i: 'humidity_high', ri: 'light_mode', l: 'Calor húmedo', t: [23, 33], h: 75, r: 'Casi sin lluvia', tip: 'Ropa fresca, sombrero y repelente en los canales.' },
       hoian:  { i: 'partly_cloudy_day', ri: 'grain', l: 'Templado y húmedo, con lloviznas', t: [19, 26], h: 83, r: '~8 días de llovizna', tip: 'Capas ligeras y un chubasquero fino. El mar está a ~22 °C: baño solo para valientes.' },
       bana:   { i: 'cloud', ri: 'foggy', l: 'Fresco con niebla en altura', t: [12, 20], h: 88, r: 'Niebla y llovizna frecuentes', tip: 'Chaqueta: en la montaña hace 8–10 °C menos que en la costa.' },
-      hue:    { i: 'rainy', ri: 'rainy', l: 'Fresco con lloviznas', t: [17, 23], h: 88, r: '12–14 días de llovizna', tip: 'Chubasquero y calzado cerrado. Hải Vân suele tener niebla y bastante viento.' },
+      hue:    { i: 'rainy', ri: 'rainy', l: 'Fresco con lloviznas', t: [17, 23], h: 88, r: '12–14 días de llovizna', tip: 'Chubasquero y calzado cerrado.' },
       hanoi:  { i: 'cloud', ri: 'grain', l: 'Fresco y nublado, con llovizna', t: [14, 20], h: 83, r: '8–10 días de llovizna', tip: 'Jersey o chaqueta, capas y paraguas pequeño. Cielo gris muchos días.' },
       ninh:   { i: 'filter_drama', ri: 'grain', l: 'Fresco y nublado', t: [14, 20], h: 85, r: '8–10 días de llovizna', tip: 'Chaqueta ligera; en barca por la mañana refresca.' },
       halong: { i: 'foggy', ri: 'foggy', l: 'Fresco con niebla', t: [14, 19], h: 85, r: 'Niebla frecuente; puede cancelar salidas', tip: 'Chaqueta y cortavientos para cubierta. Dejad margen por si la niebla retrasa el crucero.' },

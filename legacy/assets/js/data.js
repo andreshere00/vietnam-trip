@@ -9,7 +9,7 @@ var VN = (function () {
     lun8: ['trans:7', 'fly:30', 'trans:5', 'food:6', '', 'act:2,trans:4', '', 'food:10'],
     mar9: ['trans:20', 'act:30', 'food:12', '', '', 'act:4', 'food:12'],
     mie10: ['trans:25', 'act:6', 'food:8', 'act:4', 'act:8,trans:4', 'food:15', 'food:12'],
-    jue11: ['trans:30', '', 'food:12', '', '', 'food:10'],
+    jue11: ['trans:30', '', 'food:12', '', 'food:10'],
     vie12: ['act:7', 'food:8', 'act:4,trans:3', '', 'food:15'],
     sab13: ['', '', 'act:5,trans:4', 'act:5,trans:6', 'food:8', '', 'trans:7', 'fly:30', 'trans:7,food:6', ''],
     dom14: ['act:2', 'act:3,trans:3', 'food:5', 'trans:3', 'food:3', 'act:7', 'food:9'],
@@ -120,10 +120,10 @@ var VN = (function () {
       { title: 'Casco antiguo de Hội An', box: [108.3185, 108.3425, 15.8862, 15.8728], mode: 'walk',
       route: ['hh', [108.3305, 15.8815], 'hoian', 'chuacau', 'cho', 'ben', 'hoian'],
       lab: { hh: [-16, 5, 'end'], hoian: [16, -8, 'start'], chuacau: [-16, 24, 'end'], cho: [16, 22, 'start'], ben: [-14, 22, 'end'] } }],
-    jue11: [{ title: 'De Hội An a Huế por el paso de Hải Vân', box: [107.38, 108.45, 16.55, 15.82], mode: 'car', speed: 38,
-      route: ['hh', [108.325, 15.895], [108.28, 15.97], [108.25, 16.03], [108.225, 16.065], [108.19, 16.1], [108.14, 16.115], [108.1385, 16.15], [108.15, 16.18], 'haivan', [108.095, 16.225], 'langco', [107.95, 16.3], [107.85, 16.375], [107.7, 16.4], [107.62, 16.445], 'hhue'],
-      lab: { hh: [-14, 5, 'end'], haivan: [22, -14, 'start'], langco: [-16, 26, 'end'], hhue: [16, 26, 'start'] },
-      note: 'Con la parada de Hải Vân y el almuerzo, el viaje real ronda las 5–6 h.' }],
+    jue11: [{ title: 'De Hội An a Huế', box: [107.38, 108.45, 16.55, 15.82], mode: 'car', speed: 48,
+      route: ['hh', [108.325, 15.895], [108.28, 15.97], [108.25, 16.03], [108.225, 16.065], [108.19, 16.1], [108.14, 16.115], [108.12, 16.15], [108.075, 16.215], [108.045, 16.245], [107.95, 16.3], [107.85, 16.375], [107.7, 16.4], [107.62, 16.445], 'hhue'],
+      lab: { hh: [-14, 5, 'end'], hhue: [16, 26, 'start'] },
+      note: 'Directo por el túnel de Hải Vân: unas 2,5–3 h.' }],
     vie12: [{ title: 'Ciudadela Imperial y pagoda de Thiên Mụ', box: [107.52, 107.62, 16.495, 16.435], mode: 'car',
       route: ['hhue', 'daino', 'thienmu', 'hhue'],
       lab: { hhue: [16, 22, 'start'], daino: [16, -8, 'start'], thienmu: [-16, 5, 'end'] } }],
@@ -414,7 +414,7 @@ var VN = (function () {
     lun8: ['sgn', null, 'dad', null, 'hdn', 'nguhanhson', 'mykhe', 'hdn'],
     mar9: ['hdn', 'bana', 'bana', 'bana', 'hh', 'ben', null],
     mie10: [null, 'myson', null, 'hoian', 'thung', null, 'hoian'],
-    jue11: [null, 'haivan', 'langco', 'hhue', null, 'bunbo'],
+    jue11: [null, 'hhue', null, null, 'bunbo'],
     vie12: ['daino', null, 'thienmu', null, null],
     sab13: [null, null, 'tuduc', 'khaidinh', null, null, 'hui', null, 'hh2', null],
     dom14: ['hoankiem', 'vanmieu', null, 'lang', 'huevo', 'roi', null],
@@ -560,7 +560,7 @@ var VN = (function () {
         ['19:30', 'Cena de despedida de Hội An', '', 'food:15']
       ], ex: { food: 5 }, room: 55, n: 'Hội An' } } },
 
-    { id: 'jue11-tren', kind: 'swap', grp: 'Huế', title: 'Tren de Đà Nẵng a Huế', s: 'Cambia el coche con paradas por el tren panorámico, más barato.',
+    { id: 'jue11-tren', kind: 'swap', grp: 'Huế', title: 'Tren de Đà Nẵng a Huế', s: 'Cambia el coche directo por el tren panorámico, más barato.',
       days: { jue11: { ev: [
         ['8:30', 'Salida hacia la estación de Đà Nẵng', 'Taxi o Grab, ~45 min desde Hội An. Comprad el billete con antelación: en Tết hay menos plazas.', 'trans:8'],
         ['10:30', 'Tren Đà Nẵng → Huế', '2 h 30–3 h con vistas al mar y al paso de Hải Vân. Asiento blando, ~€6.', 'trans:6'],
@@ -623,7 +623,7 @@ var VN = (function () {
         ['17:30', 'Atardecer en el río Hoài', 'Barcas con farolillos.', 'act:4'],
         ['19:30', 'Cena junto al río', '', 'food:12']
       ], ex: { food: 5 }, room: 55, n: 'Hội An' } } },
-    { id: 'jue11-equipaje', img: ['haivan', 'langco'], kind: 'add', grp: 'Huế', title: 'Enviar las maletas por delante a Huế', s: 'Viajáis con mochila y las maletas llegan al hotel de Huế en otro vehículo.',
+    { id: 'jue11-equipaje', img: ['hueriver'], kind: 'add', grp: 'Huế', title: 'Enviar las maletas por delante a Huế', s: 'Viajáis con mochila y las maletas llegan al hotel de Huế en otro vehículo.',
       days: { jue11: { ev: [['8:00', 'Maletas enviadas al hotel de Huế', 'Pedid al hotel de Hội An que las mande con un taxi o furgoneta (€10–20 en total) o contratad el servicio de envío de equipaje; llegan a Huế antes que vosotros. Confirmad nombre y dirección del hotel y pagad solo al recibirlas.', 'trans:8']] } } }
   ];
 
