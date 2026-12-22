@@ -100,10 +100,8 @@ var VNB = (function () {
       url: 'https://www.booking.com/hotel/vn/halina-and-apartment.es.html?checkin=2027-02-08&checkout=2027-02-09&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=281755406_368483275_0_1_0&highlighted_blocks=281755406_368483275_0_1_0' },
     hoian: { name: 'Maison de Sonic - Hoi An Boutique Villa', address: 'Cửa Đại 3, Cẩm Châu, Hội An', geo: '15.879836,108.338905', in: '2027-02-09', out: '2027-02-11', total: 117, est: 1,
       url: 'https://www.booking.com/hotel/vn/maison-de-sonic-hoi-an-villa.es.html?checkin=2027-02-09&checkout=2027-02-11&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR' },
-    hue: { name: 'Villa Hue Hotel', address: '4 Trần Quang Khải, Huế', geo: '16.465056,107.595940', in: '2027-02-11', out: '2027-02-13', total: 96, est: 1,
-      url: 'https://www.booking.com/hotel/vn/villa-hue.es.html?checkin=2027-02-11&checkout=2027-02-13&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR',
-      alts: [{ name: 'Vina Vintage Hotel', address: '3/66 Lê Lợi, Huế', geo: '16.469963,107.593393', in: '2027-02-11', out: '2027-02-13', total: 45,
-        url: 'https://www.booking.com/hotel/vn/vina-vintage.es.html?checkin=2027-02-11&checkout=2027-02-13&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=1490985004_421213658_3_0_0_1209552&highlighted_blocks=1490985004_421213658_3_0_0_1209552' }] }
+    hue: { name: 'Vina Vintage Hotel', address: '3/66 Lê Lợi, Huế', geo: '16.469963,107.593393', in: '2027-02-11', out: '2027-02-13', total: 45,
+      url: 'https://www.booking.com/hotel/vn/vina-vintage.es.html?checkin=2027-02-11&checkout=2027-02-13&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=1490985004_421213658_3_0_0_1209552&highlighted_blocks=1490985004_421213658_3_0_0_1209552' }
   };
   var TIERS = [
     { k: 'eco', n: 'Económico', d: 'Hostal o guesthouse con habitación privada, aire acondicionado y baño propio.', min: 0, max: 45, typ: 32 },
