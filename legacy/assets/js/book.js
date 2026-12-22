@@ -133,7 +133,7 @@ var VNB = (function () {
       cur.last = d;
       cur.nextN = dnum(d) + 1;
     });
-    out.forEach(function (s) { s.c = CITY[s.key]; s.hotel = HOTELS[s.key] && HOTELS[s.key].in === s.in ? HOTELS[s.key] : null; s.in = iso(s.from); s.out = isoN(s.nextN); s.id = 'stay-' + s.key + '-' + s.from; s.first = s.from === 'vie5'; });
+    out.forEach(function (s) { s.c = CITY[s.key]; s.in = iso(s.from); s.hotel = HOTELS[s.key] && HOTELS[s.key].in === s.in ? HOTELS[s.key] : null; s.out = isoN(s.nextN); s.id = 'stay-' + s.key + '-' + s.from; s.first = s.from === 'vie5'; });
     return out;
   };
   var bkLink = function (s, t) { return U.bk(s.c.ss, s.in, s.out, t.min, t.max); };
