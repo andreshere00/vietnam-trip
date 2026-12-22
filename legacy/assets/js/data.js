@@ -24,7 +24,7 @@ var VN = (function () {
 
   var P = {
     sgn: { lon: 106.652, lat: 10.8188, l: 'Aeropuerto SGN', full: 'Aeropuerto de Tân Sơn Nhất (SGN)', t: 'hub' },
-    hdn: { lon: 108.2462, lat: 16.0537, l: 'Hotel Đà Nẵng', full: 'Hotel en Đà Nẵng, junto a la playa de Mỹ Khê', t: 'hotel' },
+    hdn: { lon: 108.2455, lat: 16.0605, l: 'Hotel Đà Nẵng', full: 'Hotel en Đà Nẵng, junto a la playa de Mỹ Khê', t: 'hotel' },
     hsg: { lon: 106.694, lat: 10.7675, l: 'Hotel Ho Chi Minh', full: 'Hotel en el Distrito 1 (zona Bến Thành)', t: 'hotel' },
     nguyenhue: { lon: 106.7032, lat: 10.7743, l: 'Nguyễn Huệ', full: 'Calle Nguyễn Huệ (calle de las flores)', t: 'mkt' },
     ducba: { lon: 106.6995, lat: 10.7799, l: 'Notre-Dame', full: 'Catedral de Notre-Dame y Oficina de Correos', t: 'mon' },

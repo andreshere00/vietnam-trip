@@ -96,8 +96,6 @@ var VNB = (function () {
   var HOTELS = {
     hcm: { name: 'Mia Hotel', address: '155 Đường Calmette, Distrito 1, Ho Chi Minh', geo: '10.769113,106.698103', in: '2027-02-05', out: '2027-02-08', total: 148,
       url: 'https://www.booking.com/hotel/vn/mia-quan-11.es.html?checkin=2027-02-05&checkout=2027-02-08&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=1083246805_417753163_3_0_0&highlighted_blocks=1083246805_417753163_3_0_0' },
-    danang: { name: 'Halina Hotel and Apartment', address: 'Lot 133-134 Trần Bạch Đằng, Ngũ Hành Sơn, Đà Nẵng', geo: '16.053721,108.246162', in: '2027-02-08', out: '2027-02-09', total: 76,
-      url: 'https://www.booking.com/hotel/vn/halina-and-apartment.es.html?checkin=2027-02-08&checkout=2027-02-09&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=281755406_368483275_0_1_0&highlighted_blocks=281755406_368483275_0_1_0' },
     hoian: { name: 'Maison de Sonic - Hoi An Boutique Villa', address: 'Cửa Đại 3, Cẩm Châu, Hội An', geo: '15.879836,108.338905', in: '2027-02-09', out: '2027-02-11', total: 117, est: 1,
       url: 'https://www.booking.com/hotel/vn/maison-de-sonic-hoi-an-villa.es.html?checkin=2027-02-09&checkout=2027-02-11&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR' },
     hue: { name: 'Villa Hue Hotel', address: '4 Trần Quang Khải, Huế', geo: '16.465056,107.595940', in: '2027-02-11', out: '2027-02-13', total: 96, est: 1,
