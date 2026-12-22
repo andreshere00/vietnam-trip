@@ -6,6 +6,9 @@ const money = new Intl.NumberFormat('es-ES', {
 });
 
 export const eur = (n: number) => money.format(Math.round(n));
+const exactMoney = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
+export const eurExact = (n: number) => exactMoney.format(n);
+
 export const signedEur = (n: number) => `${n >= 0 ? '+' : '−'}${eur(Math.abs(n))}`;
 
 const longDate = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });

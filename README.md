@@ -16,6 +16,7 @@ Horas locales de cada ciudad (Vietnam va 6 h por delante de Madrid). La ida dura
 ## Las dos webs
 
 - **Web principal (`web/`)**: React, TypeScript, Vite, Tailwind y componentes shadcn/ui. No copia datos: `web/plugins/legacy-data.ts` lee `legacy/assets/js/` al compilar y reutiliza la misma lógica de reservas; las fotos salen de `legacy/assets/img/`.
+- **Hoteles elegidos** (Reservas > Alojamiento, web principal): cada tramo con hotel muestra nombre, dirección, total, precio por noche, por persona y noche, y enlaces a Booking.com y al mapa. Se definen en `HOTELS` (`legacy/assets/js/book.js`).
 - **Web anterior (`legacy/`)**: queda publicada en `/legacy/`. La elección de alternativas y las casillas «Reservado» se comparten por `localStorage`.
 
 ```bash

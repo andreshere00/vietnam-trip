@@ -7,10 +7,10 @@ import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { capitalize, eur, plural, signedEur, tripDate } from '@/lib/format';
+import { capitalize, eur, eurExact, plural, signedEur, tripDate } from '@/lib/format';
 import { replaceParams } from '@/lib/router';
 import { confirmation, dayNumber, isBooked, legacy, roomPerPerson, setBooked, setConfirmation } from '@/lib/trip';
-import type { BookingTab, Leg, Stay, TripEvent } from '@/lib/types';
+import type { BookingTab, Hotel, Leg, Stay, TripEvent } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
 const TABS: [BookingTab, string][] = [
@@ -80,6 +80,44 @@ function Booking(props: { id: string; title: string; meta: ReactNode; bookable?:
   );
 }
 
+function HotelInfo({ hotel, stay }: { hotel: Hotel; stay: Stay }) {
+  const nights = (Date.parse(hotel.out) - Date.parse(hotel.in)) / 864e5;
+  const night = hotel.total / nights;
+  const prices = [
+    [`Total, ${plural(nights, 'noche', 'noches')}`, hotel.total],
+    ['Por noche', night],
+    ['Por persona y noche', night / legacy.PAX],
+  ] as const;
+  return (
+    <section aria-label={`Hotel elegido: ${hotel.name}`} className="mb-3 rounded-md border p-4">
+      <h3 className="text-lg font-semibold break-words" translate="no">
+        {hotel.name}
+      </h3>
+      <address className="text-muted-foreground not-italic">{hotel.address}</address>
+      <dl className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-3">
+        {prices.map(([label, value], i) => (
+          <div key={label} className="flex flex-col-reverse justify-end">
+            <dt className="text-sm text-muted-foreground">{label}</dt>
+            <dd className={cn('font-serif tabular-nums', i === 0 ? 'text-3xl' : 'text-2xl')}>{eurExact(value)}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-1 text-sm text-muted-foreground">Una habitación para {legacy.PAX} personas.</p>
+      {(hotel.in !== stay.in || hotel.out !== stay.out) && (
+        <p className="mt-2 font-semibold text-primary">Las fechas de este hotel no coinciden con las del itinerario elegido.</p>
+      )}
+      <div className="mt-3 flex flex-wrap gap-2">
+        <ExtLink url={hotel.url} variant="default">
+          <span>
+            Ver en <span translate="no">Booking.com</span>
+          </span>
+        </ExtLink>
+        <ExtLink url={`https://www.google.com/maps/search/?api=1&query=${hotel.geo}`}>Ver ubicación</ExtLink>
+      </div>
+    </section>
+  );
+}
+
 function StayCard({ stay }: { stay: Stay }) {
   const { VNB } = legacy;
   const c = stay.c;
@@ -93,6 +131,7 @@ function StayCard({ stay }: { stay: Stay }) {
       meta={`Entrada ${tripDate(dayNumber(stay.from))} · salida el ${out} · ${plural(stay.nights, 'noche', 'noches')}`}
     >
       {stay.from === 'vie5' && <p className="mb-2 font-semibold">Reservad desde la noche del 5: aterrizáis a la 1:10 del sábado.</p>}
+      {stay.hotel && <HotelInfo hotel={stay.hotel} stay={stay} />}
       <p className="max-w-[68ch]">{c.tip}</p>
       <Accordion type="single" collapsible>
         <AccordionItem value="tiers" className="border-b-0">

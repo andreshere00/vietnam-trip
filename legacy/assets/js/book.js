@@ -91,6 +91,15 @@ var VNB = (function () {
     duga: { ph: ['duga'], name: 'Du Già', ss: 'Du Gia, Ha Giang, Vietnam', base: 18, c: '--norte', home: 1, tip: 'Homestays entre arrozales; oferta limitada, reservad pronto.' },
     cruise: { ph: ['crucero', 'halong', 'sungsot'], name: 'Crucero por la bahía', ss: '', base: 200, c: '--norte', cruise: 1, tip: 'Elegid un operador ecológico (sin plásticos de un solo uso, aguas tratadas) y, a ser posible, la bahía de Lan Hạ.' }
   };
+  /* Hoteles elegidos: total en euros de la habitación para los tres, toda la estancia. */
+  var HOTELS = {
+    hcm: { name: 'Mia Hotel', address: '155 Đường Calmette, Distrito 1, Ho Chi Minh', geo: '10.769113,106.698103', in: '2027-02-05', out: '2027-02-08', total: 148,
+      url: 'https://www.booking.com/hotel/vn/mia-quan-11.es.html?checkin=2027-02-05&checkout=2027-02-08&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=1083246805_417753163_3_0_0&highlighted_blocks=1083246805_417753163_3_0_0' },
+    hoian: { name: 'Maison de Sonic - Hoi An Boutique Villa', address: 'Cửa Đại 3, Cẩm Châu, Hội An', geo: '15.879836,108.338905', in: '2027-02-08', out: '2027-02-12', total: 233,
+      url: 'https://www.booking.com/hotel/vn/maison-de-sonic-hoi-an-villa.es.html?checkin=2027-02-08&checkout=2027-02-12&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=1725985903_444372948_3_1_0_1859120&highlighted_blocks=1725985903_444372948_3_1_0_1859120' },
+    hue: { name: 'Villa Hue Hotel', address: '4 Trần Quang Khải, Huế', geo: '16.465056,107.595940', in: '2027-02-12', out: '2027-02-13', total: 48,
+      url: 'https://www.booking.com/hotel/vn/villa-hue.es.html?checkin=2027-02-12&checkout=2027-02-13&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=77600007_259694738_0_42_0&highlighted_blocks=77600007_259694738_0_42_0' }
+  };
   var TIERS = [
     { k: 'eco', n: 'Económico', d: 'Hostal o guesthouse con habitación privada, aire acondicionado y baño propio.', min: 0, max: 45, typ: 32 },
     { k: 'mid', n: 'Medio (plan base)', d: 'Hotel de 3★ céntrico, con desayuno y buenas valoraciones. Es lo que cuenta el presupuesto.', min: 45, max: 85, typ: 68 },
@@ -124,7 +133,7 @@ var VNB = (function () {
       cur.last = d;
       cur.nextN = dnum(d) + 1;
     });
-    out.forEach(function (s) { s.c = CITY[s.key]; s.in = iso(s.from); s.out = isoN(s.nextN); s.id = 'stay-' + s.key + '-' + s.from; s.first = s.from === 'vie5'; });
+    out.forEach(function (s) { s.c = CITY[s.key]; s.hotel = HOTELS[s.key]; s.in = iso(s.from); s.out = isoN(s.nextN); s.id = 'stay-' + s.key + '-' + s.from; s.first = s.from === 'vie5'; });
     return out;
   };
   var bkLink = function (s, t) { return U.bk(s.c.ss, s.in, s.out, t.min, t.max); };

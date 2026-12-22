@@ -26,7 +26,19 @@ export interface Link {
   u: string;
   best: boolean;
 }
+export interface Hotel {
+  name: string;
+  address: string;
+  /** "lat,lon" */
+  geo: string;
+  in: string;
+  out: string;
+  /** Euros for the whole room and stay. */
+  total: number;
+  url: string;
+}
 export interface Stay {
+  hotel?: Hotel;
   id: string;
   key: string;
   from: string;
