@@ -119,41 +119,40 @@
     },
     lun8: {
       trans: [
+        ['Grab a las Montañas de Mármol (ida y vuelta)', '€6–10 por coche', '10 min desde el hotel; pedid también la vuelta.'],
         ['Grab al aeropuerto', '€6–9 por coche', '25–35 min. Saliendo hacia las 5:00 llegáis con 2 h de margen para el vuelo de las 8:00. Reservadlo la víspera.'],
         ['Vuelo SGN → DAD', '€45–90 por persona', 'Vietnam Airlines y Vietjet salen varias veces al día; en Tết las tarifas suben, comprad ya. Equipaje facturado aparte en low-cost. Estimado: €60.'],
         ['Aeropuerto de Đà Nẵng → hotel', '€4–6 por coche', 'Grab o taxi, 15 min.'],
-        ['Coche a Bà Nà Hills (ida y vuelta)', '€30–45 por coche', 'Unos 45 min por trayecto, con espera. Lo organiza el hotel.']
       ],
       tick: [
-        ['Bà Nà Hills', '€30–40 p. p.', 'Teleférico, Puente Dorado y jardines. Comprad antes: en Tết hay colas.']
+        ['Montañas de Mármol', '~€2', '40.000 ₫ más ascensor, 15.000 ₫.']
       ],
       food: [
-        ['Buffet en Bà Nà', '€10–15', 'Dentro del parque; a veces se compra junto con la entrada.'],
+        ['Bánh tráng cuốn thịt heo', '€4–6', 'Rollitos de cerdo con hojas de arroz y hierbas.'],
         ['Mì Quảng', '€2–4', 'Fideos con cerdo y gambas, el plato de la región.']
       ],
       sleep: [
         ['Halina Hotel and Apartment (8)', '€76 la triple', 'Junto a Mỹ Khê, con desayuno. Precio Genius; cancelación gratis antes del 3 de febrero.']
       ],
       tet: [
+        ['Montañas de Mármol', '', 'Muchas familias suben a rezar en Tết: id con tiempo antes del cierre.'],
         ['Vuelos y trenes llenos', '', 'El 8 es mùng 3: muchos vietnamitas viajan. Reservad con antelación y llegad con tiempo extra al aeropuerto.'],
-        ['Colas en el teleférico', '', 'Mùng 3 es festivo: comprad las entradas antes.'],
-        ['Niebla y frío arriba', '', 'Llevad una capa de abrigo e impermeable.']
       ]
     },
     mar9: {
       trans: [
-        ['Coche Đà Nẵng → Hội An con parada', '€20–30 por coche', 'Con espera en las Montañas de Mármol; las maletas van en el coche.'],
+        ['Coche Đà Nẵng → Bà Nà → Hội An', '€45–65 por coche', 'Con espera en Bà Nà; las maletas van en el coche.'],
         ['Bici del hotel', 'Gratis–€1', 'La bici es la mejor opción: el casco antiguo es peatonal en ciertas horas.'],
         ['A pie', 'Gratis', 'Todo el casco cabe en 2 km².'],
         ['Barca por el río', '€3–5', 'Barquero en el muelle; negociad antes de subir.']
       ],
       tick: [
-        ['Montañas de Mármol', '~€2', '40.000 ₫ más ascensor, 15.000 ₫.'],
-        ['Entrada al casco antiguo', '~€4', '120.000 ₫; cupones para 5 sitios (casas, salas de asamblea, Puente Cubierto japonés, museo...).'],
+        ['Bà Nà Hills', '€30–40 p. p.', 'Teleférico, Puente Dorado y jardines. Comprad antes: en Tết hay colas.'],
         ['Barca de farolillos', '€3–5 por persona', 'Un clásico; en Tết hay más barcas y colas.'],
         ['Taller de linternas o caligrafía', '€5–10', 'Talleres cortos en el casco antiguo.']
       ],
       food: [
+        ['Buffet en Bà Nà', '€10–15', 'Dentro del parque; a veces se compra junto con la entrada.'],
         ['Cao lầu y mì Quảng', '€2–4', 'Fideos locales; probad ambos.'],
         ['Bánh xèo y nem lụi', '€4–6', 'Crepes crujientes y brochetas de cerdo.'],
         ['Cena con vistas al río', '€10–15', 'Reservad mesa en terraza.'],
@@ -165,6 +164,8 @@
         ['Resort junto a la playa de An Bàng', '€90–150', 'Más caro; fuera de este presupuesto.']
       ],
       tet: [
+        ['Colas en el teleférico', '', 'Mùng 4 es festivo: comprad las entradas antes.'],
+        ['Niebla y frío arriba', '', 'Llevad una capa de abrigo e impermeable.'],
         ['Faroles y flores', '', 'El casco antiguo se llena de farolillos rojos, ramas de melocotonero y mai amarilla.'],
         ['Tiendas con cola', '', 'Muchos locales cierran mùng 1–3 y reabren con cola.'],
         ['Horario reducido', '', 'Comprobad antes de ir a cenar: algunos locales cierran a las 20:00.']
@@ -176,6 +177,7 @@
         ['Grab a Cẩm Thanh', '€3–5', '15 min desde el casco antiguo; pedid también la vuelta.']
       ],
       tick: [
+        ['Entrada al casco antiguo', '~€4', '120.000 ₫; cupones para 5 sitios (casas, salas de asamblea, Puente Cubierto japonés, museo...).'],
         ['Santuario de Mỹ Sơn', '~€5', '150.000 ₫; incluye coche eléctrico y espectáculo de danza.'],
         ['Barca de cestas en Cẩm Thanh', '€8–15', 'Fijad el precio antes de subir.']
       ],
@@ -527,7 +529,7 @@
   var STAGES = [
     ['5–6 feb', 'Madrid → Ho Chi Minh', 'intl', 'Vuelo', '18 h 30'],
     ['8 feb', 'Ho Chi Minh → Đà Nẵng', 'air', 'Vuelo', '1 h 20'],
-    ['9 feb', 'Đà Nẵng → Hội An', 'car', 'Coche', '45 min + visita'],
+    ['9 feb', 'Đà Nẵng → Hội An', 'car', 'Coche', '2 h + visita'],
     ['11 feb', 'Hội An → Huế por Hải Vân', 'car', 'Coche', '5–6 h con paradas'],
     ['13 feb', 'Huế → Hà Nội', 'air', 'Vuelo', '1 h 20'],
     ['15 feb', 'Hà Nội → Ninh Bình', 'car', 'Coche', '~2 h'],
@@ -1321,7 +1323,7 @@
       var cap = ({ tight: 30, normal: 120, free: 1e9 })[A.budget] || 120, maxDay = lvl === 'relax' ? 1 : lvl === 'bal' ? 2 : 3;
       var ex = A.extras || [], has = function (x) { return ex.indexOf(x) >= 0; }, want = [];
       var w = function (id) { if (ALT_BY[id] && want.indexOf(id) < 0) want.push(id); };
-      if (A.tet === 'safe') { w('sab6-tet'); w('dom7-privado'); w('sab6-cena'); if (A.shop === 'none') w('mar9-tet'); }
+      if (A.tet === 'safe') { w('sab6-tet'); w('dom7-privado'); w('sab6-cena'); }
       if (A.nature === 'beach' || A.nature === 'both') w('mie10-champan');
       if (A.nature === 'beach') w('catba');
       if (A.nature === 'mountain' || A.nature === 'both') {
