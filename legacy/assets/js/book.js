@@ -80,6 +80,7 @@ var VNB = (function () {
   /* ================= ESTANCIA ================= */
   var CITY = {
     hcm: { ph: ['saigonriver', 'nguyenhue', 'ducba'], name: 'Ho Chi Minh', ss: 'District 1, Ho Chi Minh City, Vietnam', base: 55, c: '--sur', tip: 'Distrito 1 (zona Bến Thành): templos, río y restaurantes a pie.' },
+    danang: { ph: ['mykhe', 'nguhanhson', 'bana'], name: 'Đà Nẵng', ss: 'My Khe Beach, Da Nang, Vietnam', base: 50, c: '--centro', tip: 'Junto a la playa de Mỹ Khê, a 15 min del aeropuerto. Con recepción donde dejar las maletas antes del check-in.' },
     hoian: { ph: ['hoian', 'chuacau', 'hoaiboat'], name: 'Hội An', ss: 'Hoi An, Vietnam', base: 55, c: '--centro', tip: 'Cerca del casco antiguo para volver a pie de noche; evitad la zona de playa si queréis farolillos.' },
     hue: { ph: ['hueriver', 'daino', 'khaidinh'], name: 'Huế', ss: 'Hue, Vietnam', base: 45, c: '--centro', tip: 'Orilla sur del río Perfume, cerca del puente Trường Tiền.' },
     hanoi: { ph: ['hanoi', 'hoankiem'], name: 'Hà Nội (Old Quarter)', ss: 'Old Quarter, Hanoi, Vietnam', base: 52, c: '--norte', tip: 'Old Quarter o lago Hoàn Kiếm: todo a pie, aunque con ruido de noche (pedid habitación interior).' },
@@ -95,8 +96,10 @@ var VNB = (function () {
   var HOTELS = {
     hcm: { name: 'Mia Hotel', address: '155 Đường Calmette, Distrito 1, Ho Chi Minh', geo: '10.769113,106.698103', in: '2027-02-05', out: '2027-02-08', total: 148,
       url: 'https://www.booking.com/hotel/vn/mia-quan-11.es.html?checkin=2027-02-05&checkout=2027-02-08&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=1083246805_417753163_3_0_0&highlighted_blocks=1083246805_417753163_3_0_0' },
-    hoian: { name: 'Maison de Sonic - Hoi An Boutique Villa', address: 'Cửa Đại 3, Cẩm Châu, Hội An', geo: '15.879836,108.338905', in: '2027-02-08', out: '2027-02-11', total: 175, est: 1,
-      url: 'https://www.booking.com/hotel/vn/maison-de-sonic-hoi-an-villa.es.html?checkin=2027-02-08&checkout=2027-02-11&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR' },
+    danang: { name: 'Halina Hotel and Apartment', address: 'Lot 133-134 Trần Bạch Đằng, Ngũ Hành Sơn, Đà Nẵng', geo: '16.053721,108.246162', in: '2027-02-08', out: '2027-02-09', total: 76,
+      url: 'https://www.booking.com/hotel/vn/halina-and-apartment.es.html?checkin=2027-02-08&checkout=2027-02-09&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=281755406_368483275_0_1_0&highlighted_blocks=281755406_368483275_0_1_0' },
+    hoian: { name: 'Maison de Sonic - Hoi An Boutique Villa', address: 'Cửa Đại 3, Cẩm Châu, Hội An', geo: '15.879836,108.338905', in: '2027-02-09', out: '2027-02-11', total: 117, est: 1,
+      url: 'https://www.booking.com/hotel/vn/maison-de-sonic-hoi-an-villa.es.html?checkin=2027-02-09&checkout=2027-02-11&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR' },
     hue: { name: 'Villa Hue Hotel', address: '4 Trần Quang Khải, Huế', geo: '16.465056,107.595940', in: '2027-02-11', out: '2027-02-13', total: 96, est: 1,
       url: 'https://www.booking.com/hotel/vn/villa-hue.es.html?checkin=2027-02-11&checkout=2027-02-13&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR' }
   };
@@ -116,10 +119,10 @@ var VNB = (function () {
     { k: 'mid', n: 'Medio (4★)', d: 'Cabina amplia con ventana, más actividades y mejor cocina.', pp: [145, 190], typ: 165 },
     { k: 'sup', n: 'Superior (5★)', d: 'Cabina con balcón, spa y menú de varios platos. Los de gama alta son los más tranquilos.', pp: [230, 320], typ: 275 }
   ];
-  var BASE_CITY = { vie5: 'hcm', sab6: 'hcm', dom7: 'hcm', lun8: 'hoian', mar9: 'hoian', mie10: 'hoian', jue11: 'hue', vie12: 'hue', sab13: 'hanoi', dom14: 'hanoi', lun15: 'ninh', mar16: 'cruise', mie17: 'hanoi', jue18: 'hanoi', vie19: 'hcm' };
+  var BASE_CITY = { vie5: 'hcm', sab6: 'hcm', dom7: 'hcm', lun8: 'danang', mar9: 'hoian', mie10: 'hoian', jue11: 'hue', vie12: 'hue', sab13: 'hanoi', dom14: 'hanoi', lun15: 'ninh', mar16: 'cruise', mie17: 'hanoi', jue18: 'hanoi', vie19: 'hcm' };
   var NIGHTS = ORDER.slice(0, 15);
   var cityOfN = function (n) {
-    var m = [[/crucero/i, 'cruise'], [/Sa Pa/, 'sapa'], [/Mai Châu/, 'maichau'], [/Hà Giang/, 'hagiang'], [/Đồng Văn/, 'dongvan'], [/Du Già/, 'duga'], [/Tam Cốc|Ninh/, 'ninh'], [/Hội An/, 'hoian'], [/Huế/, 'hue'], [/Hà Nội/, 'hanoi'], [/Ho Chi Minh/, 'hcm']];
+    var m = [[/crucero/i, 'cruise'], [/Sa Pa/, 'sapa'], [/Mai Châu/, 'maichau'], [/Hà Giang/, 'hagiang'], [/Đồng Văn/, 'dongvan'], [/Du Già/, 'duga'], [/Tam Cốc|Ninh/, 'ninh'], [/Đà Nẵng/, 'danang'], [/Hội An/, 'hoian'], [/Huế/, 'hue'], [/Hà Nội/, 'hanoi'], [/Ho Chi Minh/, 'hcm']];
     for (var i = 0; i < m.length; i++) if (m[i][0].test(n)) return m[i][1];
     return null;
   };
@@ -154,12 +157,13 @@ var VNB = (function () {
       { m: 'car', n: 'Recogida reservada con cartel', p: '€12–20', t: '25–40 min', note: 'Os esperan con vuestro nombre aunque el vuelo se retrase. Cómodo a esa hora; pedidlo al hotel o en Klook.', buy: [L('Klook (traslados)', U.klk('Ho Chi Minh airport transfer'))] }
     ] },
     { id: 'sgn-dad', ph: ['mykhe', 'nguhanhson'], d: 'lun8', t: 'Vuelo Ho Chi Minh → Đà Nẵng', s: 'Lunes 8 de febrero, a las 8:00 (llegada a las 9:20).', ok: function () { return true; }, bought: { dep: '8:00', arr: '9:20', dur: '1 h 20 min' }, opts: [{ m: 'flight', best: 1, n: 'Vuelo ya comprado', p: '91 € p. p. los tres vuelos', t: '1 h 20 min', buy: [] }] },
-    { id: 'dad-hoian', ph: ['hoian', 'cuadai'], d: 'lun8', t: 'Aeropuerto de Đà Nẵng → Hội An', s: '30 km por la costa.', ok: function () { return true; }, opts: [
-      { m: 'taxi', n: 'Grab (coche)', p: '€10–15', t: '45 min', note: 'El punto de recogida está fuera de llegadas. Sin recargo salvo hora punta.', buy: [GRAB], best: 1 },
-      { m: 'car', n: 'Traslado reservado o del hotel', p: '€14–20', t: '45 min', note: 'Precio cerrado y conductor esperando. Pedidlo al hotel al reservar.', buy: [L('Klook (traslados)', U.klk('Da Nang airport to Hoi An transfer'))] },
-      { m: 'bus', n: 'Taxi con taxímetro (Mai Linh)', p: '€11–16', t: '45 min', note: 'Cola oficial del aeropuerto; exigid el taxímetro.', buy: [L('Mai Linh', 'https://www.mailinh.vn/')] }
+    { id: 'dad-hoian', ph: ['hoian', 'cuadai'], d: 'lun8', t: 'Aeropuerto de Đà Nẵng → hotel', s: 'Unos 5 km hasta la playa de Mỹ Khê.', ok: function () { return true; }, opts: [
+      { m: 'taxi', n: 'Grab (coche)', p: '€4–6', t: '15 min', note: 'El punto de recogida está fuera de llegadas.', buy: [GRAB], best: 1 }
     ] },
-    { id: 'hoian-hue', ph: ['haivan', 'langco'], d: 'jue11', t: 'Hội An → Huế', s: 'Jueves 11 de febrero, por las Montañas de Mármol y el paso de Hải Vân.', ok: function () { return true; }, opts: [
+    { id: 'dad-hoi', ph: ['hoian', 'nguhanhson'], d: 'mar9', t: 'Đà Nẵng → Hội An', s: 'Martes 9, parando en las Montañas de Mármol.', ok: function () { return true; }, opts: [
+      { m: 'car', n: 'Coche con conductor y parada', p: '€20–30 el coche', t: '45 min + visita', note: 'Las maletas van en el maletero mientras veis las montañas.', buy: [L('Klook', U.klk('Da Nang to Hoi An private car Marble Mountains')), L('GetYourGuide', U.gyg('Da Nang to Hoi An private car Marble Mountains'))], best: 1 }
+    ] },
+    { id: 'hoian-hue', ph: ['haivan', 'langco'], d: 'jue11', t: 'Hội An → Huế', s: 'Jueves 11 de febrero, por el paso de Hải Vân (~5 h con paradas).', ok: function () { return true; }, opts: [
       { m: 'car', n: 'Coche con conductor y paradas', p: '€50–70 el coche (~€17–23 p. p.)', t: '~4 h', note: 'Hải Vân, Lăng Cô y el almuerzo con vistas. Pedid presupuesto cerrado a 2–3 empresas por WhatsApp.', buy: [L('Klook', U.klk('Hoi An to Hue private car Hai Van pass')), L('GetYourGuide', U.gyg('Hoi An to Hue private car'))], best: 1 },
       { m: 'train', n: 'Tren Đà Nẵng → Huế', alt: 'jue11-tren', p: '€5–15 p. p.', t: '2 h 30', note: 'Tramo panorámico de la costa; hay que llegar a la estación de Đà Nẵng (~45 min desde Hội An). Con Tết, comprad pronto.', buy: [RAIL, VXR, L('12Go', U.go12('da-nang', 'hue'))], rail: 'jue11' },
       { m: 'bus', n: 'Minibús o autobús turístico', p: '€7–12 p. p.', t: '4–5 h', note: 'Lo más barato, con recogida en el hotel; poco margen para paradas y a veces con retrasos.', buy: [L('12Go', U.go12('hoi-an', 'hue')), VXR] }
@@ -248,9 +252,9 @@ var VNB = (function () {
     { id: 'skydeck', ph: ['saigonriver', 'nguyenhue'], d: 'dom7', alt: null, t: 'Bitexco Skydeck', w: 'Mirador a 178 m sobre el Distrito 1.', p: '€10–12 p. p.', how: 'online', links: [SG('Saigon Skydeck (web oficial)', 'https://saigonskydeck.com/', 1), KLK('Bitexco Skydeck')], tip: 'Se evitan colas comprando en línea. Mejor al atardecer.' },
     { id: 'hoianticket', ph: ['hoian', 'chuacau'], d: 'mar9', alt: null, t: 'Entrada al casco antiguo de Hội An', w: 'Un único billete da acceso a 5 de los monumentos del casco.', p: '~€4,5 p. p. (120.000 ₫)', how: 'taquilla', links: [], tip: 'Se compra en los puestos de venta repartidos por el casco. Conservad el billete: se pide en cada visita.' },
     { id: 'farolillos', ph: ['hoaiboat', 'hoaicho'], d: 'mar9', alt: null, t: 'Barca de farolillos en el río Hoài', w: 'Paseo de 15–20 min al anochecer soltando farolillos de papel con una vela sobre el agua (thả đèn hoa đăng).', p: '€2–5 p. p. (barca ~150.000 ₫ + farolillo ~10.000 ₫)', how: 'taquilla', links: [KLK('Hoi An lantern boat ride Hoai river', 1), GYG('Hoi An lantern boat')], tip: 'Se contrata en el muelle junto al Puente Cubierto; negociad el precio de la barca antes de subir. El festival de luna llena de Hội An (día 14 lunar) cae el 19 de febrero, cuando ya estaréis en Hà Nội, pero en Tết el casco ya está lleno de farolillos.' },
-    { id: 'myson', ph: ['myson'], d: 'mar9', alt: null, t: 'Santuario de Mỹ Sơn', w: 'Templos cham, Patrimonio de la Humanidad.', p: '~€6 p. p.', how: 'taquilla', links: [], tip: 'Se paga en la entrada; salid antes de las 7:00 para evitar los autobuses de excursión.' },
-    { id: 'banahills', ph: ['bana'], d: 'mie10', alt: null, t: 'Bà Nà Hills y el Puente Dorado', w: 'Teleférico, Puente Dorado y jardines franceses.', p: '€30–40 p. p.', how: 'online', links: [L('Sun World (guía de compra)', 'https://sunparadiseland.com/en/SunParadiseLandDaNang/tin-tuc/guide-detailed-how-to-buy-ba-na-hills-tickets-online-latest-18146', 1), L('Klook', 'https://www.klook.com/en-US/activity/13283'), L('Booking.com', 'https://booking.com/attractions/vn/pr9of7hahjy9-sun-world-ba-na-hills-ticket.html')], tip: 'Comparad el precio oficial con el de los revendedores y comprad para entrar antes de las 9:00.' },
-    { id: 'thung', ph: ['hoaiboat', 'hoian'], d: 'mie10', alt: 'mie10-cocina', t: 'Barca de cestas en Cẩm Thanh', w: 'Remar entre cocoteros de agua.', p: '€8–15 p. p.', how: 'tour', links: [KLK('Hoi An basket boat coconut jungle', 1), GYG('Hoi An basket boat')], tip: 'Mejor por la tarde, cuando el calor afloja.' },
+    { id: 'myson', ph: ['myson'], d: 'mie10', alt: null, t: 'Santuario de Mỹ Sơn', w: 'Templos cham, Patrimonio de la Humanidad.', p: '~€6 p. p.', how: 'taquilla', links: [], tip: 'Se paga en la entrada; salid antes de las 7:00 para evitar los autobuses de excursión.' },
+    { id: 'banahills', ph: ['bana'], d: 'lun8', alt: null, t: 'Bà Nà Hills y el Puente Dorado', w: 'Teleférico, Puente Dorado y jardines franceses.', p: '€30–40 p. p.', how: 'online', links: [L('Sun World (guía de compra)', 'https://sunparadiseland.com/en/SunParadiseLandDaNang/tin-tuc/guide-detailed-how-to-buy-ba-na-hills-tickets-online-latest-18146', 1), L('Klook', 'https://www.klook.com/en-US/activity/13283'), L('Booking.com', 'https://booking.com/attractions/vn/pr9of7hahjy9-sun-world-ba-na-hills-ticket.html')], tip: 'Comparad el precio oficial con el de los revendedores y comprad para entrar antes de las 9:00.' },
+    { id: 'thung', ph: ['hoaiboat', 'hoian'], d: 'mie10', alt: null, t: 'Barca de cestas en Cẩm Thanh', w: 'Remar entre cocoteros de agua.', p: '€8–15 p. p.', how: 'tour', links: [KLK('Hoi An basket boat coconut jungle', 1), GYG('Hoi An basket boat')], tip: 'Mejor por la tarde, cuando el calor afloja.' },
     { id: 'cocina', ph: ['cocina'], d: 'mie10', alt: 'mie10-cocina', t: 'Clase de cocina y mercado en Hội An', w: 'Mercado, cocina en una casa de campo y comida.', p: '€20–35 p. p.', how: 'tour', links: [GYG('Hoi An cooking class market tour', 1), KLK('Hoi An cooking class'), VIA('Hoi An cooking class')], tip: 'Elegid grupos pequeños y reservad con tiempo: se llenan en Tết.' },
     { id: 'champan', ph: ['culaocham', 'cuadai'], d: 'mie10', alt: 'mie10-champan', t: 'Isla Cù Lao Chàm: snorkel', w: 'Lancha rápida, snorkel y comida de marisco.', p: '€30–45 p. p.', how: 'tour', links: [GYG('Cu Lao Cham snorkeling day trip Hoi An', 1), KLK('Cu Lao Cham snorkeling'), VIA('Cu Lao Cham island tour')], tip: 'Las salidas dependen del mar: confirmad la víspera y tened un día de reserva.' },
     { id: 'dragon', ph: ['hueriver', 'thienmu'], d: 'vie12', alt: null, t: 'Barco dragón por el río Perfume', w: '1 h de paseo con música tradicional.', p: '€7–10 p. p.', how: 'taquilla', links: [], tip: 'Se contrata en el muelle de Tòa Khâm. Acordad el precio del barco entero antes de subir.' },
@@ -431,7 +435,7 @@ var VNB = (function () {
   var norm = function (t) { return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd'); };
   var ITEM_RULES = [
     [/^Vuelo /, 'leg', ''], [/Aterrizaje/, 'leg', 'aeropuerto sgn'], [/Llegada a (Đà Nẵng|Hà Nội)|Traslado a Hội An/, 'leg', 'aeropuerto de'], [/Llegada a Huế/, 'stay', ''],
-    [/Salida de Hội An|Paso de Hải Vân/, 'leg', 'hue'], [/Salida hacia Ninh Bình/, 'leg', 'ninh binh'], [/Salida hacia Hạ Long/, 'leg', 'ha long'],
+    [/Salida de Hội An|Paso de Hải Vân/, 'leg', 'hue'], [/Salida de Đà Nẵng/, 'leg', 'hoi an'], [/Salida hacia Ninh Bình/, 'leg', 'ninh binh'], [/Salida hacia Hạ Long/, 'leg', 'ha long'],
     [/Regreso a Hà Nội/, 'leg', 'hanoi', 1], [/Salida de Hà Nội hacia Sa Pa|Almuerzo y check-in en Sa Pa/, 'leg', 'sa pa', 1],
     [/Cena y traslado al aeropuerto/, 'leg', 'hotel'], [/^Check-in/, 'stay', ''], [/Embarque en el crucero|a bordo/, 'stay', ''],
     [/Củ Chi|río Tiền/, 'ev', 'cu chi'], [/Atardecer en el río Hoài/, 'ev', 'farolillos'], [/Clase de cocina/, 'ev', 'cocina'], [/Ciudadela|Tumba de (Khải Định|Tự Đức)/, 'ev', 'ciudadela'],

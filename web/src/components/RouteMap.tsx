@@ -7,7 +7,9 @@ type Spot = [number, number, number, number, 'start' | 'end' | 'middle'];
 const CITY: Record<string, Spot> = {
   hcm: [106.7, 10.78, -20, -6, 'end'],
   dalat: [108.44, 11.94, 20, 4, 'start'],
-  hoian: [108.33, 15.88, 19, 14, 'start'],
+  danang: [108.22, 16.06, 19, -8, 'start'],
+  /* drawn a little south so it does not cover Đà Nẵng */
+  hoian: [108.38, 15.6, 19, 14, 'start'],
   hue: [107.59, 16.47, -19, 2, 'end'],
   hanoi: [105.85, 21.03, -12, -22, 'end'],
   maichau: [104.98, 20.66, -19, 2, 'end'],
@@ -124,7 +126,7 @@ function Geography() {
   );
 }
 
-const FLIGHT_LEGS = new Set(['hcm-hoian', 'hue-hanoi', 'hanoi-hcm']);
+const FLIGHT_LEGS = new Set(['hcm-danang', 'hue-hanoi', 'hanoi-hcm']);
 
 /** Road and flight legs. `k` is the zoom of the current view, so strokes keep their size. */
 function Route({ path, k = 1 }: { path: string[]; k?: number }) {

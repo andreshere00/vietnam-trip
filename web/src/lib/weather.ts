@@ -28,7 +28,7 @@ export type Region = 'Norte' | 'Centro' | 'Sur';
 
 const REGION: Record<string, Region> = {
   sgn: 'Sur', mekong: 'Sur',
-  dalat: 'Centro', hoian: 'Centro', hue: 'Centro', bana: 'Centro',
+  dalat: 'Centro', danang: 'Centro', hoian: 'Centro', hue: 'Centro', bana: 'Centro',
   hanoi: 'Norte', ninh: 'Norte', halong: 'Norte', sapa: 'Norte', hagiang: 'Norte', maichau: 'Norte',
 };
 
