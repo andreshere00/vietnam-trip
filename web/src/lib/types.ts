@@ -37,6 +37,8 @@ export interface Hotel {
   total: number;
   est?: number;
   url: string;
+  /** Other hotels considered for the same stay. */
+  alts?: Hotel[];
 }
 export interface Stay {
   hotel?: Hotel;

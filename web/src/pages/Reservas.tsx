@@ -80,7 +80,8 @@ function Booking(props: { id: string; title: string; meta: ReactNode; bookable?:
   );
 }
 
-function HotelInfo({ hotel, stay }: { hotel: Hotel; stay: Stay }) {
+function HotelInfo({ hotel, stay, alt }: { hotel: Hotel; stay: Stay; alt?: boolean }) {
+  const label = alt ? 'Alternativa' : 'Hotel elegido';
   const nights = (Date.parse(hotel.out) - Date.parse(hotel.in)) / 864e5;
   const night = hotel.total / nights;
   const prices = [
@@ -89,7 +90,8 @@ function HotelInfo({ hotel, stay }: { hotel: Hotel; stay: Stay }) {
     ['Por persona y noche', night / legacy.PAX],
   ] as const;
   return (
-    <section aria-label={`Hotel elegido: ${hotel.name}`} className="mb-3 rounded-md border p-4">
+    <section aria-label={`${label}: ${hotel.name}`} className="mb-3 rounded-md border p-4">
+      {alt && <p className="text-sm font-semibold text-muted-foreground">{label}</p>}
       <h3 className="text-lg font-semibold break-words" translate="no">
         {hotel.name}
       </h3>
@@ -134,6 +136,9 @@ function StayCard({ stay }: { stay: Stay }) {
       {stay.from === 'vie19' && <p className="mb-2 font-semibold">Reservad la noche del 19: aterrizáis a las 0:55 del sábado.</p>}
       {stay.from === 'vie5' && <p className="mb-2 font-semibold">Reservad desde la noche del 5: aterrizáis a la 1:10 del sábado.</p>}
       {stay.hotel && <HotelInfo hotel={stay.hotel} stay={stay} />}
+      {stay.hotel?.alts?.map((h) => (
+        <HotelInfo key={h.url} hotel={h} stay={stay} alt />
+      ))}
       <p className="max-w-[68ch]">{c.tip}</p>
       <Accordion type="single" collapsible>
         <AccordionItem value="tiers" className="border-b-0">
