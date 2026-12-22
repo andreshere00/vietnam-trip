@@ -1,8 +1,8 @@
-import { BedDouble, Car, ChevronLeft, ChevronRight, Download, ExternalLink, Footprints, Sparkles, Ticket, Utensils } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { BedDouble, Car, ChevronLeft, ChevronRight, ExternalLink, Footprints, Sparkles, Ticket, Utensils } from 'lucide-react';
+import { useEffect, useRef } from 'react';
 import { Figure } from '@/components/Figure';
 import { WeatherNote } from '@/components/WeatherNote';
-import { PrintItinerary } from '@/components/PrintItinerary';
+import { DownloadMenu } from '@/components/DownloadMenu';
 import { PageTitle } from '@/components/Section';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Badge } from '@/components/ui/badge';
@@ -55,8 +55,6 @@ export function Itinerario({ params }: { params: URLSearchParams }) {
   const plan = legacy.VNB.planDay(day);
   const totals = dayTotals(day);
   const select = (id: string) => replaceParams('/itinerario', { dia: id });
-  const [printing, setPrinting] = useState(false);
-  const stopPrinting = useCallback(() => setPrinting(false), []);
   const strip = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -74,12 +72,8 @@ export function Itinerario({ params }: { params: URLSearchParams }) {
     <div className="page">
       <div className="flex flex-wrap items-end justify-between gap-x-6">
         <PageTitle title="Itinerario">Diecisiete días, de Madrid a la bahía de Hạ Long y vuelta.</PageTitle>
-        <Button className="mb-6" disabled={printing} onClick={() => setPrinting(true)}>
-          <Download aria-hidden />
-          Descargar PDF
-        </Button>
+        <DownloadMenu className="mb-6" />
       </div>
-      {printing && <PrintItinerary onDone={stopPrinting} />}
 
       <div ref={strip} role="group" aria-label="Elegir día" className="-mx-5 flex snap-x gap-2 overflow-x-auto px-5 pt-1 pb-3">
         {DAY_IDS.map((id) => {
