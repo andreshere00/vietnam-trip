@@ -7,11 +7,11 @@ var VN = (function () {
     sab6: ['trans:8', '', 'food:10', 'trans:2', '', 'food:10'],
     dom7: ['act:20', 'note:Entrada incluida en la excursión', 'act:20,note:Balas aparte', 'food:10', 'note:Compras aparte; unos €30–60', 'food:3,trans:4', '', 'act:12', 'food:10'],
     lun8: ['trans:7', 'fly:30', 'trans:7', '', 'food:6', '', 'trans:2', '', 'food:12'],
-    mar9: ['food:4', 'act:4', 'food:8', 'note:Compras aparte', 'act:4', 'food:12'],
-    mie10: ['trans:25', 'act:6', 'food:8', 'act:2', 'food:3', 'food:12'],
-    jue11: ['act:3', 'act:25', 'act:8,trans:4', 'note:Compras aparte', 'food:15', 'food:12'],
-    vie12: ['trans:30', '', 'food:12', '', 'trans:3', 'food:10'],
-    sab13: ['', 'act:7', 'food:8', 'act:5,trans:6', '', 'trans:7', 'fly:30', 'trans:7,food:6', ''],
+    mar9: ['trans:25', 'act:6', 'food:8', 'act:4', 'act:4', 'food:12'],
+    mie10: ['trans:20', 'act:30', 'food:12', '', '', 'food:15', 'food:12'],
+    jue11: ['trans:30', 'act:2', '', 'food:12', '', '', 'food:10'],
+    vie12: ['act:7', 'food:8', 'act:4,trans:3', '', 'food:15'],
+    sab13: ['', '', 'act:5,trans:4', 'act:5,trans:6', 'food:8', '', 'trans:7', 'fly:30', 'trans:7,food:6', ''],
     dom14: ['act:2', 'act:3,trans:3', 'food:5', 'trans:3', 'food:3', 'act:7', 'food:9'],
     lun15: ['', 'trans:20', '', 'act:9', 'food:9', 'act:4', 'trans:2', 'food:8'],
     mar16: ['trans:42', 'note:Incluido en el crucero', 'note:Incluido en el crucero', 'note:Incluido en el crucero', ''],
@@ -58,6 +58,8 @@ var VN = (function () {
     thung: { lon: 108.3722, lat: 15.8767, l: 'Cẩm Thanh', full: 'Bosque de cocoteros de agua de Cẩm Thanh', t: 'nat' },
     haivan: { lon: 108.128, lat: 16.2005, l: 'Paso de Hải Vân', full: 'Paso de Hải Vân (cumbre, 496 m)', t: 'nat' },
     langco: { lon: 108.045, lat: 16.235, l: 'Lăng Cô', full: 'Playa y laguna de Lăng Cô', t: 'nat' },
+    bana: { lon: 107.9886, lat: 15.9975, l: 'Bà Nà Hills', full: 'Bà Nà Hills y Puente Dorado', t: 'nat' },
+    tuduc: { lon: 107.5604, lat: 16.4331, l: 'Tự Đức', full: 'Tumba de Tự Đức', t: 'mon' },
     hhue: { lon: 107.589, lat: 16.458, l: 'Hotel Huế', full: 'Hotel en Huế (orilla sur del río Perfume)', t: 'hotel' },
     thienmu: { lon: 107.5453, lat: 16.4531, l: 'Thiên Mụ', full: 'Pagoda de Thiên Mụ', t: 'mon' },
     daino: { lon: 107.5795, lat: 16.465, l: 'Ciudadela Imperial', full: 'Ciudadela Imperial de Huế (Đại Nội)', t: 'mon' },
@@ -105,23 +107,25 @@ var VN = (function () {
         route: ['dad', [108.215, 16.03], [108.245, 15.99], [108.285, 15.94], [108.315, 15.9], 'hh'],
         lab: { dad: [-16, 6, 'end'], hh: [-16, 5, 'end'] } }
     ],
-    mar9: [{ title: 'Casco antiguo de Hội An', box: [108.3185, 108.3425, 15.8862, 15.8728], mode: 'walk',
+    mar9: [{ title: 'De Hội An a Mỹ Sơn', box: [108.08, 108.4, 15.92, 15.74], mode: 'car',
+      route: ['hh', [108.29, 15.84], [108.25, 15.81], [108.2, 15.79], [108.15, 15.77], 'myson'],
+      lab: { hh: [-16, 5, 'end'], myson: [16, 5, 'start'] } },
+      { title: 'Casco antiguo de Hội An', box: [108.3185, 108.3425, 15.8862, 15.8728], mode: 'walk',
       route: ['hh', [108.3305, 15.8815], 'hoian', 'chuacau', 'cho', 'ben', 'hoian'],
       lab: { hh: [-16, 5, 'end'], hoian: [16, -8, 'start'], chuacau: [-16, 24, 'end'], cho: [16, 22, 'start'], ben: [-14, 22, 'end'] } }],
-    mie10: [{ title: 'Mỹ Sơn y las Montañas de Mármol', box: [108.08, 108.4, 16.08, 15.74], mode: 'car',
-      route: ['hh', [108.29, 15.84], [108.25, 15.81], [108.2, 15.79], [108.15, 15.77], 'myson', [108.13, 15.81], [108.17, 15.86], [108.22, 15.92], [108.25, 15.97], 'nguhanhson', [108.28, 15.965], [108.305, 15.93], [108.325, 15.895], 'hh'],
-      lab: { hh: [14, 24, 'start'], myson: [16, 5, 'start'], nguhanhson: [-16, 5, 'end'] } }],
-    jue11: [{ title: 'Trà Quế y barca de cestas en Cẩm Thanh', box: [108.295, 108.395, 15.925, 15.86], mode: 'bike',
-      route: ['hh', [108.3345, 15.89], 'traque', [108.345, 15.903], 'hoian', [108.35, 15.88], 'thung', [108.35, 15.88], 'hoian', 'hh'],
-      lab: { hh: [-16, 5, 'end'], traque: [-16, 5, 'end'], thung: [14, 5, 'start'], hoian: [-16, 20, 'end'] } }],
-    vie12: [{ title: 'De Hội An a Huế por el paso de Hải Vân', box: [107.38, 108.45, 16.55, 15.82], mode: 'car', speed: 38,
-      route: ['hh', [108.325, 15.895], [108.28, 15.97], [108.25, 16.03], [108.225, 16.065], [108.19, 16.1], [108.14, 16.115], [108.1385, 16.15], [108.15, 16.18], 'haivan', [108.095, 16.225], 'langco', [107.95, 16.3], [107.85, 16.375], [107.7, 16.4], [107.62, 16.445], 'hhue', 'thienmu'],
-      lab: { hh: [-14, 5, 'end'], haivan: [22, -14, 'start'], langco: [-16, 26, 'end'], hhue: [16, 26, 'start'], thienmu: [-16, 5, 'end'] },
-      note: 'Con la parada de Hải Vân y el almuerzo, el viaje real ronda las 4 h.' }],
-    sab13: [{ title: 'Ciudadela Imperial y tumba de Khải Định', box: [107.52, 107.63, 16.49, 16.385], mode: 'car',
-      route: ['hhue', 'daino', [107.58, 16.44], [107.585, 16.42], 'khaidinh'],
-      lab: { hhue: [16, 22, 'start'], daino: [-16, -10, 'end'], khaidinh: [16, 5, 'start'] },
-      note: 'El aeropuerto de Phú Bài (HUI) está a unos 15 km al sureste de la tumba de Khải Định: unos 25 min en coche.' }],
+    mie10: [{ title: 'De Hội An a Bà Nà Hills', box: [107.95, 108.4, 16.11, 15.83], mode: 'car',
+      route: ['hh', [108.25, 15.97], [108.17, 16.02], [108.07, 16.01], 'bana'],
+      lab: { hh: [-16, 5, 'end'], bana: [16, -8, 'start'] } }],
+    jue11: [{ title: 'De Hội An a Huế por el paso de Hải Vân', box: [107.38, 108.45, 16.55, 15.82], mode: 'car', speed: 38,
+      route: ['hh', [108.325, 15.895], [108.28, 15.97], 'nguhanhson', [108.25, 16.03], [108.225, 16.065], [108.19, 16.1], [108.14, 16.115], [108.1385, 16.15], [108.15, 16.18], 'haivan', [108.095, 16.225], 'langco', [107.95, 16.3], [107.85, 16.375], [107.7, 16.4], [107.62, 16.445], 'hhue'],
+      lab: { hh: [-14, 5, 'end'], haivan: [22, -14, 'start'], langco: [-16, 26, 'end'], hhue: [16, 26, 'start'], nguhanhson: [16, 5, 'start'] },
+      note: 'Con la parada de Hải Vân y el almuerzo, el viaje real ronda las 6–7 h con las Montañas de Mármol.' }],
+    vie12: [{ title: 'Ciudadela Imperial y pagoda de Thiên Mụ', box: [107.52, 107.62, 16.495, 16.435], mode: 'car',
+      route: ['hhue', 'daino', 'thienmu', 'hhue'],
+      lab: { hhue: [16, 22, 'start'], daino: [16, -8, 'start'], thienmu: [-16, 5, 'end'] } }],
+    sab13: [{ title: 'Tumbas de Tự Đức y Khải Định, y aeropuerto', box: [107.52, 107.73, 16.48, 16.37], mode: 'car',
+      route: ['hhue', 'tuduc', 'khaidinh', 'hui'],
+      lab: { hhue: [16, -8, 'start'], tuduc: [-16, 5, 'end'], khaidinh: [-16, 20, 'end'], hui: [-16, 5, 'end'] } }],
     dom14: [{ title: 'Lago Hoàn Kiếm, Văn Miếu y Ba Đình', box: [105.828, 105.866, 21.043, 21.018], mode: 'walk',
       route: ['hh2', 'hoankiem', [105.848, 21.0285], [105.84, 21.0275], 'vanmieu', [105.836, 21.032], 'lang', [105.84, 21.035], [105.848, 21.033], 'roi', 'hh2'],
       lab: { hh2: [0, -20, 'middle'], hoankiem: [14, 24, 'start'], vanmieu: [16, 22, 'start'], lang: [16, -8, 'start'], roi: [14, 4, 'start'] } }],
@@ -183,6 +187,8 @@ var VN = (function () {
     traque: { img: 'traque', why: 'Aldea hortícola entre arrozales donde cultivan hierbas con algas del río. Se visita en bici y se aprende a plantar.' },
     thung: { img: null, why: 'Bosque de cocoteros de agua a 6 km de Hội An: se rema en barcas redondas de bambú por canales sombreados.' },
     anbang: { img: 'anbang', why: 'Playa tranquila a 5 km del casco antiguo, con chiringuitos, hamacas y buen ambiente de tarde.' },
+    bana: { img: 'bana', why: 'Estación de montaña de época colonial convertida en parque, famosa por el Puente Dorado sostenido por dos manos gigantes.' },
+    tuduc: { img: 'tuduc', why: 'Pabellones, estanques y pinos: el emperador Tự Đức la usó como retiro antes de ser enterrado en el recinto.' },
     haivan: { img: 'haivan', why: 'Puerto de montaña de 21 km, a 496 m, entre Đà Nẵng y Huế. Fue frontera entre dos reinos y ofrece unas vistas espectaculares de la bahía.' },
     langco: { img: 'langco', why: 'Playa larga y laguna al pie del paso, famosa por sus ostras y su marisco a la parrilla.' },
     hhue: { img: 'hueriver', why: 'La orilla sur del río Perfume concentra hoteles, cafés y restaurantes, a un corto paseo del puente Trường Tiền.' },
@@ -401,11 +407,11 @@ var VN = (function () {
     sab6: ['sgn', 'hsg', null, 'ducba', 'nguyenhue', null],
     dom7: [null, 'cuchi', 'cuchi', null, 'takashimaya', null, 'opera', 'bitexco', null],
     lun8: ['sgn', null, 'dad', 'hh', 'hoian', null, 'anbang', null, 'hoian'],
-    mar9: ['cho', 'hoian', null, 'sastre', 'ben', null],
-    mie10: [null, 'myson', null, 'nguhanhson', 'mykhe', null],
-    jue11: ['traque', 'cocina', 'thung', null, null, 'hoian'],
-    vie12: [null, 'haivan', 'langco', 'hhue', 'thienmu', 'bunbo'],
-    sab13: [null, 'daino', null, 'khaidinh', null, 'hui', null, 'hh2', null],
+    mar9: [null, 'myson', null, 'hoian', 'ben', null],
+    mie10: [null, 'bana', 'bana', 'bana', null, null, 'hoian'],
+    jue11: [null, 'nguhanhson', 'haivan', 'langco', 'hhue', null, 'bunbo'],
+    vie12: ['daino', null, 'thienmu', null, null],
+    sab13: [null, null, 'tuduc', 'khaidinh', null, null, 'hui', null, 'hh2', null],
     dom14: ['hoankiem', 'vanmieu', null, 'lang', 'huevo', 'roi', null],
     lun15: [null, null, 'hnb', 'trangan', null, 'hangmua', 'hnb', null],
     mar16: [null, 'hl', 'hsung', 'ancla', null],
@@ -531,17 +537,17 @@ var VN = (function () {
         ['19:30', 'Cena junto al río Sài Gòn', 'Muelle de Bạch Đằng y terrazas del Distrito 1.', 'food:15']
       ], ex: { food: 8 }, room: 55, n: 'Distrito 1, Ho Chi Minh' } } },
 
-    { id: 'mie10-banahills', kind: 'swap', grp: 'Hội An y Đà Nẵng', title: 'Bà Nà Hills y el Puente Dorado', s: 'En vez de Mỹ Sơn: teleférico a la montaña, jardines franceses y el Puente Dorado. Muy turístico, pero espectacular.', noadd: true,
+    { id: 'mie10-cocina', img: ['cocina', 'traque', 'thung'], kind: 'swap', grp: 'Hội An y Đà Nẵng', title: 'Trà Quế, clase de cocina y barcas de cesta', s: 'En vez de Bà Nà Hills: un día de campo y cocina sin salir de Hội An.', noadd: true,
       days: { mie10: { ev: [
-        ['8:30', 'Salida hacia Bà Nà Hills', 'Coche con conductor o Grab, ~1 h 15 min desde Hội An (~45 km).', 'trans:20'],
-        ['10:00', 'Teleférico y Puente Dorado', 'Teleférico de unos 5 km con vistas a la selva, y el puente de las manos gigantes. Madrugad: a mediodía hay colas.', 'act:30'],
-        ['13:00', 'Almuerzo en Bà Nà', 'Buffets y restaurantes en el parque.', 'food:12'],
-        ['15:30', 'Jardines franceses y capilla', 'Jardines de flores y arquitectura colonial de recreo.', ''],
-        ['17:30', 'Regreso a Hội An', 'Llegada hacia las 19:00.', ''],
-        ['19:30', 'Cena en Hội An', 'Cao lầu o bánh xèo.', 'food:12']
-      ], ex: { food: 5 }, room: 55, n: 'Hội An' } } },
-    { id: 'jue11-champan', kind: 'swap', grp: 'Hội An y Đà Nẵng', title: 'Isla Cù Lao Chàm: snorkel', s: 'Día de lancha y snorkel en una reserva marina frente a Hội An.',
-      days: { jue11: { ev: [
+        ['8:30', 'Bici entre arrozales hasta Trà Quế', 'Aldea de huertos a 4 km, con el agricultor.', 'act:3'],
+        ['10:00', 'Clase de cocina', 'Mercado y clase de cao lầu, bánh xèo y rollitos. En Tết, confirmad que la escuela abre.', 'act:25'],
+        ['14:00', 'Barca de cestas en Cẩm Thanh', 'Remad entre cocoteros de agua en una barca de bambú.', 'act:8,trans:4'],
+        ['17:30', 'Compras de despedida', 'Linternas, seda y souvenirs, regateando.', 'note:Compras aparte'],
+        ['19:30', 'Cena de despedida de Hội An', 'Terraza junto al río.', 'food:15'],
+        ['21:30', 'Copas junto al río en Hội An', 'Mañana se sale a las 8:30.', 'food:12']
+      ], ex: { food: 6 }, room: 55, n: 'Hội An' } } },
+    { id: 'mie10-champan', kind: 'swap', grp: 'Hội An y Đà Nẵng', title: 'Isla Cù Lao Chàm: snorkel', s: 'Día de lancha y snorkel en una reserva marina frente a Hội An.',
+      days: { mie10: { ev: [
         ['8:00', 'Lancha rápida a Cù Lao Chàm', 'Salida desde el muelle de Cửa Đại, ~30 min. Estado del mar variable en febrero: se cancela si hay oleaje.', 'act:30'],
         ['10:00', 'Snorkel y playa', 'Aguas claras en una reserva de la biosfera; equipo incluido.', 'note:Incluido en la excursión'],
         ['12:30', 'Almuerzo de marisco en la isla', '', 'food:10'],
@@ -549,19 +555,14 @@ var VN = (function () {
         ['19:30', 'Cena de despedida de Hội An', '', 'food:15']
       ], ex: { food: 5 }, room: 55, n: 'Hội An' } } },
 
-    { id: 'vie12-tren', kind: 'swap', grp: 'Huế', title: 'Tren de Đà Nẵng a Huế', s: 'Cambia el coche con paradas por el tren panorámico, más barato.',
-      days: { vie12: { ev: [
+    { id: 'jue11-tren', kind: 'swap', grp: 'Huế', title: 'Tren de Đà Nẵng a Huế', s: 'Cambia el coche con paradas por el tren panorámico, más barato.',
+      days: { jue11: { ev: [
         ['8:30', 'Salida hacia la estación de Đà Nẵng', 'Taxi o Grab, ~45 min desde Hội An. Comprad el billete con antelación: en Tết hay menos plazas.', 'trans:8'],
         ['10:30', 'Tren Đà Nẵng → Huế', '2 h 30–3 h con vistas al mar y al paso de Hải Vân. Asiento blando, ~€6.', 'trans:6'],
         ['13:30', 'Almuerzo y check-in en Huế', '', 'food:10'],
-        ['16:30', 'Pagoda de Thiên Mụ', 'La torre de siete pisos sobre el río Perfume.', 'trans:3'],
+        ['17:30', 'Paseo junto al río Perfume', 'Puente Trường Tiền al atardecer.', ''],
         ['19:00', 'Cena de cocina de Huế', 'Bún bò Huế, bánh bèo y nem lụi.', 'food:10']
       ], ex: { food: 5 }, room: 45, n: 'Huế' } } },
-    { id: 'vie12-dragon', img: ['hueriver', 'thienmu'], kind: 'add', grp: 'Huế', title: 'Barco dragón en el río Perfume', s: 'Paseo al atardecer por el río, con música tradicional.',
-      days: { vie12: { ev: [['17:45', 'Paseo en barco dragón por el río Perfume', 'Sale del muelle de Tòa Khâm; 1 h de paseo, a veces con música de cámara de Huế. Acordad el precio antes.', 'act:7']] } } },
-
-    { id: 'sab13-tuduc', kind: 'add', grp: 'Huế', title: 'Tumba de Tự Đức', s: 'La tumba más serena de Huế, entre pinos y un lago.',
-      days: { sab13: { ev: [['15:00', 'Tumba de Tự Đức', 'Conjunto de pabellones y lago donde el emperador Tự Đức escribió poesía; a ~7 km de la ciudad. Dedicadle 1 h.', 'act:5,trans:4']] } } },
 
     { id: 'dom14-comida', img: ['huevo', 'hanoi'], kind: 'add', grp: 'Hà Nội', title: 'Tour de comida callejera', s: 'Probar bún chả, phở cuốn y bánh cuốn con un guía local.',
       days: { dom14: { ev: [['11:30', 'Tour de comida callejera por el Old Quarter', 'Tres horas con guía y 5–6 paradas: bún chả, phở cuốn, bánh cuốn y cà phê trứng. Sustituye al almuerzo.', 'act:25']] } } },
@@ -617,28 +618,8 @@ var VN = (function () {
         ['17:30', 'Atardecer en el río Hoài', 'Barcas con farolillos.', 'act:4'],
         ['19:30', 'Cena junto al río', '', 'food:12']
       ], ex: { food: 5 }, room: 55, n: 'Hội An' } } },
-    { id: 'hue-diario', kind: 'swap', grp: 'Huế', title: 'Huế en un día desde Hội An, sin mover las maletas', s: 'Os quedáis una noche más en el mismo hotel de Hội An y vais a Huế y a Hải Vân solo con mochila. El 13 voláis de Đà Nẵng a Hà Nội, no de Huế. Hay más horas de coche (7–8 h).', noadd: true,
-      days: {
-        vie12: { ev: [
-          ['6:30', 'Salida de Hội An hacia Huế por Hải Vân', 'Coche privado con conductor, ~3 h 30 min. Las maletas se quedan en el hotel de Hội An: solo mochila de día.', 'trans:55'],
-          ['9:00', 'Paso de Hải Vân y Lăng Cô', 'Parada en el mirador del paso y en la laguna.', ''],
-          ['10:45', 'Ciudadela Imperial (Đại Nội)', 'Puerta del Mediodía, salas del trono y jardines. Reservad 2–2,5 h; confirmad el horario de Tết.', 'act:7'],
-          ['13:00', 'Almuerzo en Huế', 'Bún bò Huế o bánh bèo.', 'food:12'],
-          ['14:30', 'Pagoda de Thiên Mụ', 'La torre de siete pisos sobre el río Perfume.', ''],
-          ['15:30', 'Tumba de Khải Định', 'Mosaicos de porcelana y vidrio.', 'act:5'],
-          ['16:30', 'Regreso a Hội An', 'Llegada hacia las 20:00.', ''],
-          ['20:30', 'Cena en Hội An', 'Cao lầu o bánh xèo.', 'food:12']
-        ], ex: { food: 5 }, room: 55, n: 'Hội An (misma habitación, sin cambiar de hotel)' },
-        sab13: { ev: [
-          ['9:00', 'Mañana libre en Hội An', 'Último paseo y desayuno sin prisa; pedid late check-out.', ''],
-          ['11:00', 'Traslado al aeropuerto de Đà Nẵng', 'Unos 45 min en coche o Grab.', 'trans:7'],
-          ['13:30', 'Vuelo Đà Nẵng → Hà Nội', '1 h 20 min; hay vuelos casi cada hora. Comprad pronto: en Tết suben.', 'fly:55'],
-          ['15:30', 'Llegada a Hà Nội y traslado al Old Quarter', '28 km desde Nội Bài, 45–60 min.', 'trans:7'],
-          ['16:45', 'Check-in en el hotel del Old Quarter', '', ''],
-          ['19:00', 'Cena en el Old Quarter', 'Bún chả o phở.', 'food:10']
-        ], ex: { food: 5 }, room: 52, n: 'Old Quarter, Hà Nội' } } },
-    { id: 'vie12-equipaje', img: ['haivan', 'langco'], kind: 'add', grp: 'Huế', title: 'Enviar las maletas por delante a Huế', s: 'Viajáis con mochila y las maletas llegan al hotel de Huế en otro vehículo.',
-      days: { vie12: { ev: [['8:00', 'Maletas enviadas al hotel de Huế', 'Pedid al hotel de Hội An que las mande con un taxi o furgoneta (€10–20 en total) o contratad el servicio de envío de equipaje; llegan a Huế antes que vosotros. Confirmad nombre y dirección del hotel y pagad solo al recibirlas.', 'trans:8']] } } }
+    { id: 'jue11-equipaje', img: ['haivan', 'langco'], kind: 'add', grp: 'Huế', title: 'Enviar las maletas por delante a Huế', s: 'Viajáis con mochila y las maletas llegan al hotel de Huế en otro vehículo.',
+      days: { jue11: { ev: [['8:00', 'Maletas enviadas al hotel de Huế', 'Pedid al hotel de Hội An que las mande con un taxi o furgoneta (€10–20 en total) o contratad el servicio de envío de equipaje; llegan a Huế antes que vosotros. Confirmad nombre y dirección del hotel y pagad solo al recibirlas.', 'trans:8']] } } }
   ];
 
   /* Punto de cada evento de una alternativa, en el orden de sus eventos
@@ -650,14 +631,13 @@ var VN = (function () {
     maichau: { jue18: ['hh2', 'poom', 'mc', 'mc', null, 'hh2'] },
     sapa: { mie17: ['hl', 'sapa', 'sapa'], jue18: ['fansipan', 'sapa', 'sapa'], vie19: ['fansipan', 'hh2', 'hh2'] },
     hagiang: { mar16: ['hnb', 'hh2', 'hg', 'hg'], mie17: ['quanba', 'yenminh', 'dongvan', 'dongvan'], jue18: ['lungcu', 'meovac', null, 'duga', 'duga'], vie19: ['duga', 'hg', 'hg', 'hh2'] },
-    'mie10-banahills': { mie10: ['hh', 'bana', null, null, 'hh', null] },
-    'jue11-champan': { jue11: ['cuadai', 'clc', 'clc', 'hh', 'hoian'] }, 'vie12-tren': { vie12: ['dnst', 'hst', 'hhue', 'thienmu', 'bunbo'] },
-    'lun15-tamcoc': { lun15: ['hh2', 'hnb', 'hnb', null, 'hangmua', 'hnb', null] }, 'lun15-baidinh': { lun15: ['baidinh'] }, 'sab13-tuduc': { sab13: ['tuduc'] },
-    'hue-diario': { vie12: ['hh', 'haivan', 'daino', null, 'thienmu', 'khaidinh', 'hh', 'hoian'], sab13: ['hh', 'dad', null, 'hh2'] },
+    'mie10-cocina': { mie10: ['traque', 'cocina', 'thung', null, null, 'hoian'] },
+    'mie10-champan': { mie10: ['cuadai', 'clc', 'clc', 'hh', 'hoian'] }, 'jue11-tren': { jue11: ['dnst', 'hst', 'hhue', null, 'bunbo'] },
+    'lun15-tamcoc': { lun15: ['hh2', 'hnb', 'hnb', null, 'hangmua', 'hnb', null] }, 'lun15-baidinh': { lun15: ['baidinh'] },
     'dom7-privado': { dom7: ['myt', 'ton', null, 'bt', 'hsg', null] },
     'fiesta-sgn': { sab20: ['buivien'] },
     'comp-hoian': { mar9: ['hoian'] }, 'comp-hn': { mie17: ['hh2'] }, 'comp-sgn': { sab20: ['benthanh'] },
-    'vie12-dragon': { vie12: ['hhue'] }, 'dom14-comida': { dom14: ['hh2'] }, 'dom14-tranvia': { dom14: ['hh2'] }
+    'dom14-comida': { dom14: ['hh2'] }, 'dom14-tranvia': { dom14: ['hh2'] }
   };
 
 

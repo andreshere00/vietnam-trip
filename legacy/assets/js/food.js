@@ -32,7 +32,7 @@ var VNFOOD = (function () {
         S(2, 'Nhà hàng Chương Dương', 'Marisco y río', 'Restaurante junto al río con el pez oreja de elefante como especialidad; bonito al atardecer.', '€8–15', 'Mỹ Tho (10 đường 30/4)'),
         S(2, 'Thanh Tùng Seafood', 'Pescado de río', 'Sitio sencillo especializado en pescado de río fresco, también pez oreja de elefante.', '€6–12', 'Bến Tre (circunvalación 60)')
       ] },
-    { id: 'hoian', ph: ['cocina', 'hoaicho', 'hoian'], n: 'Hội An y Đà Nẵng', c: '--centro', ic: 'festival', when: '8–12 feb', tet: 1, city: 'Hoi An',
+    { id: 'hoian', ph: ['cocina', 'hoaicho', 'hoian'], n: 'Hội An y Đà Nẵng', c: '--centro', ic: 'festival', when: '8–11 feb', tet: 1, city: 'Hoi An',
       dishes: ['Cao lầu', 'Bánh mì', 'Cơm gà', 'Mì Quảng', 'Bánh bao bánh vạc'],
       tip: 'La mejor ciudad del viaje para comer: bocadillos, fideos propios y cocina de mercado. Hội An sigue abierta en Tết, pero conviene reservar las cenas buenas.',
       spots: [
@@ -46,7 +46,7 @@ var VNFOOD = (function () {
         S(3, 'Mango Rooms', 'Asia y América', 'Mezcla asiática y latina en un local colorido del casco antiguo; tiene cocteles y carta larga.', '€15–30', 'Casco antiguo (Nguyễn Thái Học)'),
         S(3, 'MÙA', 'Menú degustación', 'Menú degustación centrado en la cosecha de la zona. Reservad con antelación.', '~€35 (1.000.000 ₫)', 'Hội An')
       ] },
-    { id: 'hue', ph: ['bunbo', 'hueriver'], n: 'Huế', c: '--centro', ic: 'temple_buddhist', when: '12–13 feb', city: 'Hue',
+    { id: 'hue', ph: ['bunbo', 'hueriver'], n: 'Huế', c: '--centro', ic: 'temple_buddhist', when: '11–13 feb', city: 'Hue',
       dishes: ['Bún bò Huế', 'Bánh khoái', 'Nem lụi', 'Cơm hến', 'Bánh bèo, nậm y lọc'],
       tip: 'La cocina imperial se hizo en pequeñas porciones y muy bien presentadas: la ciudad es de platos pequeños para probar muchos. Muy picante: pedid «ít cay» (poco picante) si lo preferís.',
       spots: [

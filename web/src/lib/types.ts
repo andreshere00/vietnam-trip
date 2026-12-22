@@ -35,6 +35,7 @@ export interface Hotel {
   out: string;
   /** Euros for the whole room and stay. */
   total: number;
+  est?: number;
   url: string;
 }
 export interface Stay {

@@ -102,7 +102,8 @@ function HotelInfo({ hotel, stay }: { hotel: Hotel; stay: Stay }) {
           </div>
         ))}
       </dl>
-      <p className="mt-1 text-sm text-muted-foreground">Una habitación para {legacy.PAX} personas.</p>
+      <p className="mt-1 text-sm text-muted-foreground">Una habitación para {legacy.PAX} personas.
+        {hotel.est ? ' Precio estimado: comprobadlo en Booking.' : ''}</p>
       {(hotel.in !== stay.in || hotel.out !== stay.out) && (
         <p className="mt-2 font-semibold text-primary">Las fechas de este hotel no coinciden con las del itinerario elegido.</p>
       )}

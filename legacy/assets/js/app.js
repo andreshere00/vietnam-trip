@@ -18,7 +18,7 @@
   /* Habitación doble por noche (€), repartida entre las personas del grupo. El 20 y el 21 no hay noche: el vuelo a Madrid sale a las 2:30 del domingo 21. */
   var LODGE = {
     vie5: { room: 55, n: 'Distrito 1, Ho Chi Minh; noche del 5, con entrada de madrugada' }, sab6: { room: 55, n: 'Distrito 1, Ho Chi Minh' }, dom7: { room: 55, n: 'Distrito 1, Ho Chi Minh' },
-    lun8: { room: 55, n: 'Hội An' }, mar9: { room: 55, n: 'Hội An' }, mie10: { room: 55, n: 'Hội An' }, jue11: { room: 55, n: 'Hội An' },
+    lun8: { room: 55, n: 'Hội An' }, mar9: { room: 55, n: 'Hội An' }, mie10: { room: 55, n: 'Hội An' }, jue11: { room: 45, n: 'Huế' },
     vie12: { room: 45, n: 'Huế' }, sab13: { room: 52, n: 'Old Quarter, Hà Nội' }, dom14: { room: 52, n: 'Old Quarter, Hà Nội' },
     lun15: { room: 50, n: 'hotel en Tam Cốc, Ninh Bình' }, mar16: { room: 200, n: 'cabina doble de crucero con todas las comidas, Hạ Long' },
     mie17: { room: 52, n: 'Old Quarter, Hà Nội' }, jue18: { room: 52, n: 'Old Quarter, Hà Nội' }, vie19: { room: 55, n: 'Distrito 1, Ho Chi Minh; entrada de madrugada' }
@@ -132,7 +132,7 @@
         ['Cena junto al río', '€10–15', 'Terrazas en la calle Bạch Đằng.']
       ],
       sleep: [
-        ['Hotel boutique en Hội An (8–11)', '€45–80 por habitación', 'Cerca del casco antiguo, con bici y desayuno incluidos. Estimado: €55 la noche, 4 noches.'],
+        ['Hotel boutique en Hội An (8–10)', '€45–80 por habitación', 'Cerca del casco antiguo, con bici y desayuno incluidos. Estimado: €55 la noche, 3 noches.'],
         ['Homestay entre arrozales', '€30–50', 'Más tranquilo, a 10–15 min en bici del centro.'],
         ['Resort junto a la playa de An Bàng', '€90–150', 'Más caro; fuera de este presupuesto.']
       ],
@@ -144,11 +144,15 @@
     },
     mar9: {
       trans: [
+        ['Coche con conductor a Mỹ Sơn', '€30–40 por coche', 'Ida y vuelta con espera, unas 4–5 h. Lo organiza el hotel.'],
+        ['Grab ida y vuelta', '€25–35 por coche', 'Más barato, pero a Mỹ Sơn cuesta encontrar vuelta: acordad la espera.'],
+        ['Excursión organizada a Mỹ Sơn', '€10–20 por persona', 'Autobús compartido con salida a las 8:30 y vuelta antes de comer.'],
         ['Bici del hotel', 'Gratis–€1', 'La bici es la mejor opción: el casco antiguo es peatonal en ciertas horas.'],
         ['A pie', 'Gratis', 'Todo el casco cabe en 2 km².'],
         ['Barca por el río', '€3–5', 'Barquero en el muelle; negociad antes de subir.']
       ],
       tick: [
+        ['Santuario de Mỹ Sơn', '~€5', '150.000 ₫; incluye coche eléctrico y espectáculo de danza (varios pases).'],
         ['Entrada al casco antiguo', '~€4', '120.000 ₫; cupones para 5 sitios (casas, salas de asamblea, Puente Cubierto japonés, museo...).'],
         ['Barca de farolillos', '€3–5 por persona', 'Un clásico; en Tết hay más barcas y colas.'],
         ['Taller de linternas o caligrafía', '€5–10', 'Talleres cortos en el casco antiguo.']
@@ -160,6 +164,7 @@
         ['Café de coco', '€1,5', 'Cà phê cốt dừa, helado y cremoso.']
       ],
       tet: [
+        ['Mỹ Sơn abierto', '', 'Suele abrir en Tết con menos visitas guiadas. Id temprano.'],
         ['Faroles y flores', '', 'El casco antiguo se llena de farolillos rojos, ramas de melocotonero y mai amarilla.'],
         ['Tiendas con cola', '', 'Muchos locales cierran mùng 1–3 y reabren con cola.'],
         ['Horario reducido', '', 'Comprobad antes de ir a cenar: algunos locales cierran a las 20:00.']
@@ -167,87 +172,76 @@
     },
     mie10: {
       trans: [
-        ['Coche con conductor (día completo)', '€45–55 por coche', 'Hội An–Mỹ Sơn–Montañas de Mármol–Hội An, unas 5 h con esperas. Lo organiza el hotel. Estimado: €50 por coche.'],
-        ['Grab ida y vuelta', '€25–35 por coche', 'Más barato, pero a Mỹ Sơn cuesta encontrar vuelta: acordad la espera.'],
-        ['Excursión organizada a Mỹ Sơn', '€10–20 por persona', 'Autobús compartido con salida a las 8:30 y vuelta antes de comer.']
+        ['Coche con conductor (ida y vuelta)', '€35–50 por coche', 'Unos 45 km desde Hội An, con espera. Estimado: €40 por coche.'],
+        ['Excursión organizada con traslado', '€35–50 por persona', 'Suele incluir la entrada; horario fijo.']
       ],
       tick: [
-        ['Santuario de Mỹ Sơn', '~€5', '150.000 ₫; incluye coche eléctrico y espectáculo de danza (varios pases).'],
-        ['Montañas de Mármol', '~€2', '40.000 ₫ más ascensor, 15.000 ₫.'],
-        ['Bà Nà Hills (opcional)', '~€30', 'Funicular, Puente Dorado y parque de atracciones; muy concurrido en Tết.']
+        ['Bà Nà Hills', '€30–40 p. p.', 'Teleférico, Puente Dorado y jardines. Comprad antes: en Tết hay colas.']
       ],
       food: [
-        ['Mì Quảng en Đà Nẵng', '€2–4', 'Fideos con cerdo, gambas y cacahuete; el plato de la región.'],
-        ['Bánh tráng cuốn thịt heo', '€4–6', 'Rollitos de cerdo con hojas de arroz y hierbas.'],
-        ['Café frente al mar', '€2–4', 'En Mỹ Khê o en la avenida Võ Nguyên Giáp.']
+        ['Buffet en Bà Nà', '€10–15', 'Dentro del parque; a veces se compra junto con la entrada.'],
+        ['Cena de despedida en Hội An', '€10–18', 'Junto al río; reservad a las 20:00.']
       ],
       tet: [
-        ['Mỹ Sơn abierto', '', 'Suele abrir en Tết con menos visitas guiadas. Id temprano.'],
-        ['Montañas de Mármol', '', 'Muchas familias suben a rezar a las pagodas; tráfico denso a última hora.'],
-        ['Conductor', '', 'Confirmad el precio de Tết con el conductor antes de salir.']
+        ['Colas en el teleférico', '', 'Mùng 5 es festivo: llegad antes de las 9:30.'],
+        ['Niebla y frío arriba', '', 'Llevad una capa de abrigo e impermeable.']
       ]
     },
     jue11: {
       trans: [
-        ['Bici del hotel', 'Gratis–€1', 'A Trà Quế hay 4 km por caminos entre arrozales.'],
-        ['Grab a Cẩm Thanh', '€3–5', '15 min desde el casco antiguo; pedid también la vuelta.'],
-        ['Moto-taxi', '€1–2', 'Para ir y volver de Trà Quế si no queréis pedalear.']
-      ],
-      tick: [
-        ['Aldea de Trà Quế', 'Gratis–€2', 'Entrada libre; se paga el paseo con un agricultor (€2–4).'],
-        ['Clase de cocina', '€20–30 por persona', 'Incluye visita al mercado; reservad con días de antelación.'],
-        ['Barca de cestas en Cẩm Thanh', '€8–15', 'Barcas de bambú entre cocoteros de agua; fijad el precio antes de subir.']
-      ],
-      food: [
-        ['Almuerzo de la clase', 'Incluido', 'Los platos que cocináis vosotros.'],
-        ['Chiringuito en An Bàng', '€8–15', 'Cócteles, mariscos y pizza (muy turístico).'],
-        ['Cena en Hội An', '€10–18', 'Elegid una casa de la calle Phan Chu Trinh o junto al río.']
-      ],
-      tet: [
-        ['Clases de cocina', '', 'Algunas escuelas cierran mùng 1–5; confirmad la reserva.'],
-        ['Playa con calma', '', 'La playa se llena de familias vietnamitas en Tết; reservad tumbonas en un chiringuito si queréis sitio.'],
-        ['Última noche', '', 'Las tiendas reabren: buen día para compras.']
-      ]
-    },
-    vie12: {
-      trans: [
-        ['Coche con conductor', '€55–75 por coche', 'Hội An → Huế con paradas en Hải Vân y Lăng Cô, unas 4 h. Lo organiza el hotel. Estimado: €60 por coche.'],
+        ['Coche con conductor', '€55–75 por coche', 'Hội An → Huế con paradas en las Montañas de Mármol, Hải Vân y Lăng Cô. Estimado: €60 por coche.'],
         ['Tren Đà Nẵng → Huế', '€4–8', 'Se sube en Đà Nẵng: 2,5–3 h con vistas al mar. Hay menos plazas en Tết.'],
         ['Autobús limusina', '€8–12', 'Directo; sale hacia las 8:00 del centro de Hội An.'],
         ['Grab en Huế', '€1–3', 'Trayectos cortos entre hotel, pagoda y cenas.']
       ],
       tick: [
-        ['Pagoda de Thiên Mụ', 'Gratis', 'Abre todo el día; en Tết se llena de peregrinos.'],
-        ['Paso de Hải Vân', 'Gratis', 'La cumbre tiene un puesto de souvenirs. En moto es lo clásico; en coche basta.'],
-        ['Paseo en barco dragón por el río Perfume', '€5–10 por persona', 'Opcional; sale del muelle de Tòa Khâm al atardecer.']
+        ['Montañas de Mármol', '~€2', '40.000 ₫ más ascensor, 15.000 ₫.'],
+        ['Paso de Hải Vân', 'Gratis', 'La cumbre tiene un puesto de souvenirs. En moto es lo clásico; en coche basta.']
       ],
       food: [
         ['Bún bò Huế', '€2–4', 'Sopa picante de ternera y cerdo, el plato de Huế.'],
-        ['Bánh bèo, bánh nậm, bánh lọc', '€3–6', 'Pastelitos de arroz al vapor: las «tapas» de Huế.'],
-        ['Cena imperial (opcional)', '€20–35', 'Menú de platos de la corte con música; reservad y confirmad que abre en Tết.']
+        ['Bánh bèo, bánh nậm, bánh lọc', '€3–6', 'Pastelitos de arroz al vapor: las «tapas» de Huế.']
       ],
       sleep: [
-        ['Hotel 3–4* en Huế (12)', '€35–60 por habitación', 'Zona de Lê Lợi o junto al río. Estimado: €45 la noche.'],
+        ['Hotel 3–4* en Huế (11 y 12)', '€35–60 por habitación', 'Zona de Lê Lợi o junto al río. Estimado: €45 la noche.'],
         ['Boutique junto a la ciudadela', '€45–75', 'Más ambiente, menos transporte.'],
         ['Hotel clásico con jardín', '€80–120', 'Fuera de este presupuesto.']
       ],
       tet: [
         ['Coche con conductor', '', 'Confirmad disponibilidad y tarifa de Tết: los conductores locales tienen vacaciones.'],
+        ['Montañas de Mármol', '', 'Muchas familias suben a rezar a las pagodas; tráfico denso a última hora.']
+      ]
+    },
+    vie12: {
+      trans: [
+        ['Grab en Huế', '€1–3', 'Trayectos cortos entre hotel, pagoda y cenas.'],
+        ['Barco dragón', '€7–10 por persona', 'Del muelle de Tòa Khâm a Thiên Mụ; acordad el precio antes.']
+      ],
+      tick: [
+        ['Ciudadela Imperial (Đại Nội)', '~€7', '200.000 ₫. El combo de 2 días con tres tumbas cuesta unos €18 (530.000 ₫).'],
+        ['Audioguía en español', '€3–5', 'Se alquila en la Ciudadela; vale la pena.'],
+        ['Pagoda de Thiên Mụ', 'Gratis', 'Abre todo el día; en Tết se llena de peregrinos.']
+      ],
+      food: [
+        ['Bún bò Huế o cơm hến', '€2–4', 'Desayuno o almuerzo en cualquier puesto local.'],
+        ['Cà phê muối', '€1', 'Café con crema salada: especialidad de Huế.'],
+        ['Cena imperial (opcional)', '€20–35', 'Menú de platos de la corte con música; reservad y confirmad que abre en Tết.']
+      ],
+      tet: [
         ['Huế en Tết', '', 'Hay canto de ca Huế en el río y ofrendas en pagodas; muchos restaurantes siguen cerrados.'],
         ['Mùng 7', '', 'Se retira el árbol de Tết (cây nêu) en muchas casas y los negocios empiezan a reabrir.']
       ]
     },
     sab13: {
       trans: [
+        ['Coche o Grab a las tumbas', '€15–25 por coche', 'Media jornada entre Thủy Xuân, Tự Đức y Khải Định.'],
         ['Vuelo Huế → Hà Nội', 'Comprado', 'Sale a las 21:55 y llega a las 23:15 (1 h 20 min).'],
         ['Tren nocturno Huế → Hà Nội', '€25–40', 'Cabina cama de 12–14 h; sale por la tarde. Poco práctico para este plan.'],
         ['Grab a Phú Bài', '€10–14 por coche', 'Unos 30 min desde el centro; reservad con tiempo.'],
         ['Nội Bài → Old Quarter', '€10–15 por coche', 'Grab o taxi, unos 45 min con tráfico. También el autobús 86 (€1,5) hasta el lago Hoàn Kiếm.']
       ],
       tick: [
-        ['Ciudadela Imperial (Đại Nội)', '~€7', '200.000 ₫. El combo de 2 días con tres tumbas cuesta unos €18 (530.000 ₫).'],
-        ['Tumba de Khải Định', '~€5', '150.000 ₫ (precio sin combo).'],
-        ['Audioguía en español', '€3–5', 'Se alquila en la Ciudadela; vale la pena.']
+        ['Tumbas de Tự Đức y Khải Định', '~€5 cada una', '150.000 ₫; incluidas si compráis el combo con la Ciudadela.']
       ],
       food: [
         ['Bún bò Huế o cơm hến', '€2–4', 'Desayuno o almuerzo en cualquier puesto local.'],
@@ -522,8 +516,8 @@
     box: [103.5, 110.6, 23.6, 8.5], W: 450,
     stops: [
       { n: 'Ho Chi Minh', lon: 106.7, lat: 10.78, c: 'var(--sur)', lab: [14, 5, 'start'], sub: '6–8 feb · 3 noches' },
-      { n: 'Hội An', lon: 108.33, lat: 15.88, c: 'var(--centro)', lab: [14, 5, 'start'], sub: '8–12 feb · 4 noches' },
-      { n: 'Huế', lon: 107.58, lat: 16.46, c: 'var(--centro)', lab: [-14, 5, 'end'], sub: '12–13 feb · 1 noche' },
+      { n: 'Hội An', lon: 108.33, lat: 15.88, c: 'var(--centro)', lab: [14, 5, 'start'], sub: '8–11 feb · 3 noches' },
+      { n: 'Huế', lon: 107.58, lat: 16.46, c: 'var(--centro)', lab: [-14, 5, 'end'], sub: '11–13 feb · 2 noches' },
       { n: 'Hà Nội', lon: 105.85, lat: 21.03, c: 'var(--norte)', lab: [-14, 5, 'end'], sub: '13–15 feb · 2 noches, y 17–20 feb · 3 noches' },
       { n: 'Ninh Bình', lon: 105.97, lat: 20.25, c: 'var(--norte)', lab: [-14, 5, 'end'], sub: '15–16 feb · 1 noche' },
       { n: 'Bahía de Hạ Long', lon: 107.05, lat: 20.93, c: 'var(--norte)', lab: [12, 22, 'start'], sub: '16–17 feb · 1 noche en crucero' }
@@ -533,7 +527,7 @@
   var STAGES = [
     ['5–6 feb', 'Madrid → Ho Chi Minh', 'intl', 'Vuelo', '18 h 30'],
     ['8 feb', 'Ho Chi Minh → Đà Nẵng → Hội An', 'air', 'Vuelo y coche', '1 h 20 + 45 min'],
-    ['12 feb', 'Hội An → Huế por Hải Vân', 'car', 'Coche', '~4 h'],
+    ['11 feb', 'Hội An → Huế por Hải Vân', 'car', 'Coche', '6–7 h con paradas'],
     ['13 feb', 'Huế → Hà Nội', 'air', 'Vuelo', '1 h 20'],
     ['15 feb', 'Hà Nội → Ninh Bình', 'car', 'Coche', '~2 h'],
     ['16 feb', 'Ninh Bình → bahía de Hạ Long', 'car', 'Coche', '3,5–4,5 h'],
@@ -1327,7 +1321,7 @@
       var ex = A.extras || [], has = function (x) { return ex.indexOf(x) >= 0; }, want = [];
       var w = function (id) { if (ALT_BY[id] && want.indexOf(id) < 0) want.push(id); };
       if (A.tet === 'safe') { w('sab6-tet'); w('dom7-privado'); w('sab6-cena'); if (A.shop === 'none') w('mar9-tet'); }
-      if (A.nature === 'beach' || A.nature === 'both') w('jue11-champan');
+      if (A.nature === 'beach' || A.nature === 'both') w('mie10-champan');
       if (A.nature === 'beach') w('catba');
       if (A.nature === 'mountain' || A.nature === 'both') {
         if (lvl === 'relax') w('maichau');
@@ -1337,13 +1331,13 @@
       if (A.party === 'full') { w('fiesta-sgn'); }
       if (A.shop === 'fan') { w('comp-hoian'); w('comp-hn'); w('comp-sgn'); } else if (A.shop === 'ok') w('comp-hoian');
       if (has('well') || lvl === 'relax') { w('sab6-masaje'); w('dom21-sala'); }
-      if (lvl === 'relax') { if (A.tet !== 'safe') w('sab6-relax'); w('vie12-equipaje'); }
+      if (lvl === 'relax') { if (A.tet !== 'safe') w('sab6-relax'); w('jue11-equipaje'); }
       if (has('food')) { w('dom14-comida'); }
-      if (has('culture')) { w('sab13-tuduc'); w('lun15-baidinh'); w('vie12-dragon'); }
-      if (has('nature')) { w('jue11-champan'); }
-      if (has('show')) { w('dom14-tranvia'); w('vie12-dragon'); }
+      if (has('culture')) { w('lun15-baidinh'); }
+      if (has('nature')) { w('mie10-champan'); }
+      if (has('show')) { w('dom14-tranvia'); }
       w('vie5-esim');
-      var HARD = { hagiang: 1, dalat: 1, 'hue-diario': 1 };
+      var HARD = { hagiang: 1, dalat: 1 };
       want.sort(function (a, b) { return (ALT_BY[a].kind === 'swap' ? 0 : 1) - (ALT_BY[b].kind === 'swap' ? 0 : 1); });
       var old = sel, res = { sel: null, lvl: lvl, picks: [], skipped: [], total: 0 }, perDay = {};
       sel = {};
@@ -1354,7 +1348,7 @@
           else if (delta(a) > cap) why = 'supera el presupuesto elegido (' + sg(delta(a)) + ')';
           else if (a.kind === 'swap' && ALTS.some(function (o) { return o.kind === 'swap' && sel[o.id] && Object.keys(o.days).some(function (d) { return a.days[d]; }); })) why = 'ya hay otra opción esos días';
           else if (a.kind === 'add' && blocked(a)) why = 'no cabe con la escapada elegida';
-          else if (a.kind === 'add' && days.some(function (d) { return (perDay[d] || 0) >= maxDay; }) && id !== 'vie5-esim' && id !== 'dom21-sala' && id !== 'vie12-equipaje') why = 'ya hay otros planes ese día';
+          else if (a.kind === 'add' && days.some(function (d) { return (perDay[d] || 0) >= maxDay; }) && id !== 'vie5-esim' && id !== 'dom21-sala' && id !== 'jue11-equipaje') why = 'ya hay otros planes ese día';
           if (why) { res.skipped.push({ a: a, why: why }); return; }
           sel[id] = 1; res.picks.push(a);
           if (a.kind === 'add') days.forEach(function (d) { perDay[d] = (perDay[d] || 0) + 1; });
@@ -1763,7 +1757,7 @@
       dalat:  { i: 'sunny', ri: 'light_mode', l: 'Templado seco, noches frescas', t: [14, 24], h: 75, r: 'Casi sin lluvia', tip: 'Chaqueta para la mañana y la noche (14 °C).' }
     };
     var ZONE = { sgn: 'sgn', mekong: 'mekong', hoian: 'hoian', hue: 'hue', hanoi: 'hanoi', ninh: 'ninh', halong: 'halong' };
-    var ALTWX = { sapa: 'sapa', hagiang: 'hagiang', maichau: 'maichau', dalat: 'dalat', catba: 'halong', 'mie10-banahills': 'bana' };
+    var ALTWX = { sapa: 'sapa', hagiang: 'hagiang', maichau: 'maichau', dalat: 'dalat', catba: 'halong' };
     var tone = function (z) { var m = z.t[1]; return m >= 30 ? 'hot' : m >= 25 ? 'warm' : m >= 21 ? 'mild' : m >= 13 ? 'cool' : 'cold'; };
     var rng = function (z) { return z.t[0] + '–' + z.t[1] + ' °C'; };
     var ticon = function (z) { return z.t[1] >= 30 ? 'thermostat_arrow_up' : z.t[1] < 20 ? 'thermostat_arrow_down' : 'thermostat'; };
