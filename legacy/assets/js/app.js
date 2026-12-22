@@ -939,18 +939,19 @@
     LMAPS = LMAPS.filter(function (rec) { if (!fig.contains(rec.m.getContainer())) return true; rec.m.remove(); return false; });
     fig.innerHTML = '<figcaption>Vietnam, de sur a norte · ' + ALT_BY[id].title + '</figcaption>';
     OV.stops = overviewBase.stops.slice(0, 7).map(function (x) { return Object.assign({}, x); });
-    OV.stops[4].sub = '13–15 y 19–20 feb'; OV.stops[5].sub = id === 'norte-maichau-bahia' ? '16–18 feb · 2 noches' : '17–19 feb · 2 noches';
+    var ninhOnly = id === 'norte-fansipan-ninh';
+    OV.stops[4].sub = ninhOnly ? '13–15 y 18–19 feb' : '13–15 y 19–20 feb'; OV.stops[5].sub = id === 'norte-maichau-bahia' ? '16–18 feb · 2 noches' : ninhOnly ? '17–18 feb · 1 noche' : '17–19 feb · 2 noches';
     var mai = id === 'norte-maichau-bahia', bay = id !== 'norte-fansipan-ninh';
     OV.stops[6].sub = mai ? '18–19 feb · noche en crucero' : '19 feb · crucero de día';
-    OV.stops.push(mai ? { n:'Mai Châu', lon:105.07, lat:20.67, c:'var(--norte)', lab:[-14,5,'end'], sub:'15–16 feb · valle rural' } : { n:'Sa Pa', lon:103.8438, lat:22.3364, c:'var(--norte)', lab:[14,5,'start'], sub:'15–17 feb · Fansipan' });
+    OV.stops.push(mai ? { n:'Mai Châu', lon:105.07, lat:20.67, c:'var(--norte)', lab:[-14,5,'end'], sub:'15–16 feb · valle rural' } : { n:'Sa Pa', lon:103.8438, lat:22.3364, c:'var(--norte)', lab:[14,5,'start'], sub:'15–16 feb · Fansipan' });
     if (!bay) OV.stops.splice(6, 1);
     var extra = bay ? 7 : 6;
     OV.legs = [[0,1,'air',30],[1,2,'car',0],[2,3,'car',0],[3,4,'air',24],[4,extra,'car',0],[extra,5,'car',0]];
     if (bay) OV.legs.push([5,6,'car',0],[6,4,'car',0]); else OV.legs.push([5,4,'car',0]);
     OV.legs.push([4,0,'air',46]);
-    STAGES = overviewBase.stages.slice(0,5).concat(mai ? [['15 feb','Hà Nội → Mai Châu','car','Coche','3–4 h'],['16 feb','Mai Châu → Ninh Bình','car','Coche','3–4 h']] : [['15 feb','Hà Nội → Sa Pa','car','Coche','5–6 h'],['17 feb','Sa Pa → Ninh Bình','car','Coche','7–8 h']]);
+    STAGES = overviewBase.stages.slice(0,5).concat(mai ? [['15 feb','Hà Nội → Mai Châu','car','Coche','3–4 h'],['16 feb','Mai Châu → Ninh Bình','car','Coche','3–4 h']] : [['15 feb','Hà Nội → Sa Pa','car','Coche','5–6 h'],[ninhOnly ? '16 feb' : '17 feb','Sa Pa → Ninh Bình','car',ninhOnly ? 'Bus cama' : 'Coche',ninhOnly ? '~9 h de noche' : '7–8 h']]);
     if (bay) STAGES = STAGES.concat([[mai ? '18 feb' : '19 feb','Ninh Bình → Hạ Long','car','Coche','3,5–4 h'],[mai ? '19 feb' : '19 feb','Hạ Long → Hà Nội','car','Coche','2,5–3,5 h']]);
-    else STAGES.push(['19 feb','Ninh Bình → Hà Nội','car','Coche','~2 h']);
+    else STAGES.push(['18 feb','Ninh Bình → Hà Nội','car','Coche','~2 h']);
     STAGES = STAGES.concat(overviewBase.stages.slice(-2));
     try { drawOverview(); } catch (e) { if (window.console) console.error(e); }
   }

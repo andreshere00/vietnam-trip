@@ -130,6 +130,7 @@ var VNB = (function () {
     var out = [], cur = null;
     NIGHTS.forEach(function (d, i) {
       var sw = swapFor(d), key = BASE_CITY[d];
+      if (sw && /bus cama/.test(sw.days[d].n)) { cur = null; return; }
       if (sw && sw.days[d].n) key = cityOfN(sw.days[d].n) || key;
       if (cur && cur.key === key && !CITY[key].home) cur.nights++;
       else { cur = { key: key, from: d, nights: 1, alt: sw || null }; out.push(cur); }
@@ -219,9 +220,10 @@ var VNB = (function () {
   ];
   LEGS = LEGS.concat([
     { id:'north-start', ph:['sapa','maichau'], d:'lun15', t:'Hà Nội → Sa Pa o Mai Châu', s:'Lunes 15; según la ruta elegida.', ok:function(){ return !!swapFor('lun15'); }, opts:[{m:'car',n:'Coche privado o minibús',p:'Consultar tarifa',t:'Sa Pa: 5–6 h · Mai Châu: 3–4 h',note:'Confirmad destino, espacio para piernas y equipaje.',buy:[L('Comparar traslados', U.klk('Hanoi Sapa Mai Chau private transfer'))]}]},
-    { id:'north-middle', ph:['trangan','sapa'], d:'mie17', t:'Hacia Ninh Bình', s:'Desde Sa Pa el 17 o desde Mai Châu el 16, según ruta.', ok:function(){return !!swapFor('mie17');}, opts:[{m:'car',n:'Coche privado de puerta a puerta',p:'Consultar tarifa por vehículo',t:'Desde Sa Pa: 7–8 h · Mai Châu: 3–4 h',note:'La fecha depende de la ruta elegida; confirmadla con el conductor.',buy:[L('Sa Pa a Ninh Bình', 'https://viettripvn.com/transfers/sapa-to-ninh-binh-private-car'),L('Mai Châu a Ninh Bình','https://hanoiecotour.com/ninh-binh-to-mai-chau/')]}]},
+    { id:'north-middle', ph:['trangan','sapa'], d:'mie17', t:'Hacia Ninh Bình', s:'Desde Sa Pa el 17 o desde Mai Châu el 16, según ruta.', ok:function(){return !!swapFor('mie17') && !has('norte-fansipan-ninh');}, opts:[{m:'car',n:'Coche privado de puerta a puerta',p:'Consultar tarifa por vehículo',t:'Desde Sa Pa: 7–8 h · Mai Châu: 3–4 h',note:'La fecha depende de la ruta elegida; confirmadla con el conductor.',buy:[L('Sa Pa a Ninh Bình', 'https://viettripvn.com/transfers/sapa-to-ninh-binh-private-car'),L('Mai Châu a Ninh Bình','https://hanoiecotour.com/ninh-binh-to-mai-chau/')]}]},
+    { id:'sapa-ninh', ph:['sapa','trangan'], d:'mar16', t:'Sa Pa → Ninh Bình', s:'Martes 16 por la noche, en bus cama.', ok:function(){return has('norte-fansipan-ninh');}, opts:[{m:'bus',n:'Bus cama nocturno',p:'~13–32 $ p. p. orientativo',t:'~9 h',note:'Salida hacia las 21:00 y llegada hacia las 6:00. Confirmad hora, punto de recogida y que opere en Tết.',buy:[L('12Go', 'https://12go.asia/en/travel/sapa/ninh-binh')],best:1}]},
     { id:'north-bay', ph:['halong','trangan'], d:'jue18', t:'Ninh Bình → Hạ Long → Hà Nội', s:'El 18–19 en crucero nocturno o el 19 en excursión de día.', ok:function(){return has('norte-maichau-bahia') || has('norte-fansipan-bahia');}, opts:[{m:'car',n:'Coche al puerto y regreso a Hà Nội',p:'Consultar tarifa',t:'3,5–4 h + 2,5–3,5 h',note:'Confirmad puerto, horario y conexión con el barco según la ruta.',buy:[L('Traslado al puerto','https://vietnamvacation.com.vn/ninh-binh-to-halong-bay/')]}]},
-    { id:'north-return', ph:['trangan','hanoi'], d:'vie19', t:'Ninh Bình → Hà Nội', s:'Viernes 19, tras la visita de Ninh Bình.', ok:function(){return has('norte-fansipan-ninh');}, opts:[{m:'car',n:'Coche privado',p:'Consultar tarifa',t:'~2 h',note:'Recogida en el hotel o punto de visita con equipaje.',buy:[L('Comparar traslados',U.klk('Ninh Binh Hanoi private car'))]}]}
+    { id:'north-return', ph:['trangan','hanoi'], d:'jue18', t:'Ninh Bình → Hà Nội', s:'Jueves 18, tras la visita de Bích Động.', ok:function(){return has('norte-fansipan-ninh');}, opts:[{m:'car',n:'Coche privado',p:'Consultar tarifa',t:'~2 h',note:'Recogida en el hotel o punto de visita con equipaje.',buy:[L('Comparar traslados',U.klk('Ninh Binh Hanoi private car'))]}]}
   ]);
   /* Vuelos ya comprados: cuentan como reserva hecha. */
   LEGS.forEach(function (l) { if (l.bought) done['leg-' + l.id] = 1; });
@@ -435,7 +437,7 @@ var VNB = (function () {
   var norm = function (t) { return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd'); };
   var ITEM_RULES = [
     [/^Vuelo /, 'leg', ''], [/Aterrizaje/, 'leg', 'aeropuerto sgn'], [/Llegada a (Đà Nẵng|Hà Nội)|Traslado a Hội An/, 'leg', 'aeropuerto de'], [/Llegada a Huế/, 'stay', ''],
-    [/Salida de Hội An|Paso de Hải Vân/, 'leg', 'hue'], [/Salida de Đà Nẵng/, 'leg', 'hoi an'], [/Salida hacia Ninh Bình/, 'leg', 'ninh binh'], [/Salida hacia Hạ Long/, 'leg', 'ha long'],
+    [/Salida de Hội An|Paso de Hải Vân/, 'leg', 'hue'], [/Salida de Đà Nẵng/, 'leg', 'hoi an'], [/Salida hacia Ninh Bình/, 'leg', 'ninh binh'], [/^Bus cama/, 'leg', 'ninh binh'], [/Salida hacia Hạ Long/, 'leg', 'ha long'],
     [/Regreso a Hà Nội/, 'leg', 'hanoi', 1], [/Salida de Hà Nội hacia Sa Pa|Almuerzo y check-in en Sa Pa/, 'leg', 'sa pa', 1],
     [/Cena y traslado al aeropuerto/, 'leg', 'hotel'], [/^Check-in/, 'stay', ''], [/Embarque en el crucero|a bordo/, 'stay', ''],
     [/Củ Chi|río Tiền/, 'ev', 'cu chi'], [/Atardecer en el río Hoài/, 'ev', 'farolillos'], [/Clase de cocina/, 'ev', 'cocina'], [/Ciudadela|Tumba de (Khải Định|Tự Đức)/, 'ev', 'ciudadela'],

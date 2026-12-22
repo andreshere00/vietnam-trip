@@ -41,9 +41,9 @@ const SWAPS: Record<string, Record<string, Shot>> = {
   'norte-fansipan-ninh': {
     lun15: SAPA,
     mar16: FANSIPAN,
-    mie17: TAMCOC,
-    jue18: ['hangmua', 'Vista de Ninh Bình desde el mirador de Hang Múa'],
-    vie19: TAMCOC,
+    mie17: ['hangmua', 'Vista de Ninh Bình desde el mirador de Hang Múa'],
+    jue18: BASE.jue18,
+    vie19: BASE.vie19,
   },
   'mekong-full': { dom7: MEKONG },
   'dom7-privado': { dom7: MEKONG },
