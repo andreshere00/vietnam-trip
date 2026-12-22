@@ -6,19 +6,19 @@ var VN = (function () {
     vie5: ['trans:5', 'note:El billete va en el presupuesto'],
     sab6: ['trans:8', '', 'food:10', 'trans:2', '', 'food:10'],
     dom7: ['act:20', 'note:Entrada incluida en la excursión', 'act:20,note:Balas aparte', 'food:10', 'note:Compras aparte; unos €30–60', 'food:3,trans:4', '', 'act:12', 'food:10'],
-    lun8: ['trans:7', 'fly:60', 'trans:7', '', 'food:6', '', 'trans:2', '', 'food:12'],
+    lun8: ['trans:7', 'fly:30', 'trans:7', '', 'food:6', '', 'trans:2', '', 'food:12'],
     mar9: ['food:4', 'act:4', 'food:8', 'note:Compras aparte', 'act:4', 'food:12'],
     mie10: ['trans:25', 'act:6', 'food:8', 'act:2', 'food:3', 'food:12'],
     jue11: ['act:3', 'act:25', 'act:8,trans:4', 'note:Compras aparte', 'food:15', 'food:12'],
     vie12: ['trans:30', '', 'food:12', '', 'trans:3', 'food:10'],
-    sab13: ['', 'act:7', 'food:8', 'act:5,trans:6', '', 'trans:7', 'fly:55', 'trans:7,food:6', ''],
+    sab13: ['', 'act:7', 'food:8', 'act:5,trans:6', '', 'trans:7', 'fly:30', 'trans:7,food:6', ''],
     dom14: ['act:2', 'act:3,trans:3', 'food:5', 'trans:3', 'food:3', 'act:7', 'food:9'],
     lun15: ['', 'trans:20', '', 'act:9', 'food:9', 'act:4', 'trans:2', 'food:8'],
     mar16: ['trans:42', 'note:Incluido en el crucero', 'note:Incluido en el crucero', 'note:Incluido en el crucero', ''],
     mie17: ['', 'note:Incluido en el crucero', 'trans:8', '', 'food:10'],
     jue18: ['act:2,trans:4', 'food:8,trans:3', 'act:4', 'food:3', 'food:10', 'food:18'],
     vie19: ['act:6,trans:6', 'food:6', 'note:Compras aparte', 'act:15', 'food:15'],
-    sab20: ['trans:7', 'fly:65', 'trans:7,act:3', 'act:10', 'food:8', 'act:2,trans:2', '', 'trans:7'],
+    sab20: ['', '', 'act:3', 'act:10', 'food:8', 'act:2,trans:2', '', 'trans:7'],
     dom21: ['note:El billete va en el presupuesto', 'trans:5']
   };
 
@@ -424,8 +424,6 @@ var VN = (function () {
     { id: 'comp-sgn', kind: 'add', grp: 'Compras', title: 'Compras en el Distrito 1 de Ho Chi Minh', s: 'Centros comerciales y mercados antes de volar.',
       days: { sab20: { ev: [['17:30', 'Compras: Takashimaya, Saigon Square y Đồng Khởi', 'Saigon Square es de regateo (ropa, bolsos, souvenirs); Takashimaya y Vincom, de precio fijo y con aire acondicionado. Las maletas se quedan en la habitación de día.', 'trans:3,note:Compras aparte; unos €30–80']] } } },
 
-    { id: 'fiesta-hn', kind: 'add', grp: 'Salir de fiesta', title: 'Noche de fiesta en el Old Quarter', s: 'Tạ Hiện, calles peatonales y rooftops de Hà Nội.',
-      days: { vie19: { ev: [['21:30', 'Fiesta en Tạ Hiện y en un rooftop del lago', 'El viernes por la noche las calles peatonales del lago Hoàn Kiếm y el Old Quarter se llenan: bia hơi en Tạ Hiện, bares y discotecas, y rooftops con vistas al lago (cócteles €5–9). Los locales cierran hacia la 1:00–2:00. Cuidado: el sábado hay que salir a las 6:45 hacia el aeropuerto (si el jueves 18 volvéis de Sa Pa, llegáis hacia las 20:30 y el viernes ya descansáis).', 'food:15']] } } },
     { id: 'fiesta-sgn', kind: 'add', grp: 'Salir de fiesta', title: 'Última noche en Bùi Viện (Ho Chi Minh)', s: 'La calle de la fiesta de Ho Chi Minh antes del vuelo de madrugada.',
       days: { sab20: { ev: [['20:00', 'Copas y música en Bùi Viện y Phạm Ngũ Lão', 'Calle peatonal con bares, música en directo y comida callejera: la zona de fiesta más animada de la ciudad, con rooftops a 10 min. El vuelo a Madrid sale a las 2:30: salid de la calle hacia las 21:45 para el traslado de las 22:00.', 'food:12']] } } },
 
@@ -657,7 +655,7 @@ var VN = (function () {
     'lun15-tamcoc': { lun15: ['hh2', 'hnb', 'hnb', null, 'hangmua', 'hnb', null] }, 'lun15-baidinh': { lun15: ['baidinh'] }, 'sab13-tuduc': { sab13: ['tuduc'] },
     'hue-diario': { vie12: ['hh', 'haivan', 'daino', null, 'thienmu', 'khaidinh', 'hh', 'hoian'], sab13: ['hh', 'dad', null, 'hh2'] },
     'dom7-privado': { dom7: ['myt', 'ton', null, 'bt', 'hsg', null] },
-    'fiesta-hn': { vie19: ['tahien'] }, 'fiesta-sgn': { sab20: ['buivien'] },
+    'fiesta-sgn': { sab20: ['buivien'] },
     'comp-hoian': { mar9: ['hoian'] }, 'comp-hn': { mie17: ['hh2'] }, 'comp-sgn': { sab20: ['benthanh'] },
     'vie12-dragon': { vie12: ['hhue'] }, 'dom14-comida': { dom14: ['hh2'] }, 'dom14-tranvia': { dom14: ['hh2'] }
   };
@@ -681,26 +679,26 @@ var VN = (function () {
       mar16: day('Fansipan y Sa Pa', 45, 'hotel en Sa Pa', [['8:00','Fansipan en teleférico','Confirmad horario, mantenimiento y visibilidad; en febrero puede hacer frío y haber niebla.','act:32'],['14:00','Sa Pa o aldeas cercanas','Paseo flexible y tiempo para descansar.','food:12']]),
       mie17: day('Sa Pa → Ninh Bình', 50, 'hotel en Tam Cốc, Ninh Bình', [['7:00','Coche privado hacia Ninh Bình','Calculad 7–8 h o más con paradas; confirmad espacio para piernas y equipaje.','trans:105'],['15:30','Llegada a Tam Cốc','Check-in y descanso; paseo corto si quedan fuerzas.','food:12']]),
       jue18: day('Ninh Bình', 50, 'hotel en Tam Cốc, Ninh Bình', [['9:00','Tràng An en barca','Ríos y cuevas entre montañas kársticas; paseo de unas 2–3 h.','act:12'],['15:00','Mirador de Hang Múa','Unos 500 escalones y vistas del valle; alternativa: Bích Động.','act:4'],['19:00','Cena en Tam Cốc','Noche en Ninh Bình.','food:12']]),
-      vie19: day('Ninh Bình → Hạ Long → Hà Nội', 52, 'hotel en Hà Nội', [['6:00','Salida hacia la bahía','Coche al puerto, 3,5–4 h o más; confirmad puerto y embarque.','trans:85'],['11:00','Crucero de día por Hạ Long','Navegación entre islotes; duración y actividades dependen del operador.','act:45'],['17:00','Regreso a Hà Nội','Unas 2,5–3,5 h por carretera; coordinad desembarque, coche y equipaje. Jornada larga.','trans:55']])
+      vie19: day('Ninh Bình → Hạ Long → Ho Chi Minh', 55, 'hotel en Ho Chi Minh', [['6:00','Salida hacia la bahía','Coche al puerto, 3,5–4 h o más; confirmad puerto y embarque.','trans:85'],['11:00','Crucero de día por Hạ Long','Navegación entre islotes; duración y actividades dependen del operador.','act:45'],['16:30','Directo al aeropuerto de Nội Bài','Unas 3 h por carretera con las maletas. No apuréis el desembarco: el vuelo sale a las 22:45.','trans:55'],['22:45','Vuelo Hà Nội → Ho Chi Minh','2 h 10 min. Vuelo ya comprado.','fly:31'],['0:55','Llegada a Ho Chi Minh y traslado al hotel','Sábado 20 de madrugada; avisad al hotel de la hora de llegada.','trans:7']])
     }),
     north('norte-maichau-bahia', '2 · Mai Châu y Hạ Long', 'Valle rural, Ninh Bình y una noche en crucero: la opción recomendada por su equilibrio.', ['maichau-3', 'trangan', 'hangmua', 'halong-3'], {
       lun15: day('Hà Nội → Mai Châu', 45, 'hotel en Mai Châu', [['8:00','Hà Nội → Mai Châu','Coche por el valle y el paso de Thung Khe, unas 3–4 h.','trans:50'],['13:00','Aldeas y bicicleta por el valle','Paseo entre aldeas y campos; el aspecto de los arrozales depende de la estación.','act:4']]),
       mar16: day('Mai Châu → Ninh Bình', 50, 'hotel en Tam Cốc, Ninh Bình', [['9:00','Mañana en Mai Châu','Desayuno y paseo tranquilo por el valle.','food:8'],['12:00','Coche directo a Ninh Bình','Aproximadamente 3–4 h; confirmad recogida, equipaje y precio.','trans:65'],['16:30','Llegada y descanso en Tam Cốc','Paseo corto si apetece.','food:10']]),
       mie17: day('Ninh Bình', 50, 'hotel en Tam Cốc, Ninh Bình', [['9:00','Tràng An en barca','Paseo de 2–3 h entre karst y cuevas.','act:12'],['15:00','Hang Múa y Tam Cốc','Mirador de unos 500 escalones o visita tranquila a Bích Động.','act:4'],['19:00','Cena en Tam Cốc','Descanso antes del crucero.','food:12']]),
       jue18: day('Ninh Bình → Hạ Long', 200, 'cabina de crucero Hạ Long', [['6:00','Salida al puerto','Calculad 3,5–4 h más margen. Confirmad puerto y hora límite de embarque.','trans:85'],['11:00','Embarque y crucero por la bahía','Almuerzo, paisaje kárstico y actividades según el barco.','note:Comidas según operador'],['19:00','Cena y noche a bordo','Confirmad itinerario, equipaje y política de cancelación.','note:Según crucero']]),
-      vie19: day('Hạ Long → Hà Nội', 52, 'hotel en Hà Nội', [['10:30','Desembarque','Hora orientativa; confirmadla con el crucero.',''],['12:00','Regreso a Hà Nội','Unas 2,5–3,5 h; tarde libre en el Old Quarter.','trans:55'],['19:00','Cena en Hà Nội','Noche en la capital antes del vuelo interno.','food:12']])
+      vie19: day('Hạ Long → Hà Nội → Ho Chi Minh', 55, 'hotel en Ho Chi Minh', [['10:30','Desembarque','Hora orientativa; confirmadla con el crucero.',''],['12:00','Regreso a Hà Nội','Unas 2,5–3,5 h; tarde libre en el Old Quarter, con las maletas en consigna.','trans:55'],['18:30','Cena en Hà Nội','Temprana, antes de recoger las maletas.','food:12'],['20:15','Traslado al aeropuerto de Nội Bài','45–60 min con las maletas; llegad con 2 h de margen.','trans:7'],['22:45','Vuelo Hà Nội → Ho Chi Minh','2 h 10 min. Vuelo ya comprado.','fly:31'],['0:55','Llegada a Ho Chi Minh y traslado al hotel','Sábado 20 de madrugada; avisad al hotel de la hora de llegada.','trans:7']])
     }, true),
     north('norte-fansipan-ninh', '3 · Fansipan y Ninh Bình', 'Sin Hạ Long: Sa Pa y Fansipan, dos días para Ninh Bình y regreso tranquilo a Hà Nội.', ['fansipan-2', 'sapa', 'trangan', 'hangmua'], {
       lun15: day('Hà Nội → Sa Pa', 45, 'hotel en Sa Pa', [['7:00','Hà Nội → Sa Pa','Coche o minibús, aproximadamente 5–6 h.','trans:45'],['14:00','Paseo por Sa Pa','Aldeas, paisaje y descanso.','food:10']]),
       mar16: day('Fansipan y Sa Pa', 45, 'hotel en Sa Pa', [['8:00','Fansipan en teleférico','Confirmad horarios y mantenimiento; flexibilidad por niebla o viento.','act:32'],['14:00','Paseo por el valle','Tarde flexible por Sa Pa o alguna aldea cercana.','food:12']]),
       mie17: day('Sa Pa → Ninh Bình', 50, 'hotel en Tam Cốc, Ninh Bình', [['7:00','Coche privado a Ninh Bình','Aproximadamente 7–8 h o más con paradas; confirmad vehículo y espacio para el grupo.','trans:105'],['15:30','Llegada a Tam Cốc','Check-in y descanso.','food:12']]),
       jue18: day('Ninh Bình', 50, 'hotel en Tam Cốc, Ninh Bình', [['9:00','Tràng An en barca','Cuevas y ríos entre karst.','act:12'],['15:00','Hang Múa','Mirador accesible tras unos 500 escalones; Bích Động es una alternativa más tranquila.','act:4']]),
-      vie19: day('Ninh Bình → Hà Nội', 52, 'hotel en Hà Nội', [['9:00','Tam Cốc, Bích Động o Hoa Lư','Mañana libre para profundizar en el paisaje y patrimonio.','act:5'],['13:00','Regreso a Hà Nội','Alrededor de 2 h por carretera.','trans:40'],['17:00','Tarde en el Old Quarter','Cena y descanso antes del vuelo interno.','food:12']])
+      vie19: day('Ninh Bình → Hà Nội → Ho Chi Minh', 55, 'hotel en Ho Chi Minh', [['9:00','Tam Cốc, Bích Động o Hoa Lư','Mañana libre para profundizar en el paisaje y patrimonio.','act:5'],['13:00','Regreso a Hà Nội','Alrededor de 2 h por carretera.','trans:40'],['17:00','Tarde en el Old Quarter','Cena temprana antes del vuelo, con las maletas en consigna.','food:12'],['20:15','Traslado al aeropuerto de Nội Bài','45–60 min con las maletas; llegad con 2 h de margen.','trans:7'],['22:45','Vuelo Hà Nội → Ho Chi Minh','2 h 10 min. Vuelo ya comprado.','fly:31'],['0:55','Llegada a Ho Chi Minh y traslado al hotel','Sábado 20 de madrugada; avisad al hotel de la hora de llegada.','trans:7']])
     })
   );
-  AG['norte-fansipan-bahia'] = {lun15:['hh2','sapa'],mar16:['fansipan','sapa'],mie17:['sapa','hnb'],jue18:['trangan','hangmua','hnb'],vie19:['hnb','hl','hh2']};
-  AG['norte-maichau-bahia'] = {lun15:['hh2','mc'],mar16:['mc','hnb','hnb'],mie17:['trangan','hangmua','hnb'],jue18:['hnb','hl','hl'],vie19:['hl','hh2','hh2']};
-  AG['norte-fansipan-ninh'] = {lun15:['hh2','sapa'],mar16:['fansipan','sapa'],mie17:['sapa','hnb'],jue18:['trangan','hangmua'],vie19:['tamcoc','hh2','hh2']};
+  AG['norte-fansipan-bahia'] = {lun15:['hh2','sapa'],mar16:['fansipan','sapa'],mie17:['sapa','hnb'],jue18:['trangan','hangmua','hnb'],vie19:['hnb','hl',null,null,'sgn']};
+  AG['norte-maichau-bahia'] = {lun15:['hh2','mc'],mar16:['mc','hnb','hnb'],mie17:['trangan','hangmua','hnb'],jue18:['hnb','hl','hl'],vie19:['hl','hh2','hh2',null,null,'sgn']};
+  AG['norte-fansipan-ninh'] = {lun15:['hh2','sapa'],mar16:['fansipan','sapa'],mie17:['sapa','hnb'],jue18:['trangan','hangmua'],vie19:['tamcoc','hh2','hh2',null,null,'sgn']};
 
   /* Fotos de una alternativa: las de su campo img o, si no lo tiene, las de los lugares de sus eventos (AG),
      sin aeropuertos ni hoteles; devuelve claves de assets/img */

@@ -130,6 +130,7 @@ function StayCard({ stay }: { stay: Stay }) {
       title={c.name}
       meta={`Entrada ${tripDate(dayNumber(stay.from))} · salida el ${out} · ${plural(stay.nights, 'noche', 'noches')}`}
     >
+      {stay.from === 'vie19' && <p className="mb-2 font-semibold">Reservad la noche del 19: aterrizáis a las 0:55 del sábado.</p>}
       {stay.from === 'vie5' && <p className="mb-2 font-semibold">Reservad desde la noche del 5: aterrizáis a la 1:10 del sábado.</p>}
       {stay.hotel && <HotelInfo hotel={stay.hotel} stay={stay} />}
       <p className="max-w-[68ch]">{c.tip}</p>
@@ -181,6 +182,26 @@ function StayCard({ stay }: { stay: Stay }) {
 function LegCard({ leg }: { leg: Leg }) {
   const best = leg.opts.find((o) => o.best) ?? leg.opts.find((o) => o.sel) ?? leg.opts[0];
   const buy = best.buy.find((l) => l.best) ?? best.buy[0];
+  if (leg.bought) {
+    const times = [
+      ['Salida', leg.bought.dep],
+      ['Llegada', leg.bought.arr],
+      ['Duración', leg.bought.dur],
+    ];
+    return (
+      <Booking id={leg.stuff} title={leg.t} meta={leg.d ? day(leg.d) : leg.s} doneLabel="Comprado">
+        <dl className="grid grid-cols-3 gap-x-6">
+          {times.map(([label, value]) => (
+            <div key={label} className="flex flex-col-reverse justify-end">
+              <dt className="text-sm text-muted-foreground">{label}</dt>
+              <dd className="font-serif text-2xl tabular-nums">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-2 text-sm text-muted-foreground">Los tres vuelos internos: {eur(91)} por persona, {eur(91 * legacy.PAX)} en total.</p>
+      </Booking>
+    );
+  }
   return (
     <Booking id={leg.stuff} title={leg.t} meta={leg.d ? `${day(leg.d)} · ${leg.s}` : leg.s}>
       <p>

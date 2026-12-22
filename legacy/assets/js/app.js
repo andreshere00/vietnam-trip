@@ -21,7 +21,7 @@
     lun8: { room: 55, n: 'Hội An' }, mar9: { room: 55, n: 'Hội An' }, mie10: { room: 55, n: 'Hội An' }, jue11: { room: 55, n: 'Hội An' },
     vie12: { room: 45, n: 'Huế' }, sab13: { room: 52, n: 'Old Quarter, Hà Nội' }, dom14: { room: 52, n: 'Old Quarter, Hà Nội' },
     lun15: { room: 50, n: 'hotel en Tam Cốc, Ninh Bình' }, mar16: { room: 200, n: 'cabina doble de crucero con todas las comidas, Hạ Long' },
-    mie17: { room: 52, n: 'Old Quarter, Hà Nội' }, jue18: { room: 52, n: 'Old Quarter, Hà Nội' }, vie19: { room: 52, n: 'Old Quarter, Hà Nội' }
+    mie17: { room: 52, n: 'Old Quarter, Hà Nội' }, jue18: { room: 52, n: 'Old Quarter, Hà Nội' }, vie19: { room: 55, n: 'Distrito 1, Ho Chi Minh; entrada de madrugada' }
   };
   var NOLODGE = { sab20: 'Sin alojamiento: el vuelo a Madrid sale a las 2:30 del domingo 21.', dom21: 'Sin alojamiento: de vuelta en casa.' };
   var eur = function (n) { return '€' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
@@ -239,7 +239,7 @@
     },
     sab13: {
       trans: [
-        ['Vuelo Huế → Hà Nội', '€40–75 por persona', 'Vietnam Airlines y Vietjet; 1 h 15 min. En Tết las tarifas suben: reservad con meses de antelación. Estimado: €55.'],
+        ['Vuelo Huế → Hà Nội', 'Comprado', 'Sale a las 21:55 y llega a las 23:15 (1 h 20 min).'],
         ['Tren nocturno Huế → Hà Nội', '€25–40', 'Cabina cama de 12–14 h; sale por la tarde. Poco práctico para este plan.'],
         ['Grab a Phú Bài', '€10–14 por coche', 'Unos 30 min desde el centro; reservad con tiempo.'],
         ['Nội Bài → Old Quarter', '€10–15 por coche', 'Grab o taxi, unos 45 min con tráfico. También el autobús 86 (€1,5) hasta el lago Hoàn Kiếm.']
@@ -396,6 +396,8 @@
     },
     vie19: {
       trans: [
+        ['Vuelo HAN → SGN', 'Comprado', 'Sale a las 22:45 y llega el sábado a las 0:55 (2 h 10 min).'],
+        ['Grab a Nội Bài', '€10–15 por coche', '45–60 min; salid hacia las 20:15.'],
         ['Grab coche a Bát Tràng', '€5–7 por trayecto', 'Unos 30 min; pedid ida y vuelta.'],
         ['Autobús 47', '€0,5', 'Desde el lago Hoàn Kiếm; 45 min, a veces pasa lleno.'],
         ['Grab moto', '€2–4', 'Más rápido con el tráfico.']
@@ -418,9 +420,6 @@
     },
     sab20: {
       trans: [
-        ['Grab a Nội Bài', '€10–15 por coche', '45–60 min; reservad con un día de antelación.'],
-        ['Vuelo HAN → SGN', '€50–90 por persona', 'Vietnam Airlines o Vietjet; los vuelos de mañana (7–10 h) dan margen. Equipaje facturado aparte en low-cost. Estimado: €65.'],
-        ['Grab SGN → centro', '€7–10 por coche', '25–35 min; el tráfico de Tết sigue denso.'],
         ['Consigna de equipaje', '€3–5', 'En el aeropuerto o en un hotel del centro.']
       ],
       tick: [
@@ -435,7 +434,6 @@
       ],
       tet: [
         ['Rằm tháng Giêng', '', 'El 20 de febrero es el día 15 del año lunar, la primera luna llena: las pagodas se llenan de fieles.'],
-        ['Margen de seguridad', '', 'Un vuelo interno el mismo día de la salida internacional es arriesgado: coged el más temprano.'],
         ['Fin de Tết', '', 'Las calles recuperan el ritmo normal.']
       ]
     },
@@ -536,11 +534,11 @@
     ['5–6 feb', 'Madrid → Ho Chi Minh', 'intl', 'Vuelo', '18 h 30'],
     ['8 feb', 'Ho Chi Minh → Đà Nẵng → Hội An', 'air', 'Vuelo y coche', '1 h 20 + 45 min'],
     ['12 feb', 'Hội An → Huế por Hải Vân', 'car', 'Coche', '~4 h'],
-    ['13 feb', 'Huế → Hà Nội', 'air', 'Vuelo', '1 h 15'],
+    ['13 feb', 'Huế → Hà Nội', 'air', 'Vuelo', '1 h 20'],
     ['15 feb', 'Hà Nội → Ninh Bình', 'car', 'Coche', '~2 h'],
     ['16 feb', 'Ninh Bình → bahía de Hạ Long', 'car', 'Coche', '3,5–4,5 h'],
     ['17 feb', 'Hạ Long → Hà Nội', 'car', 'Shuttle', '~3 h'],
-    ['20 feb', 'Hà Nội → Ho Chi Minh', 'air', 'Vuelo', '2 h 10'],
+    ['19 feb', 'Hà Nội → Ho Chi Minh', 'air', 'Vuelo', '2 h 10'],
     ['21 feb', 'Ho Chi Minh → Madrid', 'intl', 'Vuelo', '24 h']
   ];
 
@@ -1336,7 +1334,7 @@
         else if (lvl === 'full' && A.nature === 'mountain') { w('hagiang'); w('sapa'); } else w('sapa');
         if (lvl === 'full') w('dalat');
       }
-      if (A.party === 'full') { w('fiesta-hn'); w('fiesta-sgn'); } else if (A.party === 'some') { w('fiesta-hn'); }
+      if (A.party === 'full') { w('fiesta-sgn'); }
       if (A.shop === 'fan') { w('comp-hoian'); w('comp-hn'); w('comp-sgn'); } else if (A.shop === 'ok') w('comp-hoian');
       if (has('well') || lvl === 'relax') { w('sab6-masaje'); w('dom21-sala'); }
       if (lvl === 'relax') { if (A.tet !== 'safe') w('sab6-relax'); w('vie12-equipaje'); }

@@ -16,8 +16,8 @@ import { budget, isBooked, legacy, setBooked } from '@/lib/trip';
 const FLIGHTS = [
   { title: 'Madrid → Ho Chi Minh', day: 'vie5', time: '0:40', note: '18\u00a0h 30, con escala' },
   { title: 'Ho Chi Minh → Đà Nẵng', day: 'lun8', time: '8:00', note: '1\u00a0h 20', leg: 'sgn-dad' },
-  { title: 'Huế → Hà Nội', day: 'sab13', time: '19:00', note: '1\u00a0h 15', leg: 'hue-han' },
-  { title: 'Hà Nội → Ho Chi Minh', day: 'sab20', time: '9:00', note: '2\u00a0h 10', leg: 'han-sgn' },
+  { title: 'Huế → Hà Nội', day: 'sab13', time: '21:55', note: '1\u00a0h 20', leg: 'hue-han' },
+  { title: 'Hà Nội → Ho Chi Minh', day: 'vie19', time: '22:45', note: '2\u00a0h 10', leg: 'han-sgn' },
   { title: 'Ho Chi Minh → Madrid', day: 'dom21', time: '2:30', note: '24\u00a0h' },
 ];
 
@@ -107,7 +107,7 @@ export function Inicio() {
                   <p className="md:justify-self-end">
                     <Badge variant={done ? 'done' : 'pending'}>
                       {done ? <Check aria-hidden /> : <CircleAlert aria-hidden />}
-                      {!leg ? 'Comprado' : done ? 'Reservado' : 'Pendiente'}
+                      {!leg || leg.bought ? 'Comprado' : done ? 'Reservado' : 'Pendiente'}
                     </Badge>
                   </p>
                 </li>

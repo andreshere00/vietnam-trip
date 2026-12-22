@@ -116,7 +116,7 @@ var VNB = (function () {
     { k: 'mid', n: 'Medio (4★)', d: 'Cabina amplia con ventana, más actividades y mejor cocina.', pp: [145, 190], typ: 165 },
     { k: 'sup', n: 'Superior (5★)', d: 'Cabina con balcón, spa y menú de varios platos. Los de gama alta son los más tranquilos.', pp: [230, 320], typ: 275 }
   ];
-  var BASE_CITY = { vie5: 'hcm', sab6: 'hcm', dom7: 'hcm', lun8: 'hoian', mar9: 'hoian', mie10: 'hoian', jue11: 'hoian', vie12: 'hue', sab13: 'hanoi', dom14: 'hanoi', lun15: 'ninh', mar16: 'cruise', mie17: 'hanoi', jue18: 'hanoi', vie19: 'hanoi' };
+  var BASE_CITY = { vie5: 'hcm', sab6: 'hcm', dom7: 'hcm', lun8: 'hoian', mar9: 'hoian', mie10: 'hoian', jue11: 'hoian', vie12: 'hue', sab13: 'hanoi', dom14: 'hanoi', lun15: 'ninh', mar16: 'cruise', mie17: 'hanoi', jue18: 'hanoi', vie19: 'hcm' };
   var NIGHTS = ORDER.slice(0, 15);
   var cityOfN = function (n) {
     var m = [[/crucero/i, 'cruise'], [/Sa Pa/, 'sapa'], [/Mai Châu/, 'maichau'], [/Hà Giang/, 'hagiang'], [/Đồng Văn/, 'dongvan'], [/Du Già/, 'duga'], [/Tam Cốc|Ninh/, 'ninh'], [/Hội An/, 'hoian'], [/Huế/, 'hue'], [/Hà Nội/, 'hanoi'], [/Ho Chi Minh/, 'hcm']];
@@ -133,7 +133,7 @@ var VNB = (function () {
       cur.last = d;
       cur.nextN = dnum(d) + 1;
     });
-    out.forEach(function (s) { s.c = CITY[s.key]; s.hotel = HOTELS[s.key]; s.in = iso(s.from); s.out = isoN(s.nextN); s.id = 'stay-' + s.key + '-' + s.from; s.first = s.from === 'vie5'; });
+    out.forEach(function (s) { s.c = CITY[s.key]; s.hotel = HOTELS[s.key] && HOTELS[s.key].in === s.in ? HOTELS[s.key] : null; s.in = iso(s.from); s.out = isoN(s.nextN); s.id = 'stay-' + s.key + '-' + s.from; s.first = s.from === 'vie5'; });
     return out;
   };
   var bkLink = function (s, t) { return U.bk(s.c.ss, s.in, s.out, t.min, t.max); };
@@ -153,7 +153,7 @@ var VNB = (function () {
       { m: 'taxi', n: 'Taxi Vinasun o Mai Linh', p: '€8–12', t: '25–40 min', note: 'Cola oficial a la salida y taxímetro. Evitad a quien os aborda dentro.', buy: [L('Vinasun', 'https://www.vinasun.com.vn/')] },
       { m: 'car', n: 'Recogida reservada con cartel', p: '€12–20', t: '25–40 min', note: 'Os esperan con vuestro nombre aunque el vuelo se retrase. Cómodo a esa hora; pedidlo al hotel o en Klook.', buy: [L('Klook (traslados)', U.klk('Ho Chi Minh airport transfer'))] }
     ] },
-    { id: 'sgn-dad', ph: ['mykhe', 'nguhanhson'], d: 'lun8', t: 'Vuelo Ho Chi Minh → Đà Nẵng', s: 'Lunes 8 de febrero, a las 8:00 (llegada a las 9:20).', ok: function () { return true; }, flightOpts: ['SGN', 'DAD', 'lun8', ['€35–80 p. p.', '€70–120 p. p.'], '1 h 20'] },
+    { id: 'sgn-dad', ph: ['mykhe', 'nguhanhson'], d: 'lun8', t: 'Vuelo Ho Chi Minh → Đà Nẵng', s: 'Lunes 8 de febrero, a las 8:00 (llegada a las 9:20).', ok: function () { return true; }, bought: { dep: '8:00', arr: '9:20', dur: '1 h 20 min' }, opts: [{ m: 'flight', best: 1, n: 'Vuelo ya comprado', p: '91 € p. p. los tres vuelos', t: '1 h 20 min', buy: [] }] },
     { id: 'dad-hoian', ph: ['hoian', 'cuadai'], d: 'lun8', t: 'Aeropuerto de Đà Nẵng → Hội An', s: '30 km por la costa.', ok: function () { return true; }, opts: [
       { m: 'taxi', n: 'Grab (coche)', p: '€10–15', t: '45 min', note: 'El punto de recogida está fuera de llegadas. Sin recargo salvo hora punta.', buy: [GRAB], best: 1 },
       { m: 'car', n: 'Traslado reservado o del hotel', p: '€14–20', t: '45 min', note: 'Precio cerrado y conductor esperando. Pedidlo al hotel al reservar.', buy: [L('Klook (traslados)', U.klk('Da Nang airport to Hoi An transfer'))] },
@@ -164,7 +164,7 @@ var VNB = (function () {
       { m: 'train', n: 'Tren Đà Nẵng → Huế', alt: 'vie12-tren', p: '€5–15 p. p.', t: '2 h 30', note: 'Tramo panorámico de la costa; hay que llegar a la estación de Đà Nẵng (~45 min desde Hội An). Con Tết, comprad pronto.', buy: [RAIL, VXR, L('12Go', U.go12('da-nang', 'hue'))], rail: 'vie12' },
       { m: 'bus', n: 'Minibús o autobús turístico', p: '€7–12 p. p.', t: '4–5 h', note: 'Lo más barato, con recogida en el hotel; poco margen para paradas y a veces con retrasos.', buy: [L('12Go', U.go12('hoi-an', 'hue')), VXR] }
     ] },
-    { id: 'hue-han', ph: ['hoankiem', 'hanoi'], d: 'sab13', t: 'Vuelo Huế → Hà Nội', s: 'Sábado 13 de febrero, por la tarde.', ok: function () { return !has('hue-diario'); }, flightOpts: ['HUI', 'HAN', 'sab13', ['€35–70 p. p.', '€65–110 p. p.'], '1 h 15'] },
+    { id: 'hue-han', ph: ['hoankiem', 'hanoi'], d: 'sab13', t: 'Vuelo Huế → Hà Nội', s: 'Sábado 13 de febrero, a las 21:55 (llegada a las 23:15).', ok: function () { return !has('hue-diario'); }, bought: { dep: '21:55', arr: '23:15', dur: '1 h 20 min' }, opts: [{ m: 'flight', best: 1, n: 'Vuelo ya comprado', p: '91 € p. p. los tres vuelos', t: '1 h 20 min', buy: [] }] },
     { id: 'dad-han', ph: ['hoankiem', 'hanoi'], d: 'sab13', t: 'Vuelo Đà Nẵng → Hà Nội', s: 'Con «Huế en un día»: salís desde Hội An.', ok: function () { return has('hue-diario'); }, flightOpts: ['DAD', 'HAN', 'sab13', ['€35–75 p. p.', '€65–110 p. p.'], '1 h 20'] },
     { id: 'han-ninh', ph: ['trangan', 'tamcoc'], d: 'lun15', t: 'Hà Nội → Ninh Bình', s: 'Lunes 15 de febrero, ~2 h.', ok: function () { return !swapFor('lun15'); }, opts: [
       { m: 'train', n: 'Tren Hà Nội → Ninh Bình', p: '€6–12 p. p.', t: '2 h – 2 h 30', note: 'Estación de Hà Nội, al oeste del Old Quarter. Sin atascos, pero con maletas hay que ir a la estación en los dos extremos.', buy: [RAIL, VXR, L('12Go', U.go12('hanoi', 'ninh-binh'))], rail: 'lun15' },
@@ -203,7 +203,7 @@ var VNB = (function () {
       { m: 'bus', n: 'Autobús + ferry (12Go)', p: '€15–25 p. p.', t: '4–5 h', note: 'Más barato, con varios cambios. Dejad margen antes del embarque del crucero.', buy: [L('12Go', U.go12('hanoi', 'cat-ba')), VXR] }
     ] },
     { id: 'sgn-dlat', ph: ['dalat', 'datanla'], d: 'dom7', t: 'Vuelos Ho Chi Minh ↔ Đà Lạt', s: 'Excursión en el día, ida a las ~7:30 y vuelta a las ~17:30.', ok: function () { return has('dalat'); }, flightOpts: ['SGN', 'DLI', 'dom7', ['€25–55 p. p. por tramo', '€55–90 p. p. por tramo'], '1 h'] },
-    { id: 'han-sgn', ph: ['saigonriver', 'benthanh'], d: 'sab20', t: 'Vuelo Hà Nội → Ho Chi Minh', s: 'Sábado 20, salida a las 9:00 para tener margen antes del vuelo a Madrid.', ok: function () { return true; }, flightOpts: ['HAN', 'SGN', 'sab20', ['€40–90 p. p.', '€80–130 p. p.'], '2 h 10', 'Suele ser la más barata. Con el vuelo a Madrid de madrugada, no dejéis este tramo para la tarde.', 'La opción más segura para no perder el vuelo largo: a veces reembolsable o cambiable.'] },
+    { id: 'han-sgn', ph: ['saigonriver', 'benthanh'], d: 'vie19', t: 'Vuelo Hà Nội → Ho Chi Minh', s: 'Viernes 19 de febrero, a las 22:45 (llegada el sábado 20 a las 0:55).', ok: function () { return true; }, bought: { dep: '22:45', arr: '0:55', dur: '2 h 10 min' }, opts: [{ m: 'flight', best: 1, n: 'Vuelo ya comprado', p: '91 € p. p. los tres vuelos', t: '2 h 10 min', buy: [] }] },
     { id: 'dep', ph: ['nguyenhue', 'saigonriver'], d: 'sab20', t: 'Hotel → aeropuerto SGN para el vuelo a Madrid', s: 'Salida hacia las 22:00 (vuelo a las 2:30).', ok: function () { return true; }, opts: [
       { m: 'taxi', n: 'Grab (coche)', p: '€7–10', t: '25–40 min', note: 'Pedid a las 22:00 desde el hotel; con tráfico ligero a esa hora.', buy: [GRAB], best: 1 },
       { m: 'taxi', n: 'Taxi Vinasun o Mai Linh', p: '€8–12', t: '25–40 min', note: 'Pedidlo desde el hotel, que lo llama y confirma el precio.', buy: [L('Vinasun', 'https://www.vinasun.com.vn/')] }
@@ -220,6 +220,8 @@ var VNB = (function () {
     { id:'north-bay', ph:['halong','trangan'], d:'jue18', t:'Ninh Bình → Hạ Long → Hà Nội', s:'El 18–19 en crucero nocturno o el 19 en excursión de día.', ok:function(){return has('norte-maichau-bahia') || has('norte-fansipan-bahia');}, opts:[{m:'car',n:'Coche al puerto y regreso a Hà Nội',p:'Consultar tarifa',t:'3,5–4 h + 2,5–3,5 h',note:'Confirmad puerto, horario y conexión con el barco según la ruta.',buy:[L('Traslado al puerto','https://vietnamvacation.com.vn/ninh-binh-to-halong-bay/')]}]},
     { id:'north-return', ph:['trangan','hanoi'], d:'vie19', t:'Ninh Bình → Hà Nội', s:'Viernes 19, tras la visita de Ninh Bình.', ok:function(){return has('norte-fansipan-ninh');}, opts:[{m:'car',n:'Coche privado',p:'Consultar tarifa',t:'~2 h',note:'Recogida en el hotel o punto de visita con equipaje.',buy:[L('Comparar traslados',U.klk('Ninh Binh Hanoi private car'))]}]}
   ]);
+  /* Vuelos ya comprados: cuentan como reserva hecha. */
+  LEGS.forEach(function (l) { if (l.bought) done['leg-' + l.id] = 1; });
   var legs = function () {
     return LEGS.filter(function (l) { return l.ok(); }).map(function (l) {
       var o = {}; for (var k in l) o[k] = l[k];

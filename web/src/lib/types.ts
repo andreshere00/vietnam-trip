@@ -67,6 +67,8 @@ export interface Leg {
   ph?: string[];
   stuff: string;
   opts: LegOption[];
+  /** Set when the flight is already paid for. */
+  bought?: { dep: string; arr: string; dur: string };
 }
 export interface TripEvent {
   id: string;
