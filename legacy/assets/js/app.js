@@ -934,7 +934,7 @@
   var overviewChoice = null;
   function syncOverview() {
     var fig = $id('ovMap'); if (!fig) return;
-    var id = sel['norte-fansipan-bahia'] ? 'norte-fansipan-bahia' : sel['norte-fansipan-ninh'] ? 'norte-fansipan-ninh' : 'norte-maichau-bahia';
+    var id = sel['norte-fansipan-bahia'] ? 'norte-fansipan-bahia' : sel['norte-fansipan-ninh'] ? 'norte-fansipan-ninh' : sel['norte-maichau-bahia'] ? 'norte-maichau-bahia' : 'norte-fansipan-ninh';
     if (overviewChoice === id) return; overviewChoice = id;
     LMAPS = LMAPS.filter(function (rec) { if (!fig.contains(rec.m.getContainer())) return true; rec.m.remove(); return false; });
     fig.innerHTML = '<figcaption>Vietnam, de sur a norte · ' + ALT_BY[id].title + '</figcaption>';
@@ -1167,7 +1167,7 @@
   var setDefaults = function () { sel = {}; ALTS.forEach(function (a) { if (a.pref) sel[a.id] = 1; }); };
   setDefaults();
   try { var raw = localStorage.getItem(SK); if (raw !== null) { sel = {}; (JSON.parse(raw) || []).forEach(function (id) { if (ALT_BY[id]) sel[id] = 1; }); } } catch (e) {}
-  if (!ALTS.some(function (a) { return a.north && sel[a.id]; })) sel['norte-maichau-bahia'] = 1;
+  if (!ALTS.some(function (a) { return a.north && sel[a.id]; })) sel['norte-fansipan-ninh'] = 1;
   var swapFor = function (d) {
     for (var i = 0; i < ALTS.length; i++) if (ALTS[i].kind === 'swap' && sel[ALTS[i].id] && ALTS[i].days[d]) return ALTS[i];
     return null;

@@ -43,7 +43,7 @@ function readSelection(): Set<string> {
     /* private mode or corrupt value: fall back to the default plan */
   }
   const set = new Set(ids);
-  if (!VN.ALTS.some((a) => a.north && set.has(a.id))) set.add('norte-maichau-bahia');
+  if (!VN.ALTS.some((a) => a.north && set.has(a.id))) set.add('norte-fansipan-ninh');
   return set;
 }
 let selection = readSelection();

@@ -25,7 +25,7 @@ var VNB = (function () {
   var loadSel = function () {
     var s = {}; ALTS.forEach(function (a) { if (a.pref) s[a.id] = 1; });
     try { var raw = localStorage.getItem(SK); if (raw !== null) { s = {}; (JSON.parse(raw) || []).forEach(function (id) { if (ALT_BY[id]) s[id] = 1; }); } } catch (e) {}
-    if (!ALTS.some(function (a) { return a.north && s[a.id]; })) s['norte-maichau-bahia'] = 1;
+    if (!ALTS.some(function (a) { return a.north && s[a.id]; })) s['norte-fansipan-ninh'] = 1;
     sel = s; return s;
   };
   loadSel();
