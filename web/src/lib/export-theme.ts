@@ -1,14 +1,12 @@
 import type { Photo } from './photos';
+import { prefersDark } from './theme';
 
-/* The light theme of index.css, without the "#" as Office formats want it. */
-export const COLOR = {
-  text: '151716',
-  muted: '55605C',
-  primary: 'C8392B',
-  highlight: 'FFFF00',
-  border: 'DDE1DF',
-  background: 'FFFFFF',
-};
+/* The two themes of index.css, without the "#" as Office formats want it. */
+const LIGHT = { text: '151716', muted: '55605C', primary: 'C8392B', highlight: 'FFFF00', border: 'DDE1DF', background: 'FFFFFF' };
+const DARK = { text: 'F2F2EF', muted: 'A7B3AF', primary: 'F07A6C', highlight: 'FFFF00', border: '2A3432', background: '0B0F0E' };
+
+/** The colours of the theme on screen. Read on each download: the toggle may have changed it. */
+export const palette = () => (prefersDark() ? DARK : LIGHT);
 
 /* EB Garamond and Raleway do not travel inside the file: the closest faces every Office has. */
 export const FONT = { serif: 'Garamond', sans: 'Trebuchet MS' };

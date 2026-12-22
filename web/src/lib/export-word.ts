@@ -14,7 +14,7 @@ import {
   TextRun,
   WidthType,
 } from 'docx';
-import { COLOR, FONT, jpeg, save } from './export-theme';
+import { FONT, jpeg, palette, save } from './export-theme';
 import { credit, itinerary, SUBTITLE, TITLE } from './itinerary';
 
 /* A4 with 14 mm margins, in twentieths of a point. */
@@ -26,29 +26,30 @@ const line = (color: string, size: number) => ({ style: BorderStyle.SINGLE, colo
 const none = { style: BorderStyle.NONE, color: 'auto', size: 0 };
 
 /* Red rule with a yellow tip, as under the headings on screen. */
-const rule = () =>
+const rule = (primary: string) =>
   new Paragraph({
     keepNext: true,
     spacing: { after: 120, line: 240 },
     children: [
-      new TextRun({ text: '▬▬▬', color: COLOR.primary, size: 16 }),
+      new TextRun({ text: '▬▬▬', color: primary, size: 16 }),
       new TextRun({ text: '▬', color: 'E6D800', size: 16 }),
     ],
   });
 
 export async function downloadWord() {
   const days = itinerary();
+  const color = palette();
   const content: (Paragraph | Table)[] = [
     new Paragraph({ heading: HeadingLevel.TITLE, text: TITLE }),
-    rule(),
+    rule(color.primary),
     new Paragraph({ style: 'muted', text: SUBTITLE, spacing: { after: 360 } }),
   ];
 
   for (const day of days) {
     content.push(
-      new Paragraph({ style: 'muted', keepNext: true, border: { top: line(COLOR.text, 6) }, spacing: { before: 360 }, text: day.date }),
+      new Paragraph({ style: 'muted', keepNext: true, border: { top: line(color.text, 6) }, spacing: { before: 360 }, text: day.date }),
       new Paragraph({ heading: HeadingLevel.HEADING_1, text: day.place }),
-      rule(),
+      rule(color.primary),
       new Paragraph({
         keepNext: true,
         children: [new TextRun('Coste del día: '), new TextRun({ text: day.cost, bold: true }), new TextRun(' por persona')],
@@ -93,7 +94,7 @@ export async function downloadWord() {
                 (children, column) =>
                   new TableCell({
                     width: { size: column ? BODY : TIME, type: WidthType.DXA },
-                    borders: { bottom: { style: BorderStyle.SINGLE, color: COLOR.border, size: 6 } },
+                    borders: { bottom: { style: BorderStyle.SINGLE, color: color.border, size: 6 } },
                     margins: { top: 100, bottom: 100, right: 120 },
                     children,
                   }),
@@ -105,22 +106,23 @@ export async function downloadWord() {
   }
 
   const heading = (size: number, after = 40) => ({
-    run: { font: FONT.serif, size, color: COLOR.text },
+    run: { font: FONT.serif, size, color: color.text },
     paragraph: { keepNext: true, spacing: { after } },
   });
   const doc = new Document({
     title: `${TITLE} — Itinerario`,
+    background: { color: color.background },
     styles: {
       default: {
-        document: { run: { font: FONT.sans, size: 20, color: COLOR.text }, paragraph: { spacing: { after: 40, line: 276 } } },
+        document: { run: { font: FONT.sans, size: 20, color: color.text }, paragraph: { spacing: { after: 40, line: 276 } } },
         title: heading(72),
         heading1: heading(48),
         heading2: heading(28),
       },
       paragraphStyles: [
-        { id: 'muted', name: 'Muted', basedOn: 'Normal', run: { color: COLOR.muted, size: 18 } },
-        { id: 'kind', name: 'Kind', basedOn: 'Normal', run: { color: COLOR.primary, bold: true, size: 18 } },
-        { id: 'credit', name: 'Credit', basedOn: 'Normal', run: { color: COLOR.muted, size: 14 } },
+        { id: 'muted', name: 'Muted', basedOn: 'Normal', run: { color: color.muted, size: 18 } },
+        { id: 'kind', name: 'Kind', basedOn: 'Normal', run: { color: color.primary, bold: true, size: 18 } },
+        { id: 'credit', name: 'Credit', basedOn: 'Normal', run: { color: color.muted, size: 14 } },
       ],
     },
     sections: [
@@ -133,7 +135,7 @@ export async function downloadWord() {
         },
         footers: {
           default: new Footer({
-            children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ children: [PageNumber.CURRENT], color: COLOR.muted })] })],
+            children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ children: [PageNumber.CURRENT], color: color.muted })] })],
           }),
         },
         children: content,

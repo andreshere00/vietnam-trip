@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Badge } from '@/components/ui/badge';
 import { credit, itinerary, SUBTITLE, TITLE } from '@/lib/itinerary';
+import { prefersDark } from '@/lib/theme';
 
 /* Red rule with a yellow tip, as under the headings on screen. */
 const Rule = () => (
@@ -27,8 +28,13 @@ export function PrintItinerary({ onDone }: { onDone: () => void }) {
     };
   }, [onDone]);
 
+  /* Browsers print with the system's light scheme unless told otherwise; @page colours the margins too. */
+  const dark = prefersDark();
+  const paper = `@media print { :root, :root[data-theme] { color-scheme: ${dark ? 'dark' : 'light'}; } @page { background: ${dark ? '#0b0f0e' : '#ffffff'}; } }`;
+
   return createPortal(
     <div ref={sheet} className="print-sheet">
+      <style>{paper}</style>
       <h1 className="text-[2.5rem] leading-tight">{TITLE}</h1>
       <Rule />
       <p className="mt-2 mb-6 text-muted-foreground">{SUBTITLE}</p>

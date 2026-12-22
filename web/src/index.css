@@ -194,10 +194,8 @@
   @page {
     margin: 14mm;
   }
-  /* Paper is always the light theme, with its colours kept. */
-  :root,
-  :root[data-theme='dark'] {
-    color-scheme: light;
+  /* Colours are kept on paper; PrintItinerary sets which theme. */
+  :root {
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
