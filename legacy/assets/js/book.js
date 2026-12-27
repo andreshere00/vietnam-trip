@@ -101,7 +101,11 @@ var VNB = (function () {
     hoian: { name: 'Maison de Sonic - Hoi An Boutique Villa', address: 'Cửa Đại 3, Cẩm Châu, Hội An', geo: '15.879836,108.338905', in: '2027-02-09', out: '2027-02-11', total: 117, est: 1,
       url: 'https://www.booking.com/hotel/vn/maison-de-sonic-hoi-an-villa.es.html?checkin=2027-02-09&checkout=2027-02-11&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR' },
     hue: { name: 'Vina Vintage Hotel', address: '3/66 Lê Lợi, Huế', geo: '16.469963,107.593393', in: '2027-02-11', out: '2027-02-13', total: 45,
-      url: 'https://www.booking.com/hotel/vn/vina-vintage.es.html?checkin=2027-02-11&checkout=2027-02-13&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=1490985004_421213658_3_0_0_1209552&highlighted_blocks=1490985004_421213658_3_0_0_1209552' }
+      url: 'https://www.booking.com/hotel/vn/vina-vintage.es.html?checkin=2027-02-11&checkout=2027-02-13&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=1490985004_421213658_3_0_0_1209552&highlighted_blocks=1490985004_421213658_3_0_0_1209552' },
+    sapa: { name: 'Eden Boutique Hotel & Spa', address: '3B Thác Bạc, Sa Pa, Lào Cai', geo: '22.335858,103.839138', in: '2027-02-15', out: '2027-02-16', total: 69,
+      url: 'https://www.booking.com/hotel/vn/eden-boutique-sapa.es.html?checkin=2027-02-15&checkout=2027-02-16&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=266952103_245986788_0_41_0&highlighted_blocks=266952103_245986788_0_41_0' },
+    ninh: { name: 'Trang An Luxury Homestay', address: 'Tràng An, Ninh Bình', geo: '20.271087,105.911836', in: '2027-02-17', out: '2027-02-18', total: 35,
+      url: 'https://www.booking.com/hotel/vn/trang-an-luxury-homestay.es.html?checkin=2027-02-17&checkout=2027-02-18&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=1192589502_445006875_3_1_0&highlighted_blocks=1192589502_445006875_3_1_0' }
   };
   var TIERS = [
     { k: 'eco', n: 'Económico', d: 'Hostal o guesthouse con habitación privada, aire acondicionado y baño propio.', min: 0, max: 45, typ: 32 },
@@ -137,7 +141,7 @@ var VNB = (function () {
       cur.last = d;
       cur.nextN = dnum(d) + 1;
     });
-    out.forEach(function (s) { s.c = CITY[s.key]; s.in = iso(s.from); s.hotel = HOTELS[s.key] && HOTELS[s.key].in === s.in ? HOTELS[s.key] : null; s.out = isoN(s.nextN); s.id = 'stay-' + s.key + '-' + s.from; s.first = s.from === 'vie5'; });
+    out.forEach(function (s) { s.c = CITY[s.key]; s.in = iso(s.from); s.hotel = HOTELS[s.key] && HOTELS[s.key].in === s.in && HOTELS[s.key].out === isoN(s.nextN) ? HOTELS[s.key] : null; s.out = isoN(s.nextN); s.id = 'stay-' + s.key + '-' + s.from; s.first = s.from === 'vie5'; });
     return out;
   };
   var bkLink = function (s, t) { return U.bk(s.c.ss, s.in, s.out, t.min, t.max); };
