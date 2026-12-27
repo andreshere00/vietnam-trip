@@ -120,6 +120,7 @@
     lun8: {
       trans: [
         ['Grab a las Montañas de Mármol (ida y vuelta)', '€6–10 por coche', '10 min desde el hotel; pedid también la vuelta.'],
+        ['Grab a la pagoda Linh Ứng (ida y vuelta)', '€10–14 por coche', 'Unos 30 min desde las Montañas de Mármol; pedid que espere.'],
         ['Grab al aeropuerto', '€6–9 por coche', '25–35 min. Saliendo hacia las 5:00 llegáis con 2 h de margen para el vuelo de las 8:00. Reservadlo la víspera.'],
         ['Vuelo SGN → DAD', '€45–90 por persona', 'Vietnam Airlines y Vietjet salen varias veces al día; en Tết las tarifas suben, comprad ya. Equipaje facturado aparte en low-cost. Estimado: €60.'],
         ['Aeropuerto de Đà Nẵng → hotel', '€4–6 por coche', 'Grab o taxi, 15 min.'],
