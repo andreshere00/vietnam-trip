@@ -450,6 +450,7 @@ var VNB = (function () {
   var NOMAP = /^(Almuerzo|Cena|Desayuno|Brunch|Salida|Regreso|Vuelo|Traslado|Llegada|Check-in|Recoger|Copas|Primer paseo|Embarque|Pesca|Tai chi|Atardecer y cena)/;
   var itemLink = function (d, i, place) {
     var t = i.title, hit = null;
+    if (/^Casco antiguo de Hội An/.test(t)) return { u: 'https://maps.app.goo.gl/gfGg74jPh6HUuYcc7' };
     ITEM_RULES.some(function (r) {
       if (!r[0].test(t)) return false;
       var q = r[2];
