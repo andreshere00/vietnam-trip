@@ -96,35 +96,44 @@ var VNB = (function () {
   var HOTELS = {
     hcm: [
       { name: 'M&H Lux Hotel', address: '26/13 Trương Định, Distrito 1, Ho Chi Minh', geo: '10.772089,106.696712', in: '2027-02-05', out: '2027-02-08', pax: 3, total: 181,
-        url: 'https://www.booking.com/hotel/vn/m-amp-h-lux.es.html?checkin=2027-02-05&checkout=2027-02-08&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=1263983407_0_3_0_0&highlighted_blocks=1263983407_0_3_0_0' },
+        url: 'https://www.booking.com/hotel/vn/m-amp-h-lux.es.html?checkin=2027-02-05&checkout=2027-02-08&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=1263983407_0_3_0_0&highlighted_blocks=1263983407_0_3_0_0',
+        img: 'https://r-xx.bstatic.com/xdata/images/hotel/1200x630/690002412.jpg?k=ae5fdef2531586b5832f5324356ebe238ee46cf140fea77bab9cc88b8d33b1b2&o=' },
       { name: 'M&H Lux Hotel', address: '26/13 Trương Định, Distrito 1, Ho Chi Minh', geo: '10.772089,106.696712', in: '2027-02-19', out: '2027-02-20', pax: 4, total: 78,
-        url: 'https://www.booking.com/hotel/vn/m-amp-h-lux.es.html?checkin=2027-02-19&checkout=2027-02-20&group_adults=4&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=1263983412_414352824_2_0_0_1216240%2C1263983406_414352824_2_0_0_1216240&highlighted_blocks=1263983412_414352824_2_0_0_1216240%2C1263983406_414352824_2_0_0_1216240' }
+        url: 'https://www.booking.com/hotel/vn/m-amp-h-lux.es.html?checkin=2027-02-19&checkout=2027-02-20&group_adults=4&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=1263983412_414352824_2_0_0_1216240%2C1263983406_414352824_2_0_0_1216240&highlighted_blocks=1263983412_414352824_2_0_0_1216240%2C1263983406_414352824_2_0_0_1216240',
+        img: 'https://r-xx.bstatic.com/xdata/images/hotel/1200x630/690002412.jpg?k=ae5fdef2531586b5832f5324356ebe238ee46cf140fea77bab9cc88b8d33b1b2&o=' }
     ],
     danang: [
       { name: 'Halina Hotel and Apartment', address: 'Lot 133-134 Trần Bạch Đằng, Ngũ Hành Sơn, Đà Nẵng', geo: '16.053721,108.246162', in: '2027-02-08', out: '2027-02-09', pax: 3, total: 109,
-        url: 'https://www.booking.com/hotel/vn/halina-and-apartment.es.html?checkin=2027-02-08&checkout=2027-02-09&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=281755406_368483275_0_1_0&highlighted_blocks=281755406_368483275_0_1_0' }
+        url: 'https://www.booking.com/hotel/vn/halina-and-apartment.es.html?checkin=2027-02-08&checkout=2027-02-09&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=281755406_368483275_0_1_0&highlighted_blocks=281755406_368483275_0_1_0',
+        img: 'https://q-xx.bstatic.com/xdata/images/hotel/1200x630/121130855.jpg?k=0b4c46e28857d81d5402882efede75d82c2525727b31f777d4d04152d02c0b0f&o=' }
     ],
     hoian: [
       { name: 'Hoi An Ivy Hotel', address: '01 Đào Duy Từ, Cẩm Phô, Hội An', geo: '15.877026,108.322425', in: '2027-02-09', out: '2027-02-11', pax: 3, total: 102,
-        url: 'https://www.booking.com/hotel/vn/hoi-an-ivy.es.html?checkin=2027-02-09&checkout=2027-02-11&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=216211306_431854088_3_2_0&highlighted_blocks=216211306_431854088_3_2_0' }
+        url: 'https://www.booking.com/hotel/vn/hoi-an-ivy.es.html?checkin=2027-02-09&checkout=2027-02-11&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=216211306_431854088_3_2_0&highlighted_blocks=216211306_431854088_3_2_0',
+        img: 'https://q-xx.bstatic.com/xdata/images/hotel/1200x630/448412074.jpg?k=ba165fc08202d1959a7bc1c7f6ec4326ad7716c2be40838fa11d6468a679e179&o=' }
     ],
     hue: [
       { name: 'The Dreamers Homestay', address: '106 Hải Triều, Huế', geo: '16.454101,107.607288', in: '2027-02-11', out: '2027-02-13', pax: 3, total: 68,
-        url: 'https://www.booking.com/hotel/vn/the-dreamers-homestay.es.html?checkin=2027-02-11&checkout=2027-02-13&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=772214806_373263765_4_1_0&highlighted_blocks=772214806_373263765_4_1_0' }
+        url: 'https://www.booking.com/hotel/vn/the-dreamers-homestay.es.html?checkin=2027-02-11&checkout=2027-02-13&group_adults=3&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=772214806_373263765_4_1_0&highlighted_blocks=772214806_373263765_4_1_0',
+        img: 'https://q-xx.bstatic.com/xdata/images/hotel/1200x630/935528408.jpg?k=ca4166eed5798b62ef114c65cee29f8733c86f40733bea63f9ad907b4d11e042&o=' }
     ],
     hanoi: [
       { name: 'Hanoi La Palm Premier Hotel & Spa', address: '35 Hàng Quạt, Hoàn Kiếm, Hà Nội', geo: '21.032571,105.849192', in: '2027-02-13', out: '2027-02-15', pax: 4, total: 171,
-        url: 'https://www.booking.com/hotel/vn/golden-sun-suites.es.html?checkin=2027-02-13&checkout=2027-02-15&group_adults=4&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=70677503_351171927_0_1_0_905052&highlighted_blocks=70677503_351171927_0_1_0_905052' },
+        url: 'https://www.booking.com/hotel/vn/golden-sun-suites.es.html?checkin=2027-02-13&checkout=2027-02-15&group_adults=4&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=70677503_351171927_0_1_0_905052&highlighted_blocks=70677503_351171927_0_1_0_905052',
+        img: 'https://r-xx.bstatic.com/xdata/images/hotel/1200x630/476939722.jpg?k=879acbdd831bbddd3d4c70f5297bad12d5adac38b003094a1c1f7d1289c665f9&o=' },
       { name: 'Hanoi La Palm Premier Hotel & Spa', address: '35 Hàng Quạt, Hoàn Kiếm, Hà Nội', geo: '21.032571,105.849192', in: '2027-02-18', out: '2027-02-19', pax: 4, total: 86,
-        url: 'https://www.booking.com/hotel/vn/golden-sun-suites.es.html?checkin=2027-02-18&checkout=2027-02-19&group_adults=4&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=70677503_351171927_0_1_0_905052&highlighted_blocks=70677503_351171927_0_1_0_905052' }
+        url: 'https://www.booking.com/hotel/vn/golden-sun-suites.es.html?checkin=2027-02-18&checkout=2027-02-19&group_adults=4&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=70677503_351171927_0_1_0_905052&highlighted_blocks=70677503_351171927_0_1_0_905052',
+        img: 'https://r-xx.bstatic.com/xdata/images/hotel/1200x630/476939722.jpg?k=879acbdd831bbddd3d4c70f5297bad12d5adac38b003094a1c1f7d1289c665f9&o=' }
     ],
     sapa: [
       { name: 'Mega View Homestay', address: '24 Ngõ Cầu Mây, Sa Pa, Lào Cai', geo: '22.332022,103.843358', in: '2027-02-15', out: '2027-02-16', pax: 4, total: 40,
-        url: 'https://www.booking.com/hotel/vn/mega-view-homestay.es.html?checkin=2027-02-15&checkout=2027-02-16&group_adults=4&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=672530204_348664050_4_42_0&highlighted_blocks=672530204_348664050_4_42_0' }
+        url: 'https://www.booking.com/hotel/vn/mega-view-homestay.es.html?checkin=2027-02-15&checkout=2027-02-16&group_adults=4&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=672530204_348664050_4_42_0&highlighted_blocks=672530204_348664050_4_42_0',
+        img: 'https://r-xx.bstatic.com/xdata/images/hotel/1200x630/274895660.jpg?k=131155b271338cc7ae6a1f40cb0820d9e2bec4e9eb986befe0f1e747413b80f8&o=' }
     ],
     ninh: [
       { name: 'Trang An Luxury Homestay', address: 'Tràng An, Ninh Bình', geo: '20.271087,105.911836', in: '2027-02-17', out: '2027-02-18', pax: 4, total: 35,
-        url: 'https://www.booking.com/hotel/vn/trang-an-luxury-homestay.es.html?checkin=2027-02-17&checkout=2027-02-18&group_adults=4&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=1192589502_445006802_0_1_0&highlighted_blocks=1192589502_445006802_0_1_0' }
+        url: 'https://www.booking.com/hotel/vn/trang-an-luxury-homestay.es.html?checkin=2027-02-17&checkout=2027-02-18&group_adults=4&group_children=0&no_rooms=1&selected_currency=EUR&all_sr_blocks=1192589502_445006802_0_1_0&highlighted_blocks=1192589502_445006802_0_1_0',
+        img: 'https://r-xx.bstatic.com/xdata/images/hotel/1200x630/941196373.jpg?k=ff8f4d1ead3339512fb2948af1b8f77023037ecdac759c57cf4e9216c4e3388b&o=' }
     ]
   };
   var TIERS = [

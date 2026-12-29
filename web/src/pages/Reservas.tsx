@@ -96,6 +96,18 @@ function HotelInfo({ hotel, stay, alt }: { hotel: Hotel; stay: Stay; alt?: boole
         {hotel.name}
       </h3>
       <address className="text-muted-foreground not-italic">{hotel.address}</address>
+      {hotel.img && (
+        <img
+          src={hotel.img}
+          alt={`Foto de ${hotel.name}`}
+          width={1200}
+          height={630}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          className="mt-3 aspect-[40/21] w-full max-w-md rounded-md object-cover"
+          onError={(e) => e.currentTarget.remove()}
+        />
+      )}
       <dl className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-3">
         {prices.map(([label, value], i) => (
           <div key={label} className="flex flex-col-reverse justify-end">

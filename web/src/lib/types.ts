@@ -36,6 +36,8 @@ export interface Hotel {
   /** Euros for the whole stay, for `pax` people. */
   total: number;
   pax: number;
+  /** Listing photo, served by Booking. */
+  img?: string;
   est?: number;
   url: string;
   /** Other hotels considered for the same stay. */
