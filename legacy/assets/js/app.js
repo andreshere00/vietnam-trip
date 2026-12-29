@@ -133,7 +133,7 @@
         ['Mì Quảng', '€2–4', 'Fideos con cerdo y gambas, el plato de la región.']
       ],
       sleep: [
-        ['Halina Hotel and Apartment (8)', '€76 la triple', 'Junto a Mỹ Khê, con desayuno. Precio Genius; cancelación gratis antes del 3 de febrero.']
+        ['Halina Hotel and Apartment (8, reservado)', '€109 la triple', 'Junto a Mỹ Khê.']
       ],
       tet: [
         ['Montañas de Mármol', '', 'Muchas familias suben a rezar en Tết: id con tiempo antes del cierre.'],

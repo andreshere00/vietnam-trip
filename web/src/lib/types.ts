@@ -33,8 +33,9 @@ export interface Hotel {
   geo: string;
   in: string;
   out: string;
-  /** Euros for the whole room and stay. */
+  /** Euros for the whole stay, for `pax` people. */
   total: number;
+  pax: number;
   est?: number;
   url: string;
   /** Other hotels considered for the same stay. */

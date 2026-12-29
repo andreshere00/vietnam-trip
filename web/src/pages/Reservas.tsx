@@ -87,7 +87,7 @@ function HotelInfo({ hotel, stay, alt }: { hotel: Hotel; stay: Stay; alt?: boole
   const prices = [
     [`Total, ${plural(nights, 'noche', 'noches')}`, hotel.total],
     ['Por noche', night],
-    ['Por persona y noche', night / legacy.PAX],
+    ['Por persona y noche', night / hotel.pax],
   ] as const;
   return (
     <section aria-label={`${label}: ${hotel.name}`} className="mb-3 rounded-md border p-4">
@@ -104,7 +104,7 @@ function HotelInfo({ hotel, stay, alt }: { hotel: Hotel; stay: Stay; alt?: boole
           </div>
         ))}
       </dl>
-      <p className="mt-1 text-sm text-muted-foreground">Una habitación para {legacy.PAX} personas.
+      <p className="mt-1 text-sm text-muted-foreground">Reserva para {hotel.pax} personas.
         {hotel.est ? ' Precio estimado: comprobadlo en Booking.' : ''}</p>
       {(hotel.in !== stay.in || hotel.out !== stay.out) && (
         <p className="mt-2 font-semibold text-primary">Las fechas de este hotel no coinciden con las del itinerario elegido.</p>
@@ -121,6 +121,21 @@ function HotelInfo({ hotel, stay, alt }: { hotel: Hotel; stay: Stay; alt?: boole
   );
 }
 
+function LodgingTotals({ stays }: { stays: Stay[] }) {
+  const hotels = stays.flatMap((s) => s.hotel ?? []);
+  if (!hotels.length) return null;
+  const sum = (list: Hotel[], value: (h: Hotel) => number) => list.reduce((t, h) => t + value(h), 0);
+  const share = (h: Hotel) => h.total / h.pax;
+  const fourth = hotels.filter((h) => h.pax === 4);
+  return (
+    <p className="mb-4 max-w-[68ch]">
+      Alojamiento reservado: <strong>{eurExact(sum(hotels, (h) => h.total))}</strong>. Cada una de las tres personas que
+      hacen todo el viaje paga {eurExact(sum(hotels, share))}
+      {fourth.length > 0 && <>; la cuarta, {eurExact(sum(fourth, share))}</>}.
+    </p>
+  );
+}
+
 function StayCard({ stay }: { stay: Stay }) {
   const { VNB } = legacy;
   const c = stay.c;
@@ -133,8 +148,8 @@ function StayCard({ stay }: { stay: Stay }) {
       title={c.name}
       meta={`Entrada ${tripDate(dayNumber(stay.from))} · salida el ${out} · ${plural(stay.nights, 'noche', 'noches')}`}
     >
-      {stay.from === 'vie19' && <p className="mb-2 font-semibold">Reservad la noche del 19: aterrizáis a las 0:55 del sábado.</p>}
-      {stay.from === 'vie5' && <p className="mb-2 font-semibold">Reservad desde la noche del 5: aterrizáis a la 1:10 del sábado.</p>}
+      {!stay.hotel && stay.from === 'vie19' && <p className="mb-2 font-semibold">Reservad la noche del 19: aterrizáis a las 0:55 del sábado.</p>}
+      {!stay.hotel && stay.from === 'vie5' && <p className="mb-2 font-semibold">Reservad desde la noche del 5: aterrizáis a la 1:10 del sábado.</p>}
       {stay.hotel && <HotelInfo hotel={stay.hotel} stay={stay} />}
       {stay.hotel?.alts?.map((h) => (
         <HotelInfo key={h.url} hotel={h} stay={stay} alt />
@@ -364,6 +379,7 @@ export function Reservas({ params }: { params: URLSearchParams }) {
           Ocultar lo ya reservado
         </label>
         <TabsContent value="estancia">
+          <LodgingTotals stays={stays} />
           {list(pendingFirst(stays, (s) => s.id).map((s) => <StayCard key={s.id} stay={s} />))}
         </TabsContent>
         <TabsContent value="transporte">
