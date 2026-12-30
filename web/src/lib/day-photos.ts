@@ -6,7 +6,7 @@ const BASE: Record<string, Shot> = {
   sab6: ['nguyenhue', 'Calle de las flores de Nguyễn Huệ en el Tết'],
   dom7: ['cuchi-2', 'Interior de los túneles de Củ Chi'],
   lun8: ['nguhanhson', 'Montañas de Mármol'],
-  mar9: ['mykhe', 'Playa de Mỹ Khê, al pie de la península de Sơn Trà'],
+  mar9: ['linhung', 'Pagoda Linh Ứng, en la península de Sơn Trà'],
   mie10: ['myson', 'Templos cham del santuario de Mỹ Sơn'],
   jue11: ['hueriver', 'Río Perfume en Huế'],
   vie12: ['daino', 'Ciudadela Imperial de Huế'],
