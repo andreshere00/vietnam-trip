@@ -71,7 +71,6 @@ Las fotos de `assets/img/` proceden de [Wikimedia Commons](https://commons.wikim
 | Pagoda Linh Phước (Đà Lạt) | [Da Lat - Linh Phuoc Temple 02.jpg](https://commons.wikimedia.org/wiki/File:Da_Lat_-_Linh_Phuoc_Temple_02.jpg) | P. Hughes | CC BY 4.0 |
 | Cascada de Datanla (Đà Lạt) | [Datanla Waterfall 2.jpg](https://commons.wikimedia.org/wiki/File:Datanla_Waterfall_2.jpg) | thalling55 | CC BY 2.0 |
 | Lago Xuân Hương (Đà Lạt) | [Da Lat - Xuan Huong Lake.jpg](https://commons.wikimedia.org/wiki/File:Da_Lat_-_Xuan_Huong_Lake.jpg) | P. Hughes | CC BY 4.0 |
-| Puente Dorado de Bà Nà Hills | [Golden Bridge at Ba Na Hills 20250718.jpg](https://commons.wikimedia.org/wiki/File:Golden_Bridge_at_Ba_Na_Hills_20250718.jpg) | DvTor8303 | CC0 |
 | Cù Lao Chàm | [Cu Lao Cham Marine Park, Vietnam.jpg](https://commons.wikimedia.org/wiki/File:Cu_Lao_Cham_Marine_Park,_Vietnam.jpg) | Kok Leng Yeo | CC BY 2.0 |
 | Playa de Cửa Đại (Hội An) | [Cua Dai Beach 01.jpg](https://commons.wikimedia.org/wiki/File:Cua_Dai_Beach_01.jpg) | Dragfyre | CC BY-SA 3.0 |
 | Calle Bùi Viện (Ho Chi Minh) | [Bui Vien Street, Ho Chi Minh City, at night, 2023 (05).jpg](https://commons.wikimedia.org/wiki/File:Bui_Vien_Street,_Ho_Chi_Minh_City,_at_night,_2023_(05).jpg) | Bahnfrend | CC BY-SA 4.0 |
@@ -244,9 +243,6 @@ Fotos adicionales que aparecen en la ficha al pasar el ratón y en la galería q
 | Centro de Đà Lạt y lago Xuân Hương | `dalat-2.jpg` | [Da Lat - Viet Nam.jpg](https://commons.wikimedia.org/wiki/File:Da_Lat_-_Viet_Nam.jpg) | Tuong Lam Photos | CC BY-SA 4.0 |
 | Centro de Đà Lạt y lago Xuân Hương | `dalat-3.jpg` | [Lâm Viên Đà Lạt.JPG](https://commons.wikimedia.org/wiki/File:L%C3%A2m_Vi%C3%AAn_%C4%90%C3%A0_L%E1%BA%A1t.JPG) | EA | CC BY-SA 4.0 |
 | Centro de Đà Lạt y lago Xuân Hương | `dalat-4.jpg` | [Quan The Am Pagoda, Da Lat 07.jpg](https://commons.wikimedia.org/wiki/File:Quan_The_Am_Pagoda,_Da_Lat_07.jpg) | Diane Selwyn | CC BY-SA 3.0 |
-| Bà Nà Hills y Puente Dorado | `bana-2.jpg` | [Cable Car at Sun World Ba Na Hills in the sunset.jpg](https://commons.wikimedia.org/wiki/File:Cable_Car_at_Sun_World_Ba_Na_Hills_in_the_sunset.jpg) | Vivu Vietnam | CC BY-SA 4.0 |
-| Bà Nà Hills y Puente Dorado | `bana-3.jpg` | [Fantasy Park castle Ba Na Hills golden morning mist close up Da Nang Vietnam.jpg](https://commons.wikimedia.org/wiki/File:Fantasy_Park_castle_Ba_Na_Hills_golden_morning_mist_close_up_Da_Nang_Vietnam.jpg) | Vivu Vietnam | CC BY-SA 4.0 |
-| Bà Nà Hills y Puente Dorado | `bana-4.jpg` | [Ba Na Hills - BaNa1519.jpg](https://commons.wikimedia.org/wiki/File:Ba_Na_Hills_-_BaNa1519.jpg) | lumoplank | CC0 |
 | Isla de Cù Lao Chàm | `culaocham-2.jpg` | [Cu Lao Cham.JPG](https://commons.wikimedia.org/wiki/File:Cu_Lao_Cham.JPG) | Lê Thy | Dominio público |
 | Isla de Cù Lao Chàm | `culaocham-3.jpg` | [A seaside shot in Cù Lao Chàm, Quảng Nam province, taken in July 2024.jpg](https://commons.wikimedia.org/wiki/File:A_seaside_shot_in_C%C3%B9_Lao_Ch%C3%A0m,_Qu%E1%BA%A3ng_Nam_province,_taken_in_July_2024.jpg) | Theguywithkpdomain | CC0 |
 | Isla de Cù Lao Chàm | `culaocham-4.jpg` | [Khu dân cư Cù Lao Chàm.jpg](https://commons.wikimedia.org/wiki/File:Khu_d%C3%A2n_c%C6%B0_C%C3%B9_Lao_Ch%C3%A0m.jpg) | Bùi Đình Thiêm | CC BY-SA 3.0 |

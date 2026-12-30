@@ -120,7 +120,6 @@
     lun8: {
       trans: [
         ['Grab a las Montañas de Mármol (ida y vuelta)', '€6–10 por coche', '10 min desde el hotel; pedid también la vuelta.'],
-        ['Grab a la pagoda Linh Ứng (ida y vuelta)', '€10–14 por coche', 'Unos 30 min desde las Montañas de Mármol; pedid que espere.'],
         ['Grab al aeropuerto', '€6–9 por coche', '25–35 min. Saliendo hacia las 5:00 llegáis con 2 h de margen para el vuelo de las 8:00. Reservadlo la víspera.'],
         ['Vuelo SGN → DAD', '€45–90 por persona', 'Vietnam Airlines y Vietjet salen varias veces al día; en Tết las tarifas suben, comprad ya. Equipaje facturado aparte en low-cost. Estimado: €60.'],
         ['Aeropuerto de Đà Nẵng → hotel', '€4–6 por coche', 'Grab o taxi, 15 min.'],
@@ -142,18 +141,18 @@
     },
     mar9: {
       trans: [
-        ['Coche Đà Nẵng → Bà Nà → Hội An', '€45–65 por coche', 'Con espera en Bà Nà; las maletas van en el coche.'],
+        ['Coche Đà Nẵng → Sơn Trà → Hội An', '€40–55 por coche', 'Con esperas en la península; las maletas van en el coche.'],
         ['Bici del hotel', 'Gratis–€1', 'La bici es la mejor opción: el casco antiguo es peatonal en ciertas horas.'],
         ['A pie', 'Gratis', 'Todo el casco cabe en 2 km².'],
         ['Barca por el río', '€3–5', 'Barquero en el muelle; negociad antes de subir.']
       ],
       tick: [
-        ['Bà Nà Hills', '€30–40 p. p.', 'Teleférico, Puente Dorado y jardines. Comprad antes: en Tết hay colas.'],
+        ['Península de Sơn Trà', 'Gratis', 'La pagoda Linh Ứng, el mirador y el baniano no cobran entrada.'],
         ['Barca de farolillos', '€3–5 por persona', 'Un clásico; en Tết hay más barcas y colas.'],
         ['Taller de linternas o caligrafía', '€5–10', 'Talleres cortos en el casco antiguo.']
       ],
       food: [
-        ['Buffet en Bà Nà', '€10–15', 'Dentro del parque; a veces se compra junto con la entrada.'],
+        ['Marisco junto a la playa', '€8–15', 'Al pie de Sơn Trà; se paga al peso, confirmad el precio antes.'],
         ['Cao lầu y mì Quảng', '€2–4', 'Fideos locales; probad ambos.'],
         ['Bánh xèo y nem lụi', '€4–6', 'Crepes crujientes y brochetas de cerdo.'],
         ['Cena con vistas al río', '€10–15', 'Reservad mesa en terraza.'],
@@ -165,8 +164,8 @@
         ['Resort junto a la playa de An Bàng', '€90–150', 'Más caro; fuera de este presupuesto.']
       ],
       tet: [
-        ['Colas en el teleférico', '', 'Mùng 4 es festivo: comprad las entradas antes.'],
-        ['Niebla y frío arriba', '', 'Llevad una capa de abrigo e impermeable.'],
+        ['Pagoda concurrida', '', 'Mùng 4 es festivo y muchas familias van a Linh Ứng: id temprano.'],
+        ['Carretera de montaña', '', 'Confirmad la víspera con el conductor qué tramos están abiertos y admiten coches.'],
         ['Faroles y flores', '', 'El casco antiguo se llena de farolillos rojos, ramas de melocotonero y mai amarilla.'],
         ['Tiendas con cola', '', 'Muchos locales cierran mùng 1–3 y reabren con cola.'],
         ['Horario reducido', '', 'Comprobad antes de ir a cenar: algunos locales cierran a las 20:00.']
@@ -1685,7 +1684,7 @@
       [/caf[eé]|cà phê/i, 'local_cafe'], [/almuerzo|cena|desayuno|brunch|comida|phở|bún|pesca de calamares/i, 'restaurant'],
       [/templo|pagoda|catedral|mausoleo|ciudadela|tumba|santuario|bái đính|linh phư/i, 'temple_buddhist'],
       [/museo|prisión|vestigios|teatro|marionetas|ópera/i, 'museum'], [/compras|sastrer|mercado|bến thành|linternas/i, 'shopping_bag'],
-      [/bici|ciclo/i, 'directions_bike'], [/playa|mỹ khê|an bàng|surf/i, 'beach_access'], [/cueva|gruta|karst|bahía|isla|hang m|tràng an|tam cốc|arrozales|lago|río|cascada|paso de|mirador|skydeck|landmark|bà nà|fansipan|sa pa|valle/i, 'landscape'],
+      [/bici|ciclo/i, 'directions_bike'], [/playa|mỹ khê|an bàng|surf/i, 'beach_access'], [/cueva|gruta|karst|bahía|isla|hang m|tràng an|tam cốc|arrozales|lago|río|cascada|paso de|mirador|skydeck|landmark|sơn trà|fansipan|sa pa|valle/i, 'landscape'],
       [/check-in|hotel|descanso|maletas|alojamiento|homestay/i, 'luggage'], [/salida|traslado|regreso|autobús|shuttle|coche|taxi|grab/i, 'directions_car'],
       [/flores|calle de las/i, 'local_florist'], [/paseo|centro|casco|old quarter|distrito/i, 'directions_walk']
     ];
@@ -1748,7 +1747,6 @@
       sgn:    { i: 'wb_sunny', ri: 'light_mode', l: 'Calor seco y soleado', t: [24, 34], h: 70, r: 'Casi sin lluvia (1–2 días)', tip: 'Ropa ligera, gorra, protector solar y agua. Aire acondicionado fuerte en interiores.' },
       mekong: { i: 'humidity_high', ri: 'light_mode', l: 'Calor húmedo', t: [23, 33], h: 75, r: 'Casi sin lluvia', tip: 'Ropa fresca, sombrero y repelente en los canales.' },
       hoian:  { i: 'partly_cloudy_day', ri: 'grain', l: 'Templado y húmedo, con lloviznas', t: [19, 26], h: 83, r: '~8 días de llovizna', tip: 'Capas ligeras y un chubasquero fino. El mar está a ~22 °C: baño solo para valientes.' },
-      bana:   { i: 'cloud', ri: 'foggy', l: 'Fresco con niebla en altura', t: [12, 20], h: 88, r: 'Niebla y llovizna frecuentes', tip: 'Chaqueta: en la montaña hace 8–10 °C menos que en la costa.' },
       hue:    { i: 'rainy', ri: 'rainy', l: 'Fresco con lloviznas', t: [17, 23], h: 88, r: '12–14 días de llovizna', tip: 'Chubasquero y calzado cerrado.' },
       hanoi:  { i: 'cloud', ri: 'grain', l: 'Fresco y nublado, con llovizna', t: [14, 20], h: 83, r: '8–10 días de llovizna', tip: 'Jersey o chaqueta, capas y paraguas pequeño. Cielo gris muchos días.' },
       ninh:   { i: 'filter_drama', ri: 'grain', l: 'Fresco y nublado', t: [14, 20], h: 85, r: '8–10 días de llovizna', tip: 'Chaqueta ligera; en barca por la mañana refresca.' },
